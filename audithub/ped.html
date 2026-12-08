@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Obblighi D.M. 329/2004</title>
+<meta name="claude:search" content="Strumento che calcola dai dati di targa di un'attrezzatura a pressione la categoria PED, la dichiarazione e la verifica di messa in servizio e le verifiche periodiche, con l'articolo di riferimento di ogni passaggio. Si compila una targa dati e l'esito si aggiorna subito. Aspetto da targa tecnica in blu petrolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<script src="hub.js"></script>
+<style>
+/* Layout: colonna unica; targa dati in alto (input), poi esito sintetico a 4 voci, poi percorso articolo per articolo */
+:root{--panel:var(--surface);--steel:var(--brand-text);--steel-soft:var(--brand-soft);
+  --yes:#A3410F;--yes-bg:#FBEEE6;--no:#2F6B3A;--no-bg:#E8F2E9;--warn:#8A6100;--warn-bg:#FBF3DC}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--yes:#F0A77C;--yes-bg:#3A2419;--no:#8FD19C;--no-bg:#1D3122;--warn:#E8C46A;--warn-bg:#352C14}}
+:root[data-theme="dark"]{--yes:#F0A77C;--yes-bg:#3A2419;--no:#8FD19C;--no-bg:#1D3122;--warn:#E8C46A;--warn-bg:#352C14}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:22px;padding-block:28px 48px;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(24px,4vw,32px);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:.005em}
+.lead{color:var(--muted);margin:6px 0 0;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--steel)}
+h2{font-family:var(--f-display);font-weight:600;font-size:19px;margin:0 0 10px}
+
+/* Targa dati */
+.plate{background:var(--panel);border:1.5px solid var(--steel);border-radius:6px;padding:18px 18px 16px;position:relative}
+.plate::before,.plate::after{content:"";position:absolute;top:10px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--steel);opacity:.55}
+.plate::before{left:10px}.plate::after{right:10px}
+.plate-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 16px 10px;margin:0 -2px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.lbl{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+select,input[type=number]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%;min-width:0}
+input[type=number]{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+.unit{position:relative}.unit input{padding-right:46px}
+.unit span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--f-mono);font-size:12.5px;color:var(--muted);pointer-events:none}
+.checks{display:flex;flex-direction:column;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.check input{margin-top:4px;accent-color:var(--steel);width:16px;height:16px;flex:none}
+.check small{display:block;color:var(--muted);font-size:12.5px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.examples button{font:inherit;font-size:13px;background:var(--steel-soft);color:var(--ink);border:1px solid transparent;border-radius:999px;padding:5px 12px;cursor:pointer}
+.examples button:hover{border-color:var(--steel)}
+
+/* Esito sintetico */
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile .val{font-family:var(--f-display);font-weight:600;font-size:22px;line-height:1.2}
+.tile .sub{font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.04em;padding:2px 9px;border-radius:999px;width:fit-content}
+.pill.yes{background:var(--yes-bg);color:var(--yes)}.pill.no{background:var(--no-bg);color:var(--no)}.pill.na{background:var(--steel-soft);color:var(--steel)}
+.psv{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* Percorso */
+.trail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 18px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{font-family:var(--f-mono);font-size:13px;color:var(--steel);padding-top:2px}
+.step h3{font-size:15px;font-weight:600;margin:0 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.step p{margin:0;color:var(--ink)}
+.step .ref{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:4px}
+.freq{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.freq div{border:1px solid var(--line);border-radius:4px;padding:6px 10px;min-width:150px}
+.freq b{font-family:var(--f-display);font-size:18px;font-weight:600;display:block}
+.freq span{font-size:12.5px;color:var(--muted)}
+.alert{border-left:3px solid var(--warn);background:var(--warn-bg);padding:10px 14px;border-radius:0;font-size:14px}
+.note{border-left:3px solid var(--steel);background:var(--steel-soft);padding:10px 14px;border-radius:0;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.info .box{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;font-size:14px;min-width:0}
+.info ul{margin:6px 0 0;padding-left:18px}.info li{margin:3px 0}
+.foot{font-size:12.5px;color:var(--muted);max-width:75ch}
+.foot a{color:var(--steel)}
+@media (prefers-reduced-motion:no-preference){.tile,.step{transition:background-color .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">PED 2014/68/UE · D.M. 329/2004 · D.Lgs. 81/2008 All. VII</div>
+    <h1>Adempimenti per attrezzature a pressione</h1>
+    <p class="lead">Inserisci i dati di targa: l'esito si aggiorna subito, con l'articolo che giustifica ogni passaggio.</p>
+  </header>
+
+  <section class="plate" aria-labelledby="plate-t">
+    <div class="plate-head"><h2 id="plate-t" style="margin:0">Dati di targa</h2><span class="eyebrow" id="psv-head"></span></div>
+    <div class="grid">
+      <div class="field"><label for="tipo">Attrezzatura</label>
+        <select id="tipo">
+          <option value="recipiente">Recipiente PED (Dir. 2014/68/UE)</option>
+          <option value="semplice">Recipiente semplice (Dir. 2014/29/UE, ex D.Lgs. 311/91)</option>
+          <option value="generatore">Generatore di vapor d'acqua</option>
+          <option value="tubazione">Tubazione</option>
+        </select></div>
+      <div class="field"><label for="fluido">Fluido</label>
+        <select id="fluido">
+          <option value="gas2">Gas gruppo 2 — aria, azoto, CO₂, gas inerti, HFC</option>
+          <option value="vapore">Vapor d'acqua / acqua surriscaldata (&gt;110 °C)</option>
+          <option value="gas1">Gas gruppo 1 — GPL, metano, H₂, O₂, NH₃</option>
+          <option value="liq2">Liquido gruppo 2 — acqua ≤110 °C, oli non infiammabili</option>
+          <option value="liq1">Liquido gruppo 1 — infiammabili, tossici</option>
+        </select></div>
+      <div class="field"><label for="ps">PS — pressione massima ammissibile</label>
+        <div class="unit"><input id="ps" type="number" min="0" step="0.1" inputmode="decimal"><span>bar</span></div></div>
+      <div class="field" id="f-v"><label for="v">V — volume</label>
+        <div class="unit"><input id="v" type="number" min="0" step="1" inputmode="decimal"><span>L</span></div></div>
+      <div class="field" id="f-dn" hidden><label for="dn">DN — diametro nominale</label>
+        <div class="unit"><input id="dn" type="number" min="0" step="1" inputmode="numeric"><span>DN</span></div></div>
+      <div class="field" id="f-ts" hidden><label for="ts">TS — temperatura massima</label>
+        <div class="unit"><input id="ts" type="number" step="1" inputmode="numeric"><span>°C</span></div></div>
+    </div>
+    <div class="checks">
+      <label class="check" id="c-corr"><input type="checkbox" id="noCorrosione"><span>Non soggetto a corrosione interna ed esterna<small>Es. aria da essiccatore, azoto, recipiente zincato o protetto. Condizione da documentare (art. 11 c.1 lett. a).</small></span></label>
+      <label class="check" id="c-frigo"><input type="checkbox" id="frigo"><span>Fa parte di un impianto frigorifero<small>Senza recipienti di volume e pressione maggiori (art. 11 c.1 lett. b).</small></span></label>
+      <label class="check" id="c-auto" hidden><input type="checkbox" id="autoproduttore"><span>Recipiente autoproduttore di vapore<small>Distingue art. 11 c.1 lett. c) e d).</small></span></label>
+      <label class="check" id="c-inst" hidden><input type="checkbox" id="instabile"><span>Gas instabile (es. acetilene)<small>Categoria PED I/II elevata a III; periodicità biennale.</small></span></label>
+      <label class="check" id="c-ins"><input type="checkbox" id="insiemeVerificato"><span>Insieme con accessori di sicurezza già verificati da organismo notificato o ispettorato utilizzatori<small>Art. 5 c.1 lett. d): esclude la verifica di messa in servizio.</small></span></label>
+    </div>
+    <div class="examples" aria-label="Casi di esempio">
+      <button type="button" data-ex="spv">Esempio: serbatoio aria 200 L · 10 bar</button>
+      <button type="button" data-ex="aria500">Aria 500 L · 11 bar (PED)</button>
+      <button type="button" data-ex="gpl">GPL 3 m³ · 17,6 bar</button>
+      <button type="button" data-ex="gv">Generatore vapore 2000 L · 12 bar</button>
+      <button type="button" data-ex="tubo">Tubazione vapore DN 300 · 40 bar · 400 °C</button>
+    </div>
+  </section>
+
+  <div id="avvisi"></div>
+
+  <section aria-labelledby="sum-t">
+    <h2 id="sum-t">Esito</h2>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <section aria-labelledby="trail-t">
+    <h2 id="trail-t">Percorso di valutazione</h2>
+    <div class="trail" id="trail"></div>
+  </section>
+
+  <section class="info" aria-label="Indicazioni operative">
+    <div class="box"><div class="lbl">Chi esegue le verifiche</div>
+      <ul>
+        <li>Verifica di messa in servizio: INAIL, su richiesta tramite CIVA.</li>
+        <li>Prima verifica periodica: INAIL, entro 45 giorni dalla richiesta; trascorsi inutilmente, soggetto abilitato a scelta del datore di lavoro (art. 71 c.11 D.Lgs. 81/2008).</li>
+        <li>Verifiche successive: ASL/ARPA o soggetto abilitato, a scelta del datore di lavoro.</li>
+      </ul></div>
+    <div class="box"><div class="lbl">Da ricordare in audit</div>
+      <ul>
+        <li>Le cadenze decorrono dalla data della dichiarazione di messa in servizio (art. 15 c.1 D.M. 329/2004).</li>
+        <li>Se il manuale del fabbricante prevede intervalli più brevi, prevalgono quelli (art. 10 c.3).</li>
+        <li>Verifiche scadute: messa fuori esercizio fino a nuova verifica (art. 7 c.1).</li>
+        <li>Valvole di sicurezza: taratura entro i limiti del fabbricante e comunque entro la periodicità di riqualificazione (art. 13).</li>
+      </ul></div>
+  </section>
+
+  <p class="foot">Lo strumento applica il testo del D.M. 329/2004 (artt. 2, 4, 5, 6, 10, 11 e Allegati A/B), l'Allegato VII del D.Lgs. 81/2008 e i limiti delle tabelle 1–9 dell'Allegato II della Direttiva 2014/68/UE. Non considera: insiemi e recipienti a più camere (si prende la categoria più alta), attrezzature ante-PED omologate ISPESL, regimi specifici per serbatoi GPL (D.M. 29/02/1988, D.M. 23/09/2004), generatori di acqua surriscaldata, deroghe ex art. 10 c.5. Nei casi al limite delle tabelle PED verificare sul grafico ufficiale. Fonti: <a href="https://eur-lex.europa.eu/legal-content/IT/TXT/?uri=CELEX:32014L0068">Dir. 2014/68/UE</a> · <a href="https://www.frareg.com/cms/wp-content/uploads/DM_329_01122004.pdf">D.M. 329/2004 (G.U. n. 22 del 28/01/2005)</a> · <a href="https://tussl.it/allegati/allegato-vii">D.Lgs. 81/2008 All. VII</a>.</p>
+</div>
+
+<script>
+// Logica di valutazione — PED 2014/68/UE All. II, D.M. 329/2004, D.Lgs. 81/2008 art. 71 c.11 + All. VII
+// fluido: gas2 | vapore | gas1 | liq1 | liq2
+// tipo: recipiente | semplice | generatore | tubazione
+
+function catPED(inp) {
+  const { tipo, fluido, PS, V, DN, TS, instabile } = inp;
+  if (!(PS > 0.5)) return { cat: 'FUORI', tab: '—', why: 'PS ≤ 0,5 bar: fuori dal campo PED (art. 1 par. 1)' };
+
+  if (tipo === 'semplice') {
+    // Fuori PED (art. 1 par. 2 lett. ... rinvio Dir. 2014/29/UE); categoria "equivalente" via Tab. 2 ai fini art. 10 c.1 D.M. 329
+    const c = tab2(PS, V);
+    return { cat: c.cat, tab: 'Tab. 2 (equivalente, art. 10 c.1 D.M. 329)', why: c.why, spv: true };
+  }
+  if (tipo === 'generatore') {
+    const PV = PS * V;
+    if (!(V > 2)) return { cat: 'SEP', tab: 'Tab. 5', why: 'V ≤ 2 L: art. 4 par. 3 (corretta prassi costruttiva)' };
+    if (PS > 32 || PV > 3000 || V > 1000) return { cat: 'IV', tab: 'Tab. 5', why: 'PS > 32 bar oppure PS·V > 3000 oppure V > 1000 L' };
+    if (PV <= 50) return { cat: 'I', tab: 'Tab. 5', why: 'PS·V ≤ 50 bar·L' };
+    if (PV <= 200) return { cat: 'II', tab: 'Tab. 5', why: '50 < PS·V ≤ 200 bar·L' };
+    return { cat: 'III', tab: 'Tab. 5', why: '200 < PS·V ≤ 3000 bar·L' };
+  }
+  if (tipo === 'tubazione') {
+    const PD = PS * DN;
+    if (fluido === 'gas1') {
+      if (!(DN > 25)) return { cat: 'SEP', tab: 'Tab. 6', why: 'DN ≤ 25' };
+      let c;
+      if (DN <= 100 && PD <= 1000) c = 'I';
+      else if (DN <= 100 || (DN <= 350 && PD <= 3500)) c = 'II';
+      else c = 'III';
+      let why = `DN ${DN}, PS·DN ${fmt(PD)} bar`;
+      if (instabile && (c === 'I' || c === 'II')) { c = 'III'; why += ' — gas instabile: elevata a III'; }
+      return { cat: c, tab: 'Tab. 6', why };
+    }
+    if (fluido === 'gas2' || fluido === 'vapore') {
+      if (!(DN > 32 && PD > 1000)) return { cat: 'SEP', tab: 'Tab. 7', why: 'DN ≤ 32 oppure PS·DN ≤ 1000 bar' };
+      let c;
+      if (DN <= 100 || PD <= 3500) c = 'I';
+      else if (DN <= 250 || PD <= 5000) c = 'II';
+      else c = 'III';
+      let why = `DN ${DN}, PS·DN ${fmt(PD)} bar`;
+      if (c === 'II' && TS > 350) { c = 'III'; why += ' — TS > 350 °C: elevata a III'; }
+      return { cat: c, tab: 'Tab. 7', why };
+    }
+    if (fluido === 'liq1') {
+      if (!(DN > 25 && PD > 2000)) return { cat: 'SEP', tab: 'Tab. 8', why: 'DN ≤ 25 oppure PS·DN ≤ 2000 bar' };
+      if (PS <= 10) return { cat: 'I', tab: 'Tab. 8', why: 'PS ≤ 10 bar' };
+      if (PS <= 500) return { cat: 'II', tab: 'Tab. 8', why: '10 < PS ≤ 500 bar' };
+      return { cat: 'III', tab: 'Tab. 8', why: 'PS > 500 bar' };
+    }
+    if (fluido === 'liq2') {
+      if (!(PS > 10 && DN > 200 && PD > 5000)) return { cat: 'SEP', tab: 'Tab. 9', why: 'PS ≤ 10 bar oppure DN ≤ 200 oppure PS·DN ≤ 5000 bar' };
+      if (PS > 500) return { cat: 'II', tab: 'Tab. 9', why: 'PS > 500 bar' };
+      return { cat: 'I', tab: 'Tab. 9', why: '10 < PS ≤ 500 bar' };
+    }
+  }
+  // recipiente PED
+  const PV = PS * V;
+  if (fluido === 'gas1') {
+    let r;
+    if (V <= 1) {
+      if (PS <= 200) r = { cat: 'SEP', why: 'V ≤ 1 L e PS ≤ 200 bar' };
+      else if (PS <= 1000) r = { cat: 'III', why: 'V ≤ 1 L e 200 < PS ≤ 1000 bar' };
+      else r = { cat: 'IV', why: 'V ≤ 1 L e PS > 1000 bar' };
+    } else if (PV <= 25) r = { cat: 'SEP', why: 'PS·V ≤ 25 bar·L' };
+    else if (PV <= 50) r = { cat: 'I', why: '25 < PS·V ≤ 50 bar·L' };
+    else if (PV <= 200) r = { cat: 'II', why: '50 < PS·V ≤ 200 bar·L' };
+    else if (PV <= 1000) r = { cat: 'III', why: '200 < PS·V ≤ 1000 bar·L' };
+    else r = { cat: 'IV', why: 'PS·V > 1000 bar·L' };
+    if (instabile && (r.cat === 'I' || r.cat === 'II')) { r.cat = 'III'; r.why += ' — gas instabile: elevata a III'; }
+    r.tab = 'Tab. 1'; return r;
+  }
+  if (fluido === 'gas2' || fluido === 'vapore') { const r = tab2(PS, V); r.tab = 'Tab. 2'; return r; }
+  if (fluido === 'liq1') {
+    let r;
+    if (V <= 1) r = PS > 500 ? { cat: 'II', why: 'V ≤ 1 L e PS > 500 bar' } : { cat: 'SEP', why: 'V ≤ 1 L e PS ≤ 500 bar' };
+    else if (!(PV > 200 || PS > 500)) r = { cat: 'SEP', why: 'PS·V ≤ 200 bar·L e PS ≤ 500 bar' };
+    else if (PS <= 10) r = { cat: 'I', why: 'PS ≤ 10 bar' };
+    else if (PS <= 500) r = { cat: 'II', why: '10 < PS ≤ 500 bar' };
+    else r = { cat: 'III', why: 'PS > 500 bar' };
+    r.tab = 'Tab. 3'; return r;
+  }
+  if (fluido === 'liq2') {
+    let r;
+    if (!((PS > 10 && PV > 10000) || PS > 1000)) r = { cat: 'SEP', why: 'PS ≤ 10 bar oppure PS·V ≤ 10.000 bar·L (con PS ≤ 1000 bar)' };
+    else if (PS > 500 && V > 10) r = { cat: 'II', why: 'PS > 500 bar e V > 10 L' };
+    else r = { cat: 'I', why: 'PS > 10 bar e PS·V > 10.000 bar·L' };
+    r.tab = 'Tab. 4'; return r;
+  }
+  return { cat: '?', tab: '—', why: '' };
+}
+
+function tab2(PS, V) {
+  const PV = PS * V;
+  if (V <= 1) {
+    if (PS <= 1000) return { cat: 'SEP', why: 'V ≤ 1 L e PS ≤ 1000 bar' };
+    if (PS <= 3000) return { cat: 'III', why: 'V ≤ 1 L e 1000 < PS ≤ 3000 bar' };
+    return { cat: 'IV', why: 'V ≤ 1 L e PS > 3000 bar' };
+  }
+  if (PV <= 50 && PS <= 1000) return { cat: 'SEP', why: 'PS·V ≤ 50 bar·L' };
+  if (PV <= 200) return { cat: 'I', why: '50 < PS·V ≤ 200 bar·L' };
+  if (PV <= 1000) return { cat: 'II', why: '200 < PS·V ≤ 1000 bar·L' };
+  if (PV <= 3000) return { cat: 'III', why: '1000 < PS·V ≤ 3000 bar·L' };
+  if (PS <= 4) return { cat: 'III', why: 'PS·V > 3000 bar·L ma PS ≤ 4 bar' };
+  return { cat: 'IV', why: 'PS·V > 3000 bar·L e PS > 4 bar' };
+}
+
+function fmt(n) { return Number(n).toLocaleString('it-IT', { maximumFractionDigits: 1 }); }
+const isCat = c => ['I', 'II', 'III', 'IV'].includes(c);
+
+function valuta(inp) {
+  const { tipo, fluido, PS, V, DN, TS } = inp;
+  const out = { avvisi: [], note: [] };
+  const ped = catPED(inp);
+  out.ped = ped;
+
+  // Validazione recipiente semplice
+  if (tipo === 'semplice') {
+    if (fluido !== 'gas2') out.avvisi.push('I recipienti semplici (Dir. 2014/29/UE) contengono solo aria o azoto: con questo fluido l\'attrezzatura va valutata come recipiente PED.');
+    if (PS > 30) out.avvisi.push('PS > 30 bar: oltre il limite dei recipienti semplici (Dir. 2014/29/UE). Valutare come recipiente PED.');
+    if (PS * V > 10000) out.avvisi.push('PS·V > 10.000 bar·L: oltre il limite dei recipienti semplici. Valutare come recipiente PED.');
+  }
+
+  // ---------- D.M. 329/2004 art. 2: campo di applicazione
+  let escl = null;
+  if (!(PS > 0.5)) escl = 'art. 2 c.1 lett. c) — PS ≤ 0,5 bar';
+  else if (tipo === 'generatore' && V <= 25 && PS <= 32) escl = 'art. 2 c.1 lett. e) — generatore con V ≤ 25 L e PS ≤ 32 bar';
+  else if (tipo === 'generatore' && PS * V <= 300 && PS <= 10) escl = 'art. 2 c.1 lett. f) — generatore con PS·V ≤ 300 bar·L e PS ≤ 10 bar';
+  else if ((tipo === 'recipiente' || tipo === 'semplice') && (V <= 25 || (PS <= 12 && V <= 50)))
+    escl = V <= 25 ? 'art. 2 c.1 lett. i) — recipiente con V ≤ 25 L' : 'art. 2 c.1 lett. i) — recipiente con PS ≤ 12 bar e V ≤ 50 L';
+  else if (tipo === 'tubazione' && DN <= 80) escl = 'art. 2 c.1 lett. bb) — tubazione con DN ≤ 80';
+  else if (tipo !== 'semplice' && ped.cat === 'SEP') escl = 'art. 2 c.1 lett. g) — attrezzatura dell\'art. 3 c.3 D.Lgs. 93/2000 (corretta prassi costruttiva, fuori dalle categorie PED)';
+  else if (ped.cat === 'FUORI') escl = 'fuori campo PED';
+  out.dm329 = escl ? { applica: false, motivo: escl } : { applica: true };
+
+  if (!out.dm329.applica) {
+    out.dichiarazione = { obbligo: false, motivo: 'Attrezzatura esclusa dal D.M. 329/2004 (' + escl + ').' };
+    out.verificaMS = { obbligo: false, motivo: 'Esclusa (art. 5 c.1 lett. a: già esclusa dall\'art. 2).' };
+    out.periodiche = { obbligo: false, motivo: 'Nessuna verifica periodica ai sensi del D.M. 329/2004 / All. VII D.Lgs. 81/2008.' };
+    return out;
+  }
+
+  // ---------- Dichiarazione di messa in servizio (art. 6)
+  // ---------- Verifica di messa in servizio (art. 4, esclusioni art. 5)
+  let esclMS = null;
+  if (tipo === 'semplice' && PS <= 12 && PS * V < 8000) esclMS = 'art. 5 c.1 lett. c) — recipiente semplice con PS ≤ 12 bar e PS·V < 8000 bar·L';
+  else if (inp.insiemeVerificato) esclMS = 'art. 5 c.1 lett. d) — insieme con accessori di sicurezza/controllo già verificati da organismo notificato o ispettorato utilizzatori (efficienza documentata nella dichiarazione)';
+  out.dichiarazione = {
+    obbligo: true,
+    servizio: esclMS ? 'CIVA — "Dichiarazione di messa in servizio art. 5 D.M. 329/04"' : 'CIVA — "Verifica e dichiarazione di messa in servizio" (richiesta contestuale)',
+    motivo: esclMS ? 'art. 6 c.1 e c.4 — dichiarazione con attestazione dell\'utilizzatore su installazione, efficienza e uso conforme' : 'art. 6 c.1 — all\'atto della messa in servizio, a INAIL e ASL competente'
+  };
+  out.verificaMS = esclMS
+    ? { obbligo: false, motivo: esclMS }
+    : { obbligo: true, motivo: 'art. 4 — verifica di primo impianto (corretta installazione) da parte di INAIL; ammessa la temporanea messa in funzione ai soli fini della verifica (art. 4 c.4)' };
+
+  // ---------- Riqualificazione periodica: esenzioni art. 11
+  const PV = PS * V;
+  let ex = null;
+  if (tipo === 'recipiente' || tipo === 'semplice') {
+    if ((fluido === 'gas2' || fluido === 'liq2') && fluido !== 'vapore' && inp.noCorrosione && PS <= 12 && PV <= 12000)
+      ex = 'art. 11 c.1 lett. a) — fluido gruppo 2 (non vapore), non soggetto a corrosione interna ed esterna, PS ≤ 12 bar e PS·V ≤ 12.000 bar·L';
+    else if (fluido === 'liq2') ex = 'art. 11 c.1 lett. g) — recipiente per liquidi del gruppo 2';
+    else if (inp.frigo && V <= 1000 && PS <= 30) ex = 'art. 11 c.1 lett. b) — recipiente di impianto frigorifero con V ≤ 1000 L e PS ≤ 30 bar';
+    else if (fluido === 'vapore' && inp.autoproduttore && PV <= 300 && PS <= 10) ex = 'art. 11 c.1 lett. c) — recipiente di vapore autoproduttore con PS·V ≤ 300 e PS ≤ 10 bar';
+    else if (fluido === 'vapore' && !inp.autoproduttore && PV <= 400 && PS <= 10) ex = 'art. 11 c.1 lett. d) — recipiente di vapore non autoproduttore con PS·V ≤ 400 e PS ≤ 10 bar';
+  }
+  if (tipo === 'tubazione' && (fluido === 'gas2' || fluido === 'vapore' || fluido === 'liq2') && (ped.cat === 'I' || ped.cat === 'II'))
+    ex = 'art. 11 c.1 lett. h) — tubazione per fluidi del gruppo 2 di categoria I o II';
+  if (tipo === 'tubazione' && fluido === 'liq2') ex = ex || 'All. B D.M. 329/2004 — tubazioni per liquidi del gruppo 2: nessuna verifica';
+
+  // ---------- Periodicità (All. A/B D.M. 329 = All. VII D.Lgs. 81/2008)
+  let per = null; // {funz, integ, interna, riga}
+  const c = ped.cat;
+  if (!ex) {
+    if (tipo === 'generatore') per = { funz: 2, interna: 2, integ: 10, riga: 'Gruppo 2 — Generatori di vapor d\'acqua' };
+    else if (tipo === 'tubazione') {
+      if (fluido === 'gas1') per = { funz: 5, integ: 10, riga: 'Gruppo 1 — Tubazioni per gas, vapori e liquidi surriscaldati, cat. I–III' };
+      else if (fluido === 'liq1') per = { funz: 5, integ: 10, riga: 'Gruppo 1 — Tubazioni per liquidi, cat. I–III' };
+      else if ((fluido === 'gas2' || fluido === 'vapore') && c === 'III') {
+        per = TS > 350
+          ? { funz: 5, integ: 10, riga: 'Gruppo 2 — Tubazioni gas/vapori/liquidi surriscaldati cat. III, TS > 350 °C' }
+          : { funz: null, integ: 10, riga: 'Gruppo 2 — Tubazioni gas/vapori/liquidi surriscaldati cat. III, TS < 350 °C' };
+        if (TS === 350) out.avvisi.push('TS = 350 °C esatti: l\'All. VII distingue solo TS < 350 e TS > 350. Verificare con l\'organo di vigilanza.');
+      }
+    } else { // recipienti
+      if (!isCat(c)) per = null;
+      else if (fluido === 'gas1') {
+        per = (inp.instabile || c === 'III' || c === 'IV')
+          ? { funz: 2, integ: 10, riga: inp.instabile ? 'Gruppo 1 — Recipienti contenenti gas instabili, cat. I–IV' : 'Gruppo 1 — Recipienti/insiemi cat. III e IV' }
+          : { funz: 4, integ: 10, riga: 'Gruppo 1 — Recipienti/insiemi cat. I e II' };
+      } else if (fluido === 'liq1') per = { funz: 5, integ: 10, riga: 'Gruppo 1 — Recipienti per liquidi cat. I–III' };
+      else if (fluido === 'vapore') per = { funz: 3, integ: 10, riga: 'Gruppo 2 — Recipienti di vapore d\'acqua e acqua surriscaldata, cat. I–IV' };
+      else if (fluido === 'gas2') {
+        per = (c === 'III' || c === 'IV')
+          ? { funz: 3, integ: 10, riga: 'Gruppo 2 — Recipienti gas compressi, liquefatti, disciolti o vapori diversi dal vapor d\'acqua, cat. III e IV' }
+          : { funz: 4, integ: 10, riga: 'Gruppo 2 — Recipienti gas compressi, liquefatti, disciolti o vapori diversi dal vapor d\'acqua, cat. I e II' };
+      }
+    }
+  }
+  if (ex) out.periodiche = { obbligo: false, motivo: ex };
+  else if (!per) out.periodiche = { obbligo: false, motivo: 'Nessuna riga dell\'All. A/B D.M. 329/2004 (All. VII D.Lgs. 81/2008) per questa combinazione di attrezzatura, fluido e categoria.' };
+  else out.periodiche = { obbligo: true, ...per };
+
+  // Avvisi su art. 11 lett. a non applicabile per corrosione
+  if ((tipo === 'recipiente' || tipo === 'semplice') && fluido === 'gas2' && !inp.noCorrosione && PS <= 12 && PV <= 12000)
+    out.note.push('Se il recipiente non è soggetto a corrosione interna ed esterna (es. aria trattata da essiccatore, azoto, recipiente zincato o con protezione anticorrosiva), si applica l\'esenzione art. 11 c.1 lett. a): spuntare la casella per vederne l\'effetto. La condizione va documentata.');
+  return out;
+}
+
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pill = (ok, yesTxt, noTxt) => ok === null ? `<span class="pill na">${noTxt}</span>` : ok ? `<span class="pill yes">${yesTxt}</span>` : `<span class="pill no">${noTxt}</span>`;
+const anni = n => n === 1 ? 'ogni anno' : `ogni ${n} anni`;
+const nomeAnni = {2:'Biennale',3:'Triennale',4:'Quadriennale',5:'Quinquennale',10:'Decennale'};
+
+const ESEMPI = {
+  spv:     {tipo:'semplice',  fluido:'gas2',   ps:10,   v:200},
+  aria500: {tipo:'recipiente',fluido:'gas2',   ps:11,   v:500},
+  gpl:     {tipo:'recipiente',fluido:'gas1',   ps:17.6, v:3000},
+  gv:      {tipo:'generatore',fluido:'vapore', ps:12,   v:2000},
+  tubo:    {tipo:'tubazione', fluido:'vapore', ps:40,   dn:300, ts:400}
+};
+const CHECKS = ['noCorrosione','frigo','autoproduttore','instabile','insiemeVerificato'];
+
+function leggi(){
+  const n = id => { const x = parseFloat($(id).value); return isNaN(x) ? NaN : x; };
+  const o = { tipo:$('tipo').value, fluido:$('fluido').value, PS:n('ps'), V:n('v'), DN:n('dn'), TS:n('ts') };
+  CHECKS.forEach(k => o[k] = $(k).checked && !$(k).closest('.check').hidden);
+  return o;
+}
+
+function aggiornaCampi(){
+  const t = $('tipo').value, f = $('fluido').value;
+  const tubo = t === 'tubazione';
+  $('f-v').hidden = tubo; $('f-dn').hidden = !tubo; $('f-ts').hidden = !tubo;
+  const rec = t === 'recipiente' || t === 'semplice';
+  $('c-corr').hidden = !(rec && f === 'gas2');
+  $('c-frigo').hidden = !(rec && (f === 'gas1' || f === 'gas2'));
+  $('c-auto').hidden = !(rec && f === 'vapore');
+  $('c-inst').hidden = f !== 'gas1' || t === 'generatore';
+  $('c-ins').hidden = false;
+  if (t === 'generatore' && f !== 'vapore') $('fluido').value = 'vapore';
+}
+
+function render(){
+  aggiornaCampi();
+  const i = leggi();
+  const tubo = i.tipo === 'tubazione';
+  const mancano = isNaN(i.PS) || (tubo ? isNaN(i.DN) : isNaN(i.V)) || (tubo && (i.fluido === 'gas2' || i.fluido === 'vapore') && isNaN(i.TS));
+  if (mancano){
+    $('psv-head').textContent = '';
+    $('avvisi').innerHTML = '<div class="note">Inserisci PS e ' + (tubo ? 'DN' + ((i.fluido==='gas2'||i.fluido==='vapore') ? ' e TS' : '') : 'V') + ' per vedere l\'esito.</div>';
+    $('summary').innerHTML = ''; $('trail').innerHTML = ''; return;
+  }
+  if (tubo && isNaN(i.TS)) i.TS = 0;
+  const r = valuta(i);
+  const prod = tubo ? `PS·DN = ${fmt(i.PS * i.DN)} bar` : `PS·V = ${fmt(i.PS * i.V)} bar·L`;
+  $('psv-head').textContent = prod;
+
+  let av = r.avvisi.map(a => `<div class="alert">${esc(a)}</div>`).join('');
+  if (i.fluido === 'gas1' && !tubo && i.tipo !== 'generatore') av += '<div class="note">Serbatoi GPL: verificare i regimi specifici (D.M. 29/02/1988, riqualificazione con emissione acustica D.M. 23/09/2004, eventuali esoneri INAIL dalla verifica di funzionamento).</div>';
+  $('avvisi').innerHTML = av;
+
+  const cat = r.ped.cat;
+  const catTxt = cat === 'FUORI' ? 'Fuori PED' : cat === 'SEP' ? 'Art. 4 par. 3' : (r.ped.spv ? `Equiv. cat. ${cat}` : `Categoria ${cat}`);
+  const per = r.periodiche;
+  const perTxt = per.obbligo ? (per.funz ? `${nomeAnni[per.funz]} / ${nomeAnni[per.integ].toLowerCase()}` : `${nomeAnni[per.integ]} (sola integrità)`) : 'Nessuna';
+  $('summary').innerHTML = `
+    <div class="tile"><span class="lbl">Classificazione</span><span class="val">${catTxt}</span><span class="sub">${esc(r.ped.tab)}${r.ped.spv ? ' · recipiente semplice, fuori PED' : ''}</span></div>
+    <div class="tile"><span class="lbl">Dichiarazione messa in servizio</span>${pill(r.dichiarazione.obbligo,'OBBLIGATORIA','NON DOVUTA')}<span class="sub">${r.dichiarazione.obbligo ? 'Tramite CIVA, prima dell\'avvio' : 'Esclusa dal D.M. 329/2004'}</span></div>
+    <div class="tile"><span class="lbl">Verifica messa in servizio</span>${pill(r.verificaMS.obbligo,'OBBLIGATORIA','ESCLUSA')}<span class="sub">${r.verificaMS.obbligo ? 'INAIL, art. 4' : esc(r.verificaMS.motivo.split(' — ')[0])}</span></div>
+    <div class="tile"><span class="lbl">Verifiche periodiche</span>${pill(per.obbligo,'OBBLIGATORIE','ESENTE')}<span class="sub">${esc(perTxt)}</span></div>`;
+
+  const steps = [];
+  steps.push({ t:'Classificazione PED', ok:null,
+    p: cat === 'FUORI' ? r.ped.why : r.ped.spv
+      ? `Recipiente semplice: escluso dalla PED, soggetto alla Dir. 2014/29/UE. Ai soli fini della periodicità il D.M. 329/2004 (art. 10 c.1) lo classifica con le categorie PED: tabella 2, ${r.ped.why} → categoria ${cat}.`
+      : (cat === 'SEP' ? `${r.ped.why}: sotto i limiti dell'art. 4 par. 1, attrezzatura progettata secondo corretta prassi costruttiva, senza marcatura CE PED.` : `${r.ped.why} → categoria ${cat}.`),
+    ref: r.ped.spv ? 'Dir. 2014/29/UE · D.M. 329/2004 art. 10 c.1 · Dir. 2014/68/UE All. II tab. 2' : `Dir. 2014/68/UE art. 4 e All. II, ${r.ped.tab}` });
+  steps.push({ t:'Campo di applicazione D.M. 329/2004', ok:r.dm329.applica, yes:'SI APPLICA', no:'ESCLUSA',
+    p: r.dm329.applica ? 'Nessuna delle esclusioni dell\'art. 2 è soddisfatta.' : `Esclusa: ${r.dm329.motivo}. Restano gli obblighi generali (art. 71 D.Lgs. 81/2008: manutenzione, idoneità, controlli secondo istruzioni del fabbricante).`,
+    ref:'D.M. 329/2004 artt. 1–2' });
+  steps.push({ t:'Dichiarazione di messa in servizio', ok:r.dichiarazione.obbligo, yes:'OBBLIGATORIA', no:'NON DOVUTA',
+    p: r.dichiarazione.obbligo
+      ? `Da inviare all'atto della messa in servizio con il servizio ${r.dichiarazione.servizio}. Contenuto: elenco attrezzature con pressione, temperatura, capacità e fluido; relazione tecnica con schema d'impianto e misure di sicurezza; dichiarazione di installazione conforme al manuale d'uso; verbale di verifica art. 4 ove prescritto; elenco componenti in scorrimento viscoso o fatica oligociclica.`
+      : r.dichiarazione.motivo,
+    ref: r.dichiarazione.obbligo ? 'D.M. 329/2004 art. 6 c.1' + (r.verificaMS.obbligo ? '' : ' e c.4') : 'D.M. 329/2004 art. 2' });
+  steps.push({ t:'Verifica di messa in servizio (primo impianto)', ok:r.verificaMS.obbligo, yes:'OBBLIGATORIA', no:'ESCLUSA',
+    p: r.verificaMS.obbligo ? 'Accertamento della corretta installazione da parte di INAIL, su richiesta dell\'utilizzatore. Riguarda attrezzature installate e assemblate dall\'utilizzatore sull\'impianto (art. 4 c.1). Ammessa la messa in funzione temporanea ai soli fini della verifica.' : `Esclusa: ${r.verificaMS.motivo}.`,
+    ref:'D.M. 329/2004 artt. 4–5' });
+  let pp;
+  if (per.obbligo){
+    const boxes = [];
+    if (per.funz) boxes.push(`<div><b>${nomeAnni[per.funz]}</b><span>Verifica di funzionamento · ${anni(per.funz)}</span></div>`);
+    if (per.interna) boxes.push(`<div><b>${nomeAnni[per.interna]}</b><span>Visita interna · ${anni(per.interna)}</span></div>`);
+    boxes.push(`<div><b>${nomeAnni[per.integ]}</b><span>Verifica di integrità · ${anni(per.integ)}</span></div>`);
+    pp = `Riga applicabile: ${esc(per.riga)}.<div class="freq">${boxes.join('')}</div>`;
+  } else pp = esc(per.motivo) + '.';
+  steps.push({ t:'Riqualificazione periodica', ok:per.obbligo, yes:'OBBLIGATORIA', no:'ESENTE', p:pp, raw:true,
+    ref:'D.M. 329/2004 artt. 10–13, All. A/B · D.Lgs. 81/2008 art. 71 c.11 e All. VII' });
+  r.note.forEach(n => steps.push({ t:'Da verificare', ok:null, p:n, ref:'D.M. 329/2004 art. 11 c.1 lett. a)' }));
+
+  $('trail').innerHTML = steps.map((s, k) => `
+    <div class="step"><div class="n">${String(k+1).padStart(2,'0')}</div><div>
+      <h3>${esc(s.t)}${s.ok === null ? '' : ' ' + pill(s.ok, s.yes, s.no)}</h3>
+      <p>${s.raw ? s.p : esc(s.p)}</p><div class="ref">${esc(s.ref)}</div></div></div>`).join('');
+}
+
+function carica(ex){
+  $('tipo').value = ex.tipo; $('fluido').value = ex.fluido;
+  $('ps').value = ex.ps ?? ''; $('v').value = ex.v ?? ''; $('dn').value = ex.dn ?? ''; $('ts').value = ex.ts ?? '';
+  CHECKS.forEach(k => $(k).checked = !!ex[k]);
+  render();
+}
+
+document.querySelectorAll('select, input').forEach(el => el.addEventListener('input', render));
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => carica(ESEMPI[b.dataset.ex])));
+if ($('ps').value === '') carica(ESEMPI.spv); else render();
+</script>
+
+</body>
+</html>

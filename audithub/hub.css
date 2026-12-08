@@ -1,0 +1,72 @@
+/* AuditHub: palette e struttura comuni a tutte le pagine.
+   Idea: registro tecnico da studio di audit. Blu petrolio per la struttura, arancio segnaletico per ciò che richiede attenzione.
+   Layout: barra di navigazione fissa in alto, contenuto in colonna larga, pannelli bianchi su fondo grigio-azzurro. */
+:root{
+  --bg:#EDF0F3; --surface:#FFFFFF; --ink:#0F1B25; --muted:#55636F; --line:#D2D9E0; --soft:#E3E9EE;
+  --brand:#0E3A52; --brand-ink:#FFFFFF; --brand-text:#0E3A52; --brand-soft:#D9E6EE;
+  --accent:#C4560F; --accent-text:#A24509; --on-accent:#FFFFFF;
+  --a-bg:#E3F1E8; --a-ink:#1C6638;
+  --il1:#0E3A52; --il2:#D9E6EE; --il3:#FFFFFF; --il4:#9DB6C6;
+  --b-bg:#FBEFD3; --b-ink:#764E00;
+  --c-bg:#FADFD9; --c-ink:#9E2813;
+  --f-display:'IBM Plex Sans Condensed','IBM Plex Sans','Arial Narrow',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1319; --surface:#131E27; --ink:#E5ECF1; --muted:#96A5B1; --line:#25323C; --soft:#1A2630;
+    --brand:#113A52; --brand-ink:#F2F7FA; --brand-text:#86C5DD; --brand-soft:#17303F;
+    --accent:#F28A3F; --accent-text:#F5A268; --on-accent:#1A0E05;
+    --il1:#6FB4CF; --il2:#16303F; --il3:#0E1920; --il4:#2E5468;
+    --a-bg:#14301F; --a-ink:#7FD19A;
+    --b-bg:#33280F; --b-ink:#EBC463;
+    --c-bg:#3A1A14; --c-ink:#F29A87;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B1319; --surface:#131E27; --ink:#E5ECF1; --muted:#96A5B1; --line:#25323C; --soft:#1A2630;
+  --brand:#113A52; --brand-ink:#F2F7FA; --brand-text:#86C5DD; --brand-soft:#17303F;
+  --accent:#F28A3F; --accent-text:#F5A268; --on-accent:#1A0E05;
+  --il1:#6FB4CF; --il2:#16303F; --il3:#0E1920; --il4:#2E5468;
+  --a-bg:#14301F; --a-ink:#7FD19A;
+  --b-bg:#33280F; --b-ink:#EBC463;
+  --c-bg:#3A1A14; --c-ink:#F29A87;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Barra di navigazione */
+.ah-bar{position:sticky;top:0;z-index:50;background:var(--brand);color:var(--brand-ink);padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));border-bottom:3px solid var(--accent)}
+.ah-bar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
+.ah-brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:1.25rem;letter-spacing:.01em}
+.ah-brand svg{width:30px;height:30px;flex:none}
+.ah-nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 380px;min-width:0;scrollbar-width:none}
+.ah-nav::-webkit-scrollbar{display:none}
+.ah-nav a{color:inherit;text-decoration:none;white-space:nowrap;font-size:.9rem;font-weight:500;padding:8px 12px;border-radius:6px;opacity:.82}
+.ah-nav a:hover{opacity:1;background:rgba(255,255,255,.1)}
+.ah-nav a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.16)}
+.ah-nav a .st{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;margin-left:6px;padding:1px 5px;border:1px solid currentColor;border-radius:3px;opacity:.75}
+
+/* Elementi condivisi dalle pagine nuove */
+.ah-wrap{max-width:1180px;margin:0 auto;padding-block:clamp(24px,4vw,44px) 56px;padding-inline:16px}
+.ah-eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-text)}
+.ah-h1{font-family:var(--f-display);font-weight:600;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.08;margin:6px 0 10px;text-wrap:balance;letter-spacing:-.005em}
+.ah-lead{color:var(--muted);max-width:68ch;margin:0}
+.ah-foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);max-width:90ch}
+@media (max-width:560px){.ah-bar-in{gap:2px}.ah-nav{flex-basis:100%}}
+
+/* Illustrazioni */
+.ill{display:block;width:100%;height:auto}
+.ill .b{fill:var(--il1)} .ill .bs{fill:var(--il2)} .ill .s{fill:var(--il3)} .ill .t{fill:var(--il4)} .ill .a{fill:var(--accent)}
+.ill .sk{stroke:var(--il1);stroke-width:4;stroke-linejoin:round}
+.ill .l{fill:none;stroke:var(--il1);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.ill .la{fill:none;stroke:var(--accent);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ill .ln{fill:none;stroke:var(--il4);stroke-width:4;stroke-linecap:round}
+.ill text{fill:var(--il1)}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Attività antincendio DPR 151</title>
+<meta name="claude:search" content="Elenco delle 80 attività soggette ai controlli di prevenzione incendi (Allegato I del DPR 151/2011) con le sottoclassi e la categoria A, B o C. Si scrive una parola chiave o un numero e l'elenco si restringe subito; si può filtrare per categoria e per settore. In alto una sintesi delle procedure per categoria. Aspetto da registro tecnico in blu petrolio e arancio.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="hub.css">
+<style>
+/* Layout: testata con illustrazione, quattro schede di procedura, poi ricerca e elenco a schede apribili. */
+.head{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:24px;align-items:center}
+.head .ill-box{max-width:190px}
+@media (max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.head .ill-box{display:none}}
+.proc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:26px}
+.pc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.pc h2{font-family:var(--f-display);font-size:1.05rem;font-weight:600;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.pc p{margin:0;font-size:.9rem}
+.pc .ref{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:8px}
+.cat{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding-inline:.35em;border-radius:5px;font-family:var(--f-mono);font-weight:500;font-size:.85rem}
+.cat.A{background:var(--a-bg);color:var(--a-ink)}
+.cat.B{background:var(--b-bg);color:var(--b-ink)}
+.cat.C{background:var(--c-bg);color:var(--c-ink)}
+.pc.r10{background:var(--brand-soft);border-color:transparent}
+.finder{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--brand);border-radius:8px;padding:16px}
+.frow{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.fld{display:grid;gap:4px;min-width:0}
+.fld label,.fld .lb{font-size:.78rem;font-weight:600;color:var(--muted)}
+.fld.grow{flex:1 1 320px}
+#q,#grp{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:11px 12px;width:100%;min-width:0;min-height:48px}
+#q{font-size:1.1rem}
+.chips{display:flex;gap:6px}
+.chip{font:inherit;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px 0 8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ink);background:var(--soft)}
+.chip .t{font-size:.82rem;color:var(--muted)}
+.clear{font:inherit;min-height:48px;padding:0 14px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+.ex{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.ex button{font:inherit;font-size:.88rem;color:var(--accent-text);background:none;border:0;padding:4px 2px;cursor:pointer;text-decoration:underline}
+.count{margin:18px 0 10px;font-size:.88rem;color:var(--muted);min-height:1.4em}
+.list{display:grid;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem minmax(0,1fr) 1.2rem;gap:6px 12px;padding:12px 14px;align-items:start}
+.card summary::-webkit-details-marker{display:none}
+.card summary::after{content:"";width:8px;height:8px;margin-top:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;transition:transform .15s}
+.card[open] summary::after{transform:rotate(-135deg)}
+.num{font-family:var(--f-mono);font-weight:500;font-size:1.05rem;color:var(--brand-text);padding-top:1px}
+.num small{display:block;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.title{font-weight:500;overflow-wrap:anywhere}
+.card:not([open]) .title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.cats{display:inline-flex;gap:4px}
+.r10b{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--brand-soft);color:var(--brand-text)}
+.subs{border-top:1px dashed var(--line);padding:6px 14px 14px calc(14px + 3.2rem + 12px);display:grid;gap:2px}
+@media (max-width:560px){.subs{padding-left:14px}}
+.qh{font-size:.78rem;font-weight:600;color:var(--muted);margin-top:10px;overflow-wrap:anywhere}
+.sub{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line)}
+.sub:last-of-type{border-bottom:0}
+.sub .st{overflow-wrap:anywhere}
+.sub.dim{opacity:.4}
+.sub .all{color:var(--muted)}
+.acts{margin-top:8px}
+.copy{font:inherit;font-size:.82rem;min-height:36px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;cursor:pointer}
+mark{background:color-mix(in srgb,var(--accent) 30%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+.empty{padding:28px 4px;color:var(--muted)}
+.empty b{color:var(--ink)}
+.note{margin-top:22px;font-size:.88rem;background:var(--b-bg);color:var(--b-ink);border-radius:8px;padding:12px 14px}
+</style>
+</head>
+<body>
+<script src="hub.js"></script>
+<script src="ill.js"></script>
+<main class="ah-wrap">
+  <header class="head">
+    <div>
+      <div class="ah-eyebrow">DPR 151/2011 · Allegato I · 80 attività</div>
+      <h1 class="ah-h1">Attività soggette ai controlli di prevenzione incendi</h1>
+      <p class="ah-lead">L'elenco che si chiama di solito «attività soggette a CPI o a SCIA antincendio». Scrivi un'attività, un oggetto (caldaia, autorimessa, scuola) o il numero e vedi soglie e categoria.</p>
+    </div>
+    <div class="ill-box" data-ill="fire"></div>
+  </header>
+
+  <section class="proc" aria-label="Procedure per categoria">
+    <div class="pc"><h2><span class="cat A">A</span>Rischio basso</h2>
+      <p>SCIA al Comando prima di iniziare l'attività. Il Comando può controllare entro 60 giorni, anche a campione.</p><div class="ref">Art. 4 c.1 e c.2</div></div>
+    <div class="pc"><h2><span class="cat B">B</span>Rischio medio</h2>
+      <p>Esame del progetto e poi SCIA. Visita tecnica entro 60 giorni, anche a campione.</p><div class="ref">Art. 3 · art. 4 c.1 e c.2</div></div>
+    <div class="pc"><h2><span class="cat C">C</span>Rischio alto</h2>
+      <p>Esame del progetto e SCIA. Visita tecnica entro 60 giorni; se l'esito è positivo il certificato di prevenzione incendi arriva entro 15 giorni dalla visita.</p><div class="ref">Art. 3 · art. 4 c.1 e c.3</div></div>
+    <div class="pc r10"><h2>Rinnovo periodico</h2>
+      <p>Dichiarazione di assenza di variazioni ogni 5 anni; ogni 10 anni per le attività 6, 7, 8, 64, 71, 72 e 77.</p><div class="ref">Art. 5 · modifiche: art. 4 c.6</div></div>
+  </section>
+
+  <section class="finder" aria-label="Ricerca nell'elenco">
+    <div class="frow">
+      <div class="fld grow"><label for="q">Cerca nell'elenco</label>
+        <input id="q" type="search" placeholder="es. caldaia, autorimessa, scuola, 49" autocomplete="off"></div>
+      <div class="fld"><span class="lb" id="cl">Categoria</span>
+        <div class="chips" role="group" aria-labelledby="cl">
+          <button type="button" class="chip" data-c="A" aria-pressed="false"><span class="cat A">A</span><span class="t">Bassa</span></button>
+          <button type="button" class="chip" data-c="B" aria-pressed="false"><span class="cat B">B</span><span class="t">Media</span></button>
+          <button type="button" class="chip" data-c="C" aria-pressed="false"><span class="cat C">C</span><span class="t">Alta</span></button>
+        </div></div>
+      <div class="fld"><label for="grp">Settore</label><select id="grp"><option value="">Tutti i settori</option></select></div>
+      <button type="button" class="clear" id="clear">Azzera</button>
+    </div>
+    <div class="ex" id="ex">Prova: </div>
+  </section>
+
+  <p class="count" id="count" role="status" aria-live="polite">Carico l'elenco…</p>
+  <div class="list" id="list"></div>
+
+  <p class="note">Dal 1° gennaio 2014 il DPR 151/2011 si applica anche agli stabilimenti a rischio di incidente rilevante (Seveso, soglia inferiore e superiore), come indicato nella nota all'art. 2 del testo commentato che hai in archivio.</p>
+  <p class="ah-foot">Fonte: Allegato I del D.P.R. 1 agosto 2011 n. 151, con le sottoclassi dell'Allegato III del D.M. 7 agosto 2012, letti dai file «ELENCO ATTIVITA VVF CON SOTTOCATEGORIE» e «Nuove attività soggette-All.1» della cartella ANTINCENDIO del tuo archivio 50-NORME. Gli articoli citati vengono dal testo coordinato (ing. M. Malizia, v4.8) nella stessa cartella. Nell'archivio questi file sono segnati «Non controllato»: prima di citarli in un rapporto verifica il testo vigente su Normattiva e sul sito dei Vigili del Fuoco. Due refusi della tabella delle sottoclassi sono corretti con l'Allegato I (n. 4, GPL oltre 13 m³; n. 75, unità di misura). Le parole di ricerca come «caldaia» o «hotel» sono aggiunte da AuditHub e non fanno parte della norma.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var D = null, cats = {}, grp = '';
+  var EX = ['caldaia', 'autorimessa', 'gruppo elettrogeno', 'albergo', 'verniciatura', '74'];
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/m²/g, 'm2').replace(/m³/g, 'm3').replace(/[^a-z0-9&,]+/g, ' ').replace(/(\d),(\d)/g, '$1.$2').trim();
+  }
+  function rx(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function hl(text, terms) {
+    var h = esc(text);
+    terms.forEach(function (t) {
+      if (t.length < 2 || /^\d+$/.test(t) && t.length < 2) return;
+      try { h = h.replace(new RegExp('(' + rx(esc(t)) + ')', 'gi'), '<mark>$1</mark>'); } catch (e) {}
+    });
+    return h;
+  }
+  function active() { return Object.keys(cats).filter(function (k) { return cats[k]; }); }
+
+  function match(a, terms, raw) {
+    if (grp && a.g !== grp) return false;
+    var ac = active();
+    if (ac.length && !a.sub.some(function (s) { return ac.indexOf(s.cat) > -1; })) return false;
+    if (!terms.length) return true;
+    if (/^\d{1,2}$/.test(raw.trim()) && String(a.n) === raw.trim()) return true;
+    return terms.every(function (t) { return a._h.indexOf(t) > -1; });
+  }
+
+  function card(a, terms, open) {
+    var ac = active(), seen = {}, letters = '';
+    a.sub.forEach(function (s) { seen[s.cat] = 1; });
+    ['A', 'B', 'C'].forEach(function (c) { if (seen[c]) letters += '<span class="cat ' + c + '" title="Categoria ' + c + '">' + c + '</span>'; });
+    var gname = '';
+    D.groups.forEach(function (g) { if (g.k === a.g) gname = g.l; });
+    var subs = '', lastq = null;
+    a.sub.forEach(function (s) {
+      if (s.q && s.q !== lastq) { subs += '<div class="qh">' + hl(s.q, terms) + '</div>'; }
+      lastq = s.q;
+      var dim = ac.length && ac.indexOf(s.cat) < 0 ? ' dim' : '';
+      subs += '<div class="sub' + dim + '"><span class="cat ' + s.cat + '" title="Categoria ' + s.cat + '">' + s.cat + '</span>' +
+        (s.s ? '<span class="st">' + hl(s.s, terms) + '</span>' : '<span class="st all">Tutti i casi</span>') + '</div>';
+    });
+    return '<details class="card" id="a' + a.n + '"' + (open ? ' open' : '') + '><summary>' +
+      '<span class="num"><small>n.</small>' + a.n + '</span>' +
+      '<span><span class="title">' + hl(a.t, terms) + '</span>' +
+      '<span class="meta"><span class="cats">' + letters + '</span><span>' + esc(gname) + '</span>' +
+      (a.r10 ? '<span class="r10b">Rinnovo ogni 10 anni</span>' : '') + '</span></span></summary>' +
+      '<div class="subs">' + subs + '<div class="acts"><button type="button" class="copy" data-n="' + a.n + '">Copia riferimento</button> <span class="cm" data-m="' + a.n + '" role="status"></span></div></div></details>';
+  }
+
+  function render() {
+    if (!D) return;
+    var raw = $('#q').value, terms = norm(raw).split(' ').filter(Boolean);
+    var res = D.acts.filter(function (a) { return match(a, terms, raw); });
+    var subsN = res.reduce(function (n, a) { return n + a.sub.length; }, 0);
+    var filtered = terms.length || active().length || grp;
+    $('#count').textContent = filtered
+      ? res.length + (res.length === 1 ? ' attività' : ' attività') + ' su 80'
+      : '80 attività, ' + subsN + ' sottoclassi';
+    $('#list').innerHTML = res.length
+      ? res.map(function (a) { return card(a, terms, terms.length > 0 && res.length <= 6); }).join('')
+      : '<div class="empty"><b>Nessuna attività trovata.</b> Prova con una parola più semplice (per esempio «deposito» invece di «magazzino merci») oppure azzera i filtri.</div>';
+    try { sessionStorage.setItem('ah-fire', JSON.stringify({ q: raw, c: cats, g: grp })); } catch (e) {}
+  }
+
+  function init() {
+    D.acts.forEach(function (a) {
+      a._h = norm(a.t + ' ' + a.k + ' ' + a.sub.map(function (s) { return s.s + ' ' + s.q; }).join(' ') + ' n ' + a.n);
+    });
+    $('#grp').innerHTML = '<option value="">Tutti i settori</option>' + D.groups.map(function (g) { return '<option value="' + g.k + '">' + esc(g.l) + '</option>'; }).join('');
+    $('#ex').innerHTML = 'Prova: ' + EX.map(function (e) { return '<button type="button" data-e="' + esc(e) + '">' + esc(e) + '</button>'; }).join(' · ');
+    try {
+      var st = JSON.parse(sessionStorage.getItem('ah-fire') || 'null');
+      if (st) { $('#q').value = st.q || ''; cats = st.c || {}; grp = st.g || ''; $('#grp').value = grp;
+        document.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', String(!!cats[b.dataset.c])); }); }
+    } catch (e) {}
+    render();
+  }
+
+  $('#q').addEventListener('input', render);
+  $('#grp').addEventListener('change', function (e) { grp = e.target.value; render(); });
+  $('#clear').addEventListener('click', function () {
+    $('#q').value = ''; cats = {}; grp = ''; $('#grp').value = '';
+    document.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    render(); $('#q').focus();
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip');
+    if (c) { var k = c.dataset.c; cats[k] = !cats[k]; c.setAttribute('aria-pressed', String(!!cats[k])); render(); return; }
+    var x = e.target.closest('[data-e]');
+    if (x) { $('#q').value = x.dataset.e; render(); return; }
+    var b = e.target.closest('.copy');
+    if (b) copyRef(b.dataset.n);
+  });
+
+  function copyRef(n) {
+    var a = D.acts.filter(function (x) { return String(x.n) === String(n); })[0];
+    var lines = ['DPR 151/2011, Allegato I, n. ' + a.n + ' - ' + a.t];
+    a.sub.forEach(function (s) { lines.push((s.q ? '[' + s.q + '] ' : '') + 'Cat. ' + s.cat + (s.s ? ': ' + s.s : ': tutti i casi')); });
+    if (a.r10) lines.push('Rinnovo periodico ogni 10 anni (art. 5 c.2)');
+    var text = lines.join('\n'), m = document.querySelector('.cm[data-m="' + n + '"]');
+    var done = function (t) { if (m) { m.textContent = t; setTimeout(function () { m.textContent = ''; }, 2200); } };
+    var fb = function () {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta); done(ok ? 'Copiato' : 'Copia non riuscita: seleziona il testo a mano');
+    };
+    try { navigator.clipboard.writeText(text).then(function () { done('Copiato'); }, fb); } catch (e) { fb(); }
+  }
+
+  fetch('antincendio-data.json').then(function (r) { return r.json(); }).then(function (d) { D = d; init(); })
+    .catch(function () { $('#count').textContent = "Non riesco a caricare l'elenco. Riapri la pagina."; });
+})();
+</script>
+</body>
+</html>
