@@ -10,14 +10,14 @@
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --audit:#0e3a52; --snow:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --snow:#ffffff;
   --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --audit:#6fb4cf; --snow:#dfe8f0;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --snow:#dfe8f0;
   --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -173,27 +173,6 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
         <div class="tag">Sci alpino · TV</div>
         <h2>Coppa del Mondo di sci</h2>
         <p>Tutte le gare della stagione 2026/27, uomini e donne, in ora italiana con il canale Rai. Si possono esportare nel calendario.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-  
-    <!-- AUDITHUB -->
-    <a class="card" href="audithub/" style="--c:var(--audit)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Lista di controllo con lente d'ingrandimento">
-        <rect width="320" height="180" fill="var(--sky)"/>
-        <rect x="104" y="22" width="112" height="136" rx="8" fill="var(--surface)" stroke="var(--audit)" stroke-width="4"/>
-        <rect x="136" y="14" width="48" height="16" rx="5" fill="var(--audit)"/>
-        <g stroke="var(--audit)" stroke-width="4" stroke-linecap="round" fill="none">
-          <path d="M122 62l6 6 11-12"/><path d="M122 92l6 6 11-12"/><path d="M122 122l6 6 11-12"/>
-        </g>
-        <g stroke="var(--road)" stroke-width="5" stroke-linecap="round"><path d="M150 62h50"/><path d="M150 92h50"/><path d="M150 122h36"/></g>
-        <circle cx="214" cy="118" r="22" fill="var(--surface)" fill-opacity=".85" stroke="var(--gare)" stroke-width="5"/>
-        <path d="M230 134l22 22" stroke="var(--gare)" stroke-width="7" stroke-linecap="round"/>
-      </svg>
-      <div class="body">
-        <div class="tag">Audit · Normativa</div>
-        <h2>AuditHub</h2>
-        <p>Norme HSE, adempimenti PED e Seveso III, attività antincendio e piano di audit per gli auditor ISO.</p>
         <span class="go">Apri l'app →</span>
       </div>
     </a>
