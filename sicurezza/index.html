@@ -312,7 +312,7 @@ function renderTabs(){
 }
 function render(){
  renderTabs();const m=$("main");
- if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>':"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;return}
+ if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>'+(DB===Supa?' <button id="demoAz">Carica aziende di esempio</button>':""):"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;const b2=$("demoAz");if(b2)b2.onclick=loadDemo;return}
  if(st.tab==="cruscotto")return renderDash(m);
  if(st.tab==="accessi")return renderAccessi(m);
  renderSez(m,st.tab);
@@ -392,7 +392,7 @@ function ask(t,h){return new Promise(res=>{$("dTitle").textContent=t;$("dText").
 
 /* ---------- aziende ---------- */
 const AZF=[{k:"ragione_sociale",l:"Ragione sociale"},{k:"piva",l:"Partita IVA"},{k:"sede",l:"Sede operativa"},{k:"ateco",l:"Codice ATECO"},{k:"rischio",l:"Classe di rischio (Accordo S-R)",t:"sel",o:["Basso","Medio","Alto"]},{k:"lavoratori_n",l:"Numero lavoratori",t:"num"},{k:"note",l:"Note",t:"area"}];
-function renderAzSel(){$("azSel").innerHTML=st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale||"Senza nome")}</option>`).join("")+(st.me.ruolo==="admin"?'<option value="__new">+ Nuova azienda…</option>':"");$("azSel").disabled=st.me.ruolo!=="admin"&&st.az.length<2}
+function renderAzSel(){$("azSel").innerHTML=st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale||"Senza nome")}</option>`).join("")+(st.me.ruolo==="admin"?'<option value="__new">+ Nuova azienda…</option>'+(DB===Supa?'<option value="__demo">+ Carica aziende di esempio</option>':""):"");$("azSel").disabled=st.me.ruolo!=="admin"&&st.az.length<2}
 async function newAz(){const a={id:uid(),ragione_sociale:"Nuova azienda"};await DB.saveAz(a);st.az.push(a);st.azId=a.id;await loadRows();renderAzSel();editAz()}
 function editAz(){const a=st.az.find(x=>x.id===st.azId);if(!a)return;st.open=null;
  $("pTitle").textContent="Dati azienda";
@@ -406,7 +406,14 @@ function editAz(){const a=st.az.find(x=>x.id===st.azId);if(!a)return;st.open=nul
 const delRowHandler=$("pDel").onclick;function restoreDel(){$("pDel").onclick=delRowHandler}
 $("pClose").addEventListener("click",restoreDel);
 $("azEdit").onclick=editAz;
-$("azSel").onchange=async e=>{if(e.target.value==="__new")return newAz();st.azId=e.target.value;try{localStorage.setItem("sicurezza-az",st.azId)}catch(x){}await loadRows();render()};
+async function loadDemo(){renderAzSel();if(!await ask("Caricare le aziende di esempio?","Aggiunge <b>Officine Meccaniche Valle Srl</b> e <b>Trasporti Colombo Snc</b> con lavoratori, corsi, visite, attrezzature, documenti e azioni di prova. Potrai eliminarle in seguito da <i>Dati azienda</i>."))return;
+ setPill($("savePill"),"saving","Carico l'esempio…");
+ try{const d=seed();for(const a of d.az)await DB.saveAz(a);
+  const rows=d.rows.map(({id,azienda_id,sezione,updated_at,updated_by,...dati})=>({id,azienda_id,sezione,dati}));
+  const {error}=await sb.from("registri").insert(rows);if(error)throw error;
+  st.az=await DB.aziende();st.azId=d.az[0].id;await loadRows();renderAzSel();st.tab="cruscotto";render();setPill($("savePill"),"","Esempio caricato")}
+ catch(e){setPill($("savePill"),"err","Errore: "+(e.message||e))}}
+$("azSel").onchange=async e=>{if(e.target.value==="__new")return newAz();if(e.target.value==="__demo")return loadDemo();st.azId=e.target.value;try{localStorage.setItem("sicurezza-az",st.azId)}catch(x){}await loadRows();render()};
 
 /* ---------- accessi (solo Supabase, solo admin) ---------- */
 async function renderAccessi(m){
