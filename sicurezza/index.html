@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sicurezza in azienda</title>
 <meta name="claude:search" content="Registro della salute e sicurezza sul lavoro per più aziende: organigramma della sicurezza, lavoratori, formazione, sorveglianza sanitaria, DPI, attrezzature e verifiche, documenti, infortuni e azioni correttive. Un cruscotto mostra scadenze scadute e imminenti e le lacune; i dati si salvano da soli mentre si scrive. Sembra un quadro di cantiere con segnaletica gialla e nera.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23151514%22/%3E%3Cpath%20d%3D%22M32%209%2058%2054H6Z%22%20fill%3D%22%23ffe600%22%20stroke%3D%22%23ffe600%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2024v14%22%20stroke%3D%22%23151514%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2246%22%20r%3D%223.6%22%20fill%3D%22%23151514%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#151514">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +120,9 @@ td.dt{white-space:nowrap}
 .tbox thead th{position:sticky;top:0;z-index:2;background:var(--bg)}
 th button.sb{all:unset;cursor:pointer;display:inline-flex;gap:2px;white-space:nowrap;min-height:28px;align-items:center}
 th button.sb:focus-visible{outline:3px solid var(--y)}
-th button.sb span{color:var(--con);font-size:11px}th[aria-sort=ascending] button.sb span,th[aria-sort=descending] button.sb span{color:var(--ink)}
+th button.sb .ar{display:inline-flex;flex-direction:column;line-height:.85;margin-left:6px;font-size:10px}
+th button.sb .ar i{font-style:normal;color:var(--mut);opacity:.45}th button.sb .ar i.on{color:var(--ink);opacity:1}
+th button.sb:hover .ar i{opacity:.8}th button.sb:hover .ar i.on{opacity:1}
 @media(max-width:600px){.tbox{max-height:none;overflow:visible}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -379,7 +385,7 @@ function renderSez(m,k){
   rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):cmpV(a[s.cols[0]],b[s.cols[0]]));
   if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
   if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b))}
- const th=(c,l)=>{const on=so&&so.c===c;return`<th aria-sort="${on?(so.d>0?"ascending":"descending"):"none"}"><button class="sb" data-c="${c}">${l}<span aria-hidden="true">${on?(so.d>0?" ▲":" ▼"):" ↕"}</span></button></th>`};
+ const th=(c,l)=>{const on=so&&so.c===c;return`<th aria-sort="${on?(so.d>0?"ascending":"descending"):"none"}"><button class="sb" data-c="${c}" title="Ordina per ${l.toLowerCase()}">${l}<span class="ar" aria-hidden="true"><i class="${on&&so.d>0?"on":""}">▲</i><i class="${on&&so.d<0?"on":""}">▼</i></span></button></th>`};
  m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}${nasc?` <b>${nasc} ${k==="visite"?"visite precedenti":"corsi già rinnovati"}</b> sono nascosti qui: li trovi nella scheda di ciascun lavoratore (doppio clic sul nome).`:""}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
  ${rs.length?`<div class="tbox"><table class="stack"><thead><tr>${F.map(f=>th(f.k,f.l.replace(/ \(.*\)/,""))).join("")}${s.due?th("_stato","Stato"):""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
  $("q").oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;renderSez(m,k);const n=$("q");n.focus();n.setSelectionRange(p,p)};
