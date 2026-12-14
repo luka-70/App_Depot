@@ -63,6 +63,7 @@ nav.tabs .n.r{background:var(--red);color:#fff}
   <button id="btnXls">Esporta Excel</button>
   <button id="btnOut" class="ghost hide">Esci</button>
 </header>
+<input type="file" id="impFile" accept=".json,application/json" class="hide">
 <div id="demoBar" class="demo hide">
   <b>Modalità dimostrativa</b><span>Dati di esempio salvati solo in questo browser.</span>
   <label style="margin:0;display:flex;gap:8px;align-items:center">Vedi come <select id="demoRole"><option value="admin">Consulente (tutte le aziende)</option><option value="cliente">Cliente (solo la sua azienda)</option></select></label>
@@ -149,6 +150,7 @@ const RUOLI=["Datore di lavoro","Dirigente","Preposto","RSPP","ASPP","Medico com
 const SN=["Sì","No"];
 const months=a=>Object.fromEntries(a);
 const MC=months(CORSI),MA=months(ATTR),MD=months(DOCS);
+const FAM={"Aggiornamento lavoratori (6 h)":"Formazione specifica lavoratori","Aggiornamento preposto (6 h)":"Preposto"};
 
 /* ---------- utilità date ---------- */
 const pad=n=>String(n).padStart(2,"0");
@@ -166,7 +168,7 @@ const LAV={k:"lavoratore",l:"Lavoratore",t:"ref"};
 const S={
  figure:{t:"Organigramma",one:"Figura della sicurezza",d:"Chi ricopre i ruoli previsti dal D.Lgs. 81/2008.",f:[{k:"ruolo",l:"Ruolo",t:"sel",o:RUOLI},{k:"nominativo",l:"Nominativo"},{k:"tipo",l:"Interno / esterno",t:"sel",o:["Interno","Esterno"]},{k:"data_nomina",l:"Data nomina / designazione",t:"date"},{k:"note",l:"Note",t:"area"}],cols:["ruolo","nominativo","tipo","data_nomina"]},
  lavoratori:{t:"Lavoratori",one:"Lavoratore",d:"Anagrafica di base: serve a collegare formazione, visite e DPI.",f:[{k:"nominativo",l:"Cognome e nome"},{k:"mansione",l:"Mansione"},{k:"reparto",l:"Reparto / sede"},{k:"data_assunzione",l:"Data assunzione",t:"date"},{k:"attivo",l:"In forza",t:"sel",o:SN,def:"Sì"},{k:"note",l:"Note",t:"area"}],cols:["nominativo","mansione","reparto","attivo"]},
- formazione:{t:"Formazione",one:"Corso",d:"Corsi art. 37 e attrezzature. La scadenza si calcola dal tipo di corso (Accordo Stato-Regioni 17/4/2025, DM 2/9/2021, DM 388/2003) e si può correggere.",f:[LAV,{k:"corso",l:"Corso",t:"sel",o:CORSI.map(c=>c[0])},{k:"data",l:"Data completamento",t:"date"},{k:"ore",l:"Ore",t:"num"},{k:"ente",l:"Soggetto formatore"},{k:"validita",l:"Validità (mesi, 0 = nessun rinnovo)",t:"num",auto:r=>MC[r.corso]},{k:"scadenza",l:"Scadenza",t:"date",auto:r=>addM(r.data,r.validita??MC[r.corso])},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","corso","data","scadenza"],due:"scadenza",key:r=>r.lavoratore+"|"+r.corso},
+ formazione:{t:"Formazione",one:"Corso",d:"Corsi art. 37 e attrezzature. La scadenza si calcola dal tipo di corso (Accordo Stato-Regioni 17/4/2025, DM 2/9/2021, DM 388/2003) e si può correggere.",f:[LAV,{k:"corso",l:"Corso",t:"sel",o:CORSI.map(c=>c[0])},{k:"data",l:"Data completamento",t:"date"},{k:"ore",l:"Ore",t:"num"},{k:"ente",l:"Soggetto formatore"},{k:"validita",l:"Validità (mesi, 0 = nessun rinnovo)",t:"num",auto:r=>MC[r.corso]},{k:"scadenza",l:"Scadenza",t:"date",auto:r=>addM(r.data,r.validita??MC[r.corso])},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","corso","data","scadenza"],due:"scadenza",key:r=>r.lavoratore+"|"+(FAM[r.corso]||r.corso)},
  visite:{t:"Sorveglianza sanitaria",one:"Visita",d:"Giudizi di idoneità (art. 41) e prossima visita secondo la periodicità del protocollo sanitario.",f:[LAV,{k:"data",l:"Data visita",t:"date"},{k:"tipo",l:"Tipo visita",t:"sel",o:["Preventiva","Periodica","Cambio mansione","Su richiesta","Rientro > 60 gg","Cessazione"]},{k:"esito",l:"Giudizio",t:"sel",o:["Idoneo","Idoneo con prescrizioni","Idoneo con limitazioni","Non idoneo temporaneo","Non idoneo permanente"]},{k:"prescrizioni",l:"Prescrizioni / limitazioni",t:"area"},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:()=>12},{k:"prossima",l:"Prossima visita",t:"date",auto:r=>addM(r.data,r.periodicita??12)}],cols:["lavoratore","data","esito","prossima"],due:"prossima",key:r=>r.lavoratore},
  dpi:{t:"DPI",one:"Consegna DPI",d:"Consegne, sostituzioni e addestramento (obbligatorio per III categoria e otoprotettori).",f:[LAV,{k:"dpi",l:"DPI"},{k:"categoria",l:"Categoria",t:"sel",o:["I","II","III"]},{k:"data_consegna",l:"Data consegna",t:"date"},{k:"sostituzione",l:"Da sostituire entro",t:"date"},{k:"addestramento",l:"Addestramento svolto",t:"sel",o:["Sì","No","Non richiesto"]},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","dpi","categoria","sostituzione"],due:"sostituzione"},
  attrezzature:{t:"Attrezzature e impianti",one:"Attrezzatura / impianto",d:"Verifiche periodiche e controlli. La periodicità proposta va verificata caso per caso (es. All. VII D.Lgs. 81/08 per età e tipo di gru).",f:[{k:"descrizione",l:"Descrizione"},{k:"tipo",l:"Tipo",t:"sel",o:ATTR.map(a=>a[0])},{k:"matricola",l:"Matricola / n. fabbrica"},{k:"ubicazione",l:"Ubicazione"},{k:"ultima",l:"Ultima verifica / controllo",t:"date"},{k:"soggetto",l:"Eseguita da"},{k:"esito",l:"Esito",t:"sel",o:["Positivo","Con prescrizioni","Negativo"]},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:r=>MA[r.tipo]},{k:"prossima",l:"Prossima scadenza",t:"date",auto:r=>addM(r.ultima,r.periodicita??MA[r.tipo])},{k:"note",l:"Note",t:"area"}],cols:["descrizione","tipo","ultima","prossima"],due:"prossima"},
@@ -392,7 +394,7 @@ function ask(t,h){return new Promise(res=>{$("dTitle").textContent=t;$("dText").
 
 /* ---------- aziende ---------- */
 const AZF=[{k:"ragione_sociale",l:"Ragione sociale"},{k:"piva",l:"Partita IVA"},{k:"sede",l:"Sede operativa"},{k:"ateco",l:"Codice ATECO"},{k:"rischio",l:"Classe di rischio (Accordo S-R)",t:"sel",o:["Basso","Medio","Alto"]},{k:"lavoratori_n",l:"Numero lavoratori",t:"num"},{k:"note",l:"Note",t:"area"}];
-function renderAzSel(){$("azSel").innerHTML=st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale||"Senza nome")}</option>`).join("")+(st.me.ruolo==="admin"?'<option value="__new">+ Nuova azienda…</option>'+(DB===Supa?'<option value="__demo">+ Carica aziende di esempio</option>':""):"");$("azSel").disabled=st.me.ruolo!=="admin"&&st.az.length<2}
+function renderAzSel(){$("azSel").innerHTML=st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale||"Senza nome")}</option>`).join("")+(st.me.ruolo==="admin"?'<option value="__new">+ Nuova azienda…</option><option value="__imp">+ Importa azienda da file…</option>'+(DB===Supa?'<option value="__demo">+ Carica aziende di esempio</option>':""):"");$("azSel").disabled=st.me.ruolo!=="admin"&&st.az.length<2}
 async function newAz(){const a={id:uid(),ragione_sociale:"Nuova azienda"};await DB.saveAz(a);st.az.push(a);st.azId=a.id;await loadRows();renderAzSel();editAz()}
 function editAz(){const a=st.az.find(x=>x.id===st.azId);if(!a)return;st.open=null;
  $("pTitle").textContent="Dati azienda";
@@ -406,6 +408,19 @@ function editAz(){const a=st.az.find(x=>x.id===st.azId);if(!a)return;st.open=nul
 const delRowHandler=$("pDel").onclick;function restoreDel(){$("pDel").onclick=delRowHandler}
 $("pClose").addEventListener("click",restoreDel);
 $("azEdit").onclick=editAz;
+$("impFile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ let j;try{j=JSON.parse(await f.text())}catch(x){return ask("File non valido","Il file non è un file di importazione leggibile.")}
+ if(j.formato!=="sicurezza-import-v1"||!j.azienda||!Array.isArray(j.righe))return ask("File non valido","Il file non è nel formato di importazione dell'app.");
+ const cnt={};j.righe.forEach(r=>cnt[r.sezione]=(cnt[r.sezione]||0)+1);
+ const dup=st.az.some(a=>(a.ragione_sociale||"").toLowerCase()===String(j.azienda.ragione_sociale||"").toLowerCase());
+ if(!await ask("Importare "+j.azienda.ragione_sociale+"?",ORDER.filter(k=>cnt[k]).map(k=>esc(S[k].t)+": "+cnt[k]).join("<br>")+(dup?"<br><br><b>Attenzione:</b> esiste già un'azienda con questo nome: verrà creata una seconda azienda.":"")))return;
+ setPill($("savePill"),"saving","Importazione…");
+ try{const a={...j.azienda,id:uid()};await DB.saveAz(a);
+  const rows=j.righe.filter(r=>S[r.sezione]).map(r=>({...r,id:uid(),azienda_id:a.id}));
+  if(DB===Supa){for(let i=0;i<rows.length;i+=400){const {error}=await sb.from("registri").insert(rows.slice(i,i+400).map(({id,azienda_id,sezione,...dati})=>({id,azienda_id,sezione,dati})));if(error)throw error}}
+  else for(const r of rows)await DB.saveRow(r);
+  st.az=await DB.aziende();st.azId=a.id;await loadRows();renderAzSel();st.tab="cruscotto";render();setPill($("savePill"),"","Importate "+rows.length+" schede")}
+ catch(x){setPill($("savePill"),"err","Errore: "+(x.message||x))}};
 async function loadDemo(){renderAzSel();if(!await ask("Caricare le aziende di esempio?","Aggiunge <b>Officine Meccaniche Valle Srl</b> e <b>Trasporti Colombo Snc</b> con lavoratori, corsi, visite, attrezzature, documenti e azioni di prova. Potrai eliminarle in seguito da <i>Dati azienda</i>."))return;
  setPill($("savePill"),"saving","Carico l'esempio…");
  try{const d=seed();for(const a of d.az)await DB.saveAz(a);
@@ -413,7 +428,7 @@ async function loadDemo(){renderAzSel();if(!await ask("Caricare le aziende di es
   const {error}=await sb.from("registri").insert(rows);if(error)throw error;
   st.az=await DB.aziende();st.azId=d.az[0].id;await loadRows();renderAzSel();st.tab="cruscotto";render();setPill($("savePill"),"","Esempio caricato")}
  catch(e){setPill($("savePill"),"err","Errore: "+(e.message||e))}}
-$("azSel").onchange=async e=>{if(e.target.value==="__new")return newAz();if(e.target.value==="__demo")return loadDemo();st.azId=e.target.value;try{localStorage.setItem("sicurezza-az",st.azId)}catch(x){}await loadRows();render()};
+$("azSel").onchange=async e=>{if(e.target.value==="__new")return newAz();if(e.target.value==="__demo")return loadDemo();if(e.target.value==="__imp"){renderAzSel();return $("impFile").click()}st.azId=e.target.value;try{localStorage.setItem("sicurezza-az",st.azId)}catch(x){}await loadRows();render()};
 
 /* ---------- accessi (solo Supabase, solo admin) ---------- */
 async function renderAccessi(m){
