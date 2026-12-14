@@ -119,7 +119,7 @@ td.dt{white-space:nowrap}
 .filt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;background:var(--soft);border-radius:8px;margin-bottom:14px}
 .filt label{margin:0;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .filt input[type=number]{width:92px}.filt select{width:auto}.filt .chk input{width:20px;min-height:20px;accent-color:#151514}
-.sumline{margin:0 0 10px}.red{color:var(--red)}b.d.r{color:var(--red)}b.d.a{color:var(--amb)}
+.sumline{margin:0 0 10px}small.cov{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.3}.red{color:var(--red)}b.d.r{color:var(--red)}b.d.a{color:var(--amb)}
 .tbox{overflow:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);border-bottom:1px solid var(--con)}
 .tbox thead th{position:sticky;top:0;z-index:2;background:var(--bg)}
 th button.sb{all:unset;cursor:pointer;display:inline-flex;gap:2px;white-space:nowrap;min-height:28px;align-items:center}
@@ -304,7 +304,15 @@ function superati(k,rows=st.rows){const s=S[k],out=new Set(),rs=rows.filter(r=>r
  if(s.key){const last={};for(const r of rs){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
   for(const r of rs){const kk=s.key(r);if(kk!=null&&last[kk]!==r)out.add(r)}}
  for(const r of rs)if(r.rinnovato==="Sì")out.add(r);return out}
+/* l'aggiornamento preposto vale anche come aggiornamento lavoratori */
+const LAVCH=new Set(["Formazione specifica lavoratori","Aggiornamento lavoratori (6 h)"]);
+function coperti(rows=st.rows){const m=new Map(),sup=superati("formazione",rows),F=rows.filter(r=>r.sezione==="formazione"&&!sup.has(r)&&r.data);
+ const P={};for(const r of F)if(r.corso==="Aggiornamento preposto (6 h)"&&r.scadenza&&(!P[r.lavoratore]||r.data>P[r.lavoratore].data))P[r.lavoratore]=r;
+ for(const r of F)if(LAVCH.has(r.corso)){const p=P[r.lavoratore];if(p&&p.data>=r.data&&(!r.scadenza||p.scadenza>r.scadenza))m.set(r,p)}return m}
+let COP=new Map();
+const effDue=(k,r)=>k==="formazione"&&COP.has(r)?COP.get(r).scadenza:r[S[k].due];
 function statoCell(k,r,sup){const s=S[k];if(k==="azioni"&&r.stato==="Chiusa")return'<span class="st o">Chiusa</span>';
+ if(k==="formazione"&&COP.has(r)&&!sup.has(r)){const g=days(COP.get(r).scadenza);return`<span class="st ${cls(g)}">${stato(g)}</span><small class="cov">assolto con aggiornamento preposto del ${fmt(COP.get(r).data)}</small>`}
  if(sup.has(r))return'<span class="st o">'+(k==="visite"?"Rinnovata":k==="documenti"?"Revisionato":"Rinnovato")+'</span>';
  const g=s.due&&r[s.due]?days(r[s.due]):null;return g==null?"":`<span class="st ${cls(g)}">${stato(g)}</span>`}
 function scadenze(rows=st.rows){
@@ -314,6 +322,7 @@ function scadenze(rows=st.rows){
   if(s.f[0]===LAV)rs=rs.filter(r=>!r.lavoratore||att.has(r.lavoratore));
   if(k==="azioni")rs=rs.filter(r=>r.stato!=="Chiusa");
   const sup=superati(k,rows);rs=rs.filter(r=>!sup.has(r));
+  if(k==="formazione"){const cop=coperti(rows);rs=rs.filter(r=>!cop.has(r))}
   for(const r of rs){const g=days(r[s.due]);out.push({r,k,g,due:r[s.due],what:titolo(k,r)})}}
  return out.sort((a,b)=>a.g-b.g);
 }
@@ -340,7 +349,7 @@ function lacune(){
  if(!rs.some(r=>r.sezione==="documenti"&&(r.tipo||"").startsWith("DVR")))g.push("DVR non registrato.");
  if(Number(azd.lavoratori_n)>15&&!rs.some(r=>r.sezione==="documenti"&&(r.tipo||"").startsWith("Verbale riunione")))g.push("Oltre 15 lavoratori: manca il verbale della riunione periodica (art. 35).");
  for(const n of att){
-  if(!rs.some(r=>r.sezione==="formazione"&&r.lavoratore===n&&/lavoratori/.test(r.corso||"")))g.push(n+": nessuna formazione lavoratori registrata.");
+  if(!rs.some(r=>r.sezione==="formazione"&&r.lavoratore===n&&/lavoratori|Aggiornamento preposto/.test(r.corso||"")))g.push(n+": nessuna formazione lavoratori registrata.");
   if(rs.some(r=>r.sezione==="visite")&&!rs.some(r=>r.sezione==="visite"&&r.lavoratore===n))g.push(n+": nessuna visita medica registrata.");}
  for(const r of rs.filter(r=>r.sezione==="dpi"&&r.categoria==="III"&&r.addestramento==="No"))g.push((r.lavoratore||"")+": addestramento mancante per DPI di III categoria ("+(r.dpi||"")+").");
  for(const r of rs.filter(r=>r.sezione==="eventi"&&r.tipo==="Infortunio"&&Number(r.giorni)>3&&r.denuncia!=="Sì"))g.push("Infortunio del "+fmt(r.data)+" con più di 3 giorni di assenza senza denuncia INAIL registrata.");
@@ -356,7 +365,7 @@ function renderTabs(){
  $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+tab("scadenze","Scadenze")+ORDER.map(k=>{const c=cnt(k),sup=NASCONDI.has(k)?superati(k):null;return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
 }
 function render(){
- renderTabs();const m=$("main");
+ COP=coperti();renderTabs();const m=$("main");
  if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>'+(DB===Supa?' <button id="demoAz">Carica aziende di esempio</button>':""):"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;const b2=$("demoAz");if(b2)b2.onclick=loadDemo;return}
  if(st.tab==="cruscotto")return renderDash(m);
  if(st.tab==="scadenze")return renderScad(m);
@@ -443,7 +452,7 @@ async function pdfScad(){
  }catch(e){setPill($("savePill"),"err","PDF non riuscito: "+(e.message||e))}
  b.disabled=false;b.textContent=old;
 }
-function cell(f,r){const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
+function cell(f,r){if(f.k==="scadenza"&&r.sezione==="formazione"&&COP.has(r))return fmt(COP.get(r).scadenza)+'<small class="cov">agg. preposto</small>';const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
 const NASCONDI=new Set(["formazione","visite"]);
 st.sort={};
 function cmpV(a,b,t){const ea=a==null||a==="",eb=b==null||b==="";if(ea||eb)return ea&&eb?0:ea?1:-1;
@@ -456,9 +465,10 @@ function renderSez(m,k){
  if(q)rs=rs.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q)));
  const F=s.cols.map(c=>s.f.find(f=>f.k===c)),so=st.sort[k];
  if(so){const f=so.c==="_stato"?{k:s.due,t:"date"}:(s.f.find(x=>x.k===so.c)||{k:so.c});
-  rs.sort((a,b)=>{const ea=a[f.k]==null||a[f.k]==="",eb=b[f.k]==null||b[f.k]==="";if(ea||eb)return cmpV(a[f.k],b[f.k]);return cmpV(a[f.k],b[f.k],f.t)*so.d})}
+  const val=r=>f.k===s.due?effDue(k,r):r[f.k];
+  rs.sort((a,b)=>{const va=val(a),vb=val(b),ea=va==null||va==="",eb=vb==null||vb==="";if(ea||eb)return cmpV(va,vb);return cmpV(va,vb,f.t)*so.d})}
  else{const sortK=s.due||s.cols.find(c=>(s.f.find(f=>f.k===c)||{}).t==="date");
-  rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):cmpV(a[s.cols[0]],b[s.cols[0]]));
+  rs.sort((a,b)=>sortK?String((sortK===s.due?effDue(k,a):a[sortK])||"9999").localeCompare(String((sortK===s.due?effDue(k,b):b[sortK])||"9999")):cmpV(a[s.cols[0]],b[s.cols[0]]));
   if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
   if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b))}
  const th=(c,l)=>{const on=so&&so.c===c;return`<th aria-sort="${on?(so.d>0?"ascending":"descending"):"none"}"><button class="sb" data-c="${c}" title="Ordina per ${l.toLowerCase()}">${l}<span class="ar" aria-hidden="true"><i class="${on&&so.d>0?"on":""}">▲</i><i class="${on&&so.d<0?"on":""}">▼</i></span></button></th>`};
@@ -485,11 +495,11 @@ st.sheet=null;
 function openSheet(n){st.sheet=n;renderSheet();$("sheet").classList.remove("hide");document.body.style.overflow="hidden";$("sheet").scrollTop=0;setTimeout(()=>$("shClose")?.focus(),30)}
 function closeSheet(){st.sheet=null;$("sheet").classList.add("hide");document.body.style.overflow="";render()}
 function renderSheet(){
- const n=st.sheet;if(!n)return;const L=st.rows.find(r=>r.sezione==="lavoratori"&&r.nominativo===n)||{nominativo:n};
+ const n=st.sheet;if(!n)return;COP=coperti();const L=st.rows.find(r=>r.sezione==="lavoratori"&&r.nominativo===n)||{nominativo:n};
  const mine=k=>st.rows.filter(r=>r.sezione===k&&r.lavoratore===n&&!r._new).sort((a,b)=>String(b.data||b.data_consegna||"").localeCompare(String(a.data||a.data_consegna||"")));
  const ruoli=st.rows.filter(r=>r.sezione==="figure"&&normN(r.nominativo)===normN(n)).map(r=>r.ruolo);
  const supF=superati("formazione"),supV=superati("visite"),F=mine("formazione"),V=mine("visite"),D=mine("dpi"),E=st.rows.filter(r=>r.sezione==="eventi"&&r.lavoratore===n);
- const vivi=F.filter(r=>!supF.has(r)&&r.scadenza),sc=vivi.filter(r=>days(r.scadenza)<0).length,pr=vivi.filter(r=>{const g=days(r.scadenza);return g>=0&&g<=60}).length;
+ const vivi=F.filter(r=>!supF.has(r)&&effDue("formazione",r)),sc=vivi.filter(r=>days(effDue("formazione",r))<0).length,pr=vivi.filter(r=>{const g=days(effDue("formazione",r));return g>=0&&g<=60}).length;
  const vLast=V.find(r=>!supV.has(r));
  const dl=(l,v)=>v?`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`:"";
  const tab=(k,cols,rows,sup)=>rows.length?`<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}${S[k].due?"<th>Stato</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup&&sup.has(r)?"old":""}">${cols.map(([c])=>{const f=S[k].f.find(x=>x.k===c)||{};return`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`}).join("")}${S[k].due?`<td>${statoCell(k,r,sup||new Set())}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<p class="empty sm">Nessun dato.</p>`;
