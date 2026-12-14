@@ -131,6 +131,22 @@ td.dt{white-space:nowrap}
 #login{max-width:440px;margin:8vh auto;padding:0 16px}
 #login h1{font-size:40px;font-weight:800;margin-bottom:10px}
 </style>
+<style>
+#sheet{position:fixed;inset:0;z-index:15;background:var(--bg);overflow:auto;border-top:10px solid transparent;border-image:repeating-linear-gradient(-45deg,#151514 0 14px,var(--y) 14px 28px) 10}
+#sheetBody{max-width:1200px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 60px}
+.shtop{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.shtop h1{font-size:clamp(30px,4vw,46px);font-weight:800}
+.eyebrow{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mut)}.sub{margin:6px 0 0;color:var(--mut)}
+.roles{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:6px}.st.y2{background:var(--y);color:#151514}
+.shgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px}@media(max-width:900px){.shgrid{grid-template-columns:minmax(0,1fr)}}
+.shs{margin-top:26px}.shs h2{font-size:20px;font-weight:800;margin-bottom:10px}.shh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shh .n{font-size:13px;padding:1px 8px;border-radius:99px;background:var(--soft);vertical-align:3px}
+.dl{margin:0;border-top:1.5px solid var(--con)}.dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--con)}
+.dl dt{color:var(--mut);font-size:14px}.dl dd{margin:0}
+.empty.sm{padding:14px}
+tr.old td{color:var(--mut)}
+</style>
+<div id="sheet" class="hide" role="dialog" aria-modal="true" aria-label="Scheda lavoratore"><div id="sheetBody"></div></div>
 <div id="scrim" class="scrim hide"></div>
 <aside id="panel" class="panel" aria-hidden="true">
   <header><h2 id="pTitle">Scheda</h2><span id="pPill" class="pill"><i></i><span>Salvato</span></span><button id="pClose" class="ghost" aria-label="Chiudi">Chiudi</button></header>
@@ -139,6 +155,7 @@ td.dt{white-space:nowrap}
 </aside>
 <div id="dlg" class="dlg hide" role="dialog" aria-modal="true"><h3 id="dTitle"></h3><div id="dText"></div><div class="act"><button id="dNo">Annulla</button><button id="dYes" class="pri">Conferma</button></div></div>
 
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js" onerror="void 0"></script>
 <script>
 {
@@ -167,8 +184,8 @@ const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Mat
 const LAV={k:"lavoratore",l:"Lavoratore",t:"ref"};
 const S={
  figure:{t:"Organigramma",one:"Figura della sicurezza",d:"Chi ricopre i ruoli previsti dal D.Lgs. 81/2008.",f:[{k:"ruolo",l:"Ruolo",t:"sel",o:RUOLI},{k:"nominativo",l:"Nominativo"},{k:"tipo",l:"Interno / esterno",t:"sel",o:["Interno","Esterno"]},{k:"data_nomina",l:"Data nomina / designazione",t:"date"},{k:"note",l:"Note",t:"area"}],cols:["ruolo","nominativo","tipo","data_nomina"]},
- lavoratori:{t:"Lavoratori",one:"Lavoratore",d:"Anagrafica di base: serve a collegare formazione, visite e DPI.",f:[{k:"nominativo",l:"Cognome e nome"},{k:"mansione",l:"Mansione"},{k:"reparto",l:"Reparto / sede"},{k:"data_assunzione",l:"Data assunzione",t:"date"},{k:"attivo",l:"In forza",t:"sel",o:SN,def:"Sì"},{k:"note",l:"Note",t:"area"}],cols:["nominativo","mansione","reparto","attivo"]},
- formazione:{t:"Formazione",one:"Corso",d:"Corsi art. 37 e attrezzature. La scadenza si calcola dal tipo di corso (Accordo Stato-Regioni 17/4/2025, DM 2/9/2021, DM 388/2003) e si può correggere.",f:[LAV,{k:"corso",l:"Corso",t:"sel",o:CORSI.map(c=>c[0])},{k:"data",l:"Data completamento",t:"date"},{k:"ore",l:"Ore",t:"num"},{k:"ente",l:"Soggetto formatore"},{k:"validita",l:"Validità (mesi, 0 = nessun rinnovo)",t:"num",auto:r=>MC[r.corso]},{k:"scadenza",l:"Scadenza",t:"date",auto:r=>addM(r.data,r.validita??MC[r.corso])},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","corso","data","scadenza"],due:"scadenza",key:r=>r.lavoratore+"|"+(FAM[r.corso]||r.corso)},
+ lavoratori:{t:"Lavoratori",one:"Lavoratore",d:"Anagrafica dei lavoratori. Doppio clic su una riga per aprire la scheda completa con corsi, visite e DPI.",f:[{k:"nominativo",l:"Cognome e nome"},{k:"codice_fiscale",l:"Codice fiscale"},{k:"data_nascita",l:"Data di nascita",t:"date"},{k:"luogo_nascita",l:"Luogo di nascita"},{k:"mansione",l:"Mansione"},{k:"reparto",l:"Reparto / sede"},{k:"data_assunzione",l:"Data assunzione",t:"date"},{k:"tipo_contratto",l:"Tipo di contratto"},{k:"attivo",l:"In forza",t:"sel",o:SN,def:"Sì"},{k:"data_fine_rapporto",l:"Data fine rapporto",t:"date"},{k:"note",l:"Note",t:"area"}],cols:["nominativo","mansione","reparto","attivo"]},
+ formazione:{t:"Formazione",one:"Corso",d:"Corsi art. 37 e attrezzature. La scadenza si calcola dal tipo di corso (Accordo Stato-Regioni 17/4/2025, DM 2/9/2021, DM 388/2003) e si può correggere.",f:[LAV,{k:"corso",l:"Corso",t:"sel",o:CORSI.map(c=>c[0])},{k:"data",l:"Data completamento",t:"date"},{k:"ore",l:"Ore",t:"num"},{k:"ente",l:"Soggetto formatore"},{k:"validita",l:"Validità (mesi, 0 = nessun rinnovo)",t:"num",auto:r=>MC[r.corso]},{k:"scadenza",l:"Scadenza",t:"date",auto:r=>addM(r.data,r.validita??MC[r.corso])},{k:"rinnovato",l:"Già rinnovato / aggiornato",t:"sel",o:SN},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","corso","data","scadenza"],due:"scadenza",key:r=>r.lavoratore+"|"+(FAM[r.corso]||r.corso)},
  visite:{t:"Sorveglianza sanitaria",one:"Visita",d:"Giudizi di idoneità (art. 41) e prossima visita secondo la periodicità del protocollo sanitario.",f:[LAV,{k:"data",l:"Data visita",t:"date"},{k:"tipo",l:"Tipo visita",t:"sel",o:["Preventiva","Periodica","Cambio mansione","Su richiesta","Rientro > 60 gg","Cessazione"]},{k:"esito",l:"Giudizio",t:"sel",o:["Idoneo","Idoneo con prescrizioni","Idoneo con limitazioni","Non idoneo temporaneo","Non idoneo permanente"]},{k:"prescrizioni",l:"Prescrizioni / limitazioni",t:"area"},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:()=>12},{k:"prossima",l:"Prossima visita",t:"date",auto:r=>addM(r.data,r.periodicita??12)}],cols:["lavoratore","data","esito","prossima"],due:"prossima",key:r=>r.lavoratore},
  dpi:{t:"DPI",one:"Consegna DPI",d:"Consegne, sostituzioni e addestramento (obbligatorio per III categoria e otoprotettori).",f:[LAV,{k:"dpi",l:"DPI"},{k:"categoria",l:"Categoria",t:"sel",o:["I","II","III"]},{k:"data_consegna",l:"Data consegna",t:"date"},{k:"sostituzione",l:"Da sostituire entro",t:"date"},{k:"addestramento",l:"Addestramento svolto",t:"sel",o:["Sì","No","Non richiesto"]},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","dpi","categoria","sostituzione"],due:"sostituzione"},
  attrezzature:{t:"Attrezzature e impianti",one:"Attrezzatura / impianto",d:"Verifiche periodiche e controlli. La periodicità proposta va verificata caso per caso (es. All. VII D.Lgs. 81/08 per età e tipo di gru).",f:[{k:"descrizione",l:"Descrizione"},{k:"tipo",l:"Tipo",t:"sel",o:ATTR.map(a=>a[0])},{k:"matricola",l:"Matricola / n. fabbrica"},{k:"ubicazione",l:"Ubicazione"},{k:"ultima",l:"Ultima verifica / controllo",t:"date"},{k:"soggetto",l:"Eseguita da"},{k:"esito",l:"Esito",t:"sel",o:["Positivo","Con prescrizioni","Negativo"]},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:r=>MA[r.tipo]},{k:"prossima",l:"Prossima scadenza",t:"date",auto:r=>addM(r.ultima,r.periodicita??MA[r.tipo])},{k:"note",l:"Note",t:"area"}],cols:["descrizione","tipo","ultima","prossima"],due:"prossima"},
@@ -263,14 +280,20 @@ function seed(){
 
 /* ---------- calcolo scadenze e lacune ---------- */
 function lavAttivi(){return new Set(st.rows.filter(r=>r.sezione==="lavoratori"&&r.attivo!=="No").map(r=>r.nominativo))}
+function superati(k){const s=S[k],out=new Set(),rs=st.rows.filter(r=>r.sezione===k);
+ if(s.key){const last={};for(const r of rs){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
+  for(const r of rs){const kk=s.key(r);if(kk!=null&&last[kk]!==r)out.add(r)}}
+ for(const r of rs)if(r.rinnovato==="Sì")out.add(r);return out}
+function statoCell(k,r,sup){const s=S[k];if(k==="azioni"&&r.stato==="Chiusa")return'<span class="st o">Chiusa</span>';
+ if(sup.has(r))return'<span class="st o">'+(k==="visite"?"Rinnovata":k==="documenti"?"Revisionato":"Rinnovato")+'</span>';
+ const g=s.due&&r[s.due]?days(r[s.due]):null;return g==null?"":`<span class="st ${cls(g)}">${stato(g)}</span>`}
 function scadenze(){
  const out=[],att=lavAttivi();
  for(const k of ORDER){const s=S[k];if(!s.due)continue;
   let rs=st.rows.filter(r=>r.sezione===k&&r[s.due]);
   if(s.f[0]===LAV)rs=rs.filter(r=>!r.lavoratore||att.has(r.lavoratore));
   if(k==="azioni")rs=rs.filter(r=>r.stato!=="Chiusa");
-  if(s.key){const last={};for(const r of st.rows.filter(r=>r.sezione===k)){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
-   rs=rs.filter(r=>{const kk=s.key(r);return kk==null||last[kk]===r})}
+  const sup=superati(k);rs=rs.filter(r=>!sup.has(r));
   for(const r of rs){const g=days(r[s.due]);out.push({r,k,g,due:r[s.due],what:titolo(k,r)})}}
  return out.sort((a,b)=>a.g-b.g);
 }
@@ -340,21 +363,61 @@ function renderSez(m,k){
  const sortK=s.due||s.cols.find(c=>(s.f.find(f=>f.k===c)||{}).t==="date");
  rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):String(a[s.cols[0]]||"").localeCompare(String(b[s.cols[0]]||"")));
  if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
- const F=s.cols.map(c=>s.f.find(f=>f.k===c));
+ const F=s.cols.map(c=>s.f.find(f=>f.k===c)),sup=superati(k);
+ if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b));
  m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
- ${rs.length?`<div class="scroll"><table class="stack"><thead><tr>${F.map(f=>`<th>${f.l.replace(/ \(.*\)/,"")}</th>`).join("")}${s.due?"<th>Stato</th>":""}</tr></thead><tbody>${rs.map(r=>{const g=s.due&&r[s.due]?days(r[s.due]):null;const chiusa=k==="azioni"&&r.stato==="Chiusa";return`<tr data-id="${esc(r.id)}" tabindex="0">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${g==null||chiusa?(chiusa?'<span class="st o">Chiusa</span>':""):`<span class="st ${cls(g)}">${stato(g)}</span>`}</td>`:""}</tr>`}).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
+ ${rs.length?`<div class="scroll"><table class="stack"><thead><tr>${F.map(f=>`<th>${f.l.replace(/ \(.*\)/,"")}</th>`).join("")}${s.due?"<th>Stato</th>":""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
  $("q").oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;renderSez(m,k);const n=$("q");n.focus();n.setSelectionRange(p,p)};
  $("nuovo").onclick=()=>newRow(k);
- m.querySelectorAll("tbody tr").forEach(tr=>{tr.onclick=()=>openRow(tr.dataset.id);tr.onkeydown=e=>{if(e.key==="Enter")openRow(tr.dataset.id)}});
+ bindRows(m);
+}
+
+/* ---------- clic singolo = modifica, doppio clic = scheda lavoratore ---------- */
+let ct=null;
+function nomeLav(r){return r.sezione==="lavoratori"?r.nominativo:r.lavoratore}
+function bindRows(root){root.querySelectorAll("tbody tr[data-id]").forEach(tr=>{const id=tr.dataset.id;const r=st.rows.find(x=>x.id===id);const n=r&&nomeLav(r);
+ if(n)tr.title="Doppio clic: scheda di "+n;
+ tr.onclick=()=>{clearTimeout(ct);ct=setTimeout(()=>openRow(id),n?240:0)};
+ tr.ondblclick=()=>{clearTimeout(ct);if(n)openSheet(n)};
+ tr.onkeydown=e=>{if(e.key==="Enter")openRow(id)}})}
+const normN=s=>String(s||"").toLowerCase().replace(/[’']/g,"'").replace(/\b(ing|dott|dott\.ssa|dr|geom|arch|avv|sig|sig\.ra)\.?\s+/g,"").split(/\s+/).filter(Boolean).sort().join(" ");
+
+/* ---------- scheda lavoratore ---------- */
+st.sheet=null;
+function openSheet(n){st.sheet=n;renderSheet();$("sheet").classList.remove("hide");document.body.style.overflow="hidden";$("sheet").scrollTop=0;setTimeout(()=>$("shClose")?.focus(),30)}
+function closeSheet(){st.sheet=null;$("sheet").classList.add("hide");document.body.style.overflow="";render()}
+function renderSheet(){
+ const n=st.sheet;if(!n)return;const L=st.rows.find(r=>r.sezione==="lavoratori"&&r.nominativo===n)||{nominativo:n};
+ const mine=k=>st.rows.filter(r=>r.sezione===k&&r.lavoratore===n&&!r._new).sort((a,b)=>String(b.data||b.data_consegna||"").localeCompare(String(a.data||a.data_consegna||"")));
+ const ruoli=st.rows.filter(r=>r.sezione==="figure"&&normN(r.nominativo)===normN(n)).map(r=>r.ruolo);
+ const supF=superati("formazione"),supV=superati("visite"),F=mine("formazione"),V=mine("visite"),D=mine("dpi"),E=st.rows.filter(r=>r.sezione==="eventi"&&r.lavoratore===n);
+ const vivi=F.filter(r=>!supF.has(r)&&r.scadenza),sc=vivi.filter(r=>days(r.scadenza)<0).length,pr=vivi.filter(r=>{const g=days(r.scadenza);return g>=0&&g<=60}).length;
+ const vLast=V.find(r=>!supV.has(r));
+ const dl=(l,v)=>v?`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`:"";
+ const tab=(k,cols,rows,sup)=>rows.length?`<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}${S[k].due?"<th>Stato</th>":""}</tr></thead><tbody>${rows.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup&&sup.has(r)?"old":""}">${cols.map(([c])=>{const f=S[k].f.find(x=>x.k===c)||{};return`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`}).join("")}${S[k].due?`<td>${statoCell(k,r,sup||new Set())}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<p class="empty sm">Nessun dato.</p>`;
+ const sec=(k,t,cols,rows,sup)=>`<section class="shs"><div class="shh"><h2>${t} <span class="n">${rows.length}</span></h2><button class="ghost" data-new="${k}">+ ${S[k].one}</button></div>${tab(k,cols,rows,sup)}</section>`;
+ $("sheetBody").innerHTML=`<div class="shtop"><div><p class="eyebrow">Scheda lavoratore</p><h1>${esc(n)}</h1><p class="sub">${esc([L.mansione,L.reparto].filter(Boolean).join(" · "))}${L.attivo==="No"?' · <b>non più in forza</b>':""}</p>
+ ${ruoli.length?`<p class="roles">${ruoli.map(r=>`<span class="st y2">${esc(r)}</span>`).join(" ")}</p>`:""}</div>
+ <div class="tools">${L.id?'<button id="shEdit">Modifica dati</button>':""}<button id="shClose" class="pri">Chiudi</button></div></div>
+ <div class="kpis"><div class="kpi ${sc?"r":""}"><b>${sc}</b><span>Corsi scaduti</span></div><div class="kpi ${pr?"a":""}"><b>${pr}</b><span>Corsi in scadenza (60 gg)</span></div><div class="kpi"><b>${vivi.length}</b><span>Corsi validi in archivio</span></div>
+ <div class="kpi ${vLast&&days(vLast.prossima)<0?"r":""}"><b style="font-size:26px">${vLast&&vLast.prossima?fmt(vLast.prossima):"—"}</b><span>Prossima visita${vLast&&vLast.esito?" · ultimo giudizio: "+esc(vLast.esito):""}</span></div></div>
+ <div class="shgrid"><section class="shs"><h2>Dati anagrafici</h2><dl class="dl">${dl("Codice fiscale",L.codice_fiscale)}${dl("Nato/a il",fmt(L.data_nascita))}${dl("A",L.luogo_nascita)}${dl("Mansione",L.mansione)}${dl("Reparto / sede",L.reparto)}${dl("Assunto/a il",fmt(L.data_assunzione))}${dl("Contratto",L.tipo_contratto)}${dl("In forza",L.attivo)}${dl("Fine rapporto",fmt(L.data_fine_rapporto))}${dl("Note",L.note)}</dl>${L.id?"":'<p class="hint">Questo nome non è nell\'anagrafica lavoratori.</p>'}</section>
+ ${sec("visite","Visite mediche",[["data","Data"],["tipo","Tipo"],["esito","Giudizio"],["prossima","Prossima"]],V,supV)}</div>
+ ${sec("formazione","Formazione",[["corso","Corso"],["data","Data"],["ore","Ore"],["scadenza","Scadenza"]],F,supF)}
+ ${sec("dpi","DPI consegnati",[["dpi","DPI"],["categoria","Cat."],["data_consegna","Consegna"],["addestramento","Addestr."],["sostituzione","Sostituzione"]],D)}
+ ${E.length?sec("eventi","Infortuni e near miss",[["data","Data"],["tipo","Tipo"],["giorni","Giorni"],["descrizione","Descrizione"]],E):""}`;
+ $("shClose").onclick=closeSheet;const ed=$("shEdit");if(ed)ed.onclick=()=>openRow(L.id);
+ $("sheetBody").querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>newRow(b.dataset.new,{lavoratore:n}));
+ $("sheetBody").querySelectorAll("tbody tr[data-id]").forEach(tr=>{tr.onclick=()=>openRow(tr.dataset.id);tr.onkeydown=e=>{if(e.key==="Enter")openRow(tr.dataset.id)}});
 }
 
 /* ---------- pannello con salvataggio automatico ---------- */
 let timer=null,pending=null;
 function setPill(el,stt,t){el.className="pill "+stt;el.querySelector("span").textContent=t}
-function newRow(k){const r={id:uid(),azienda_id:st.azId,sezione:k,_new:true};S[k].f.forEach(f=>{if(f.def)r[f.k]=f.def});st.rows.push(r);openRow(r.id)}
+function newRow(k,pre){const r={id:uid(),azienda_id:st.azId,sezione:k,_new:true,...(pre||{})};S[k].f.forEach(f=>{if(f.def&&r[f.k]==null)r[f.k]=f.def});st.rows.push(r);openRow(r.id)}
 function openRow(id){
  const r=st.rows.find(x=>x.id===id);if(!r)return;st.open=r;const s=S[r.sezione];
- restoreDel();$("pTitle").textContent=s.one;
+ restoreDel();$("pTitle").textContent=s.one;if(r.sezione==="lavoratori"&&r._old==null)r._old=r.nominativo||"";
  s.f.filter(f=>f.auto).forEach(f=>{const v=f.auto(r);if(r[f.k]!==undefined&&r[f.k]!==""&&String(r[f.k])!==String(v??""))r["_m_"+f.k]=true});
  const lavs=[...new Set(st.rows.filter(x=>x.sezione==="lavoratori").map(x=>x.nominativo).filter(Boolean))].sort();
  const field=f=>{const v=r[f.k]??"",id="f_"+f.k;let h;
@@ -372,6 +435,7 @@ function openRow(id){
   r["_m_"+k]=s.f.some(f=>f.k===k&&f.auto);
   upd();queueSave(r)}));
  $("pDel").classList.toggle("hide",st.me.ruolo!=="admin"&&DB===Supa);
+ const nl=nomeLav(r);if(nl&&st.sheet!==nl){const b=document.createElement("button");b.className="ghost";b.textContent="Apri la scheda di "+nl;b.style.marginTop="18px";b.onclick=async()=>{await closePanel();openSheet(nomeLav(r))};$("pBody").appendChild(b)}
  meta(r);setPill($("pPill"),"",r._new?"Nuovo":"Salvato");
  $("panel").classList.add("open");$("panel").setAttribute("aria-hidden","false");$("scrim").classList.remove("hide");
  setTimeout(()=>$("pBody").querySelector("input,select,textarea")?.focus(),60);
@@ -385,11 +449,13 @@ async function flush(){clearTimeout(timer);const r=pending;pending=null;if(!r)re
  catch(e){setPill($("pPill"),"err","Non salvato");setPill($("savePill"),"err","Errore: "+(e.message||e));pending=r;timer=setTimeout(flush,5000)}}
 async function closePanel(){await flush();restoreDel();const r=st.open;st.open=null;
  if(r&&r._new){st.rows=st.rows.filter(x=>x!==r)}
- $("panel").classList.remove("open");$("panel").setAttribute("aria-hidden","true");$("scrim").classList.add("hide");render()}
+ if(r&&r.sezione==="lavoratori"&&r._old&&r.nominativo&&r._old!==r.nominativo){const old=r._old;r._old=r.nominativo;if(st.sheet===old)st.sheet=r.nominativo;
+  for(const x of st.rows.filter(x=>x.lavoratore===old)){x.lavoratore=r.nominativo;try{await DB.saveRow(clean(x))}catch(e){setPill($("savePill"),"err","Rinomina non completata")}}}
+ $("panel").classList.remove("open");$("panel").setAttribute("aria-hidden","true");$("scrim").classList.add("hide");render();if(st.sheet)renderSheet()}
 $("pClose").onclick=closePanel;$("scrim").onclick=closePanel;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open)closePanel()});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("dlg").classList.contains("hide"))return;if($("panel").classList.contains("open"))closePanel();else if(st.sheet)closeSheet()});
 $("pDel").onclick=async()=>{const r=st.open;if(!r)return;if(!await ask("Eliminare questa scheda?",esc(titolo(r.sezione,r))+"<br>L'operazione non si può annullare."))return;
- clearTimeout(timer);pending=null;try{if(!r._new)await DB.delRow(r.id);st.rows=st.rows.filter(x=>x!==r);st.open=null;$("panel").classList.remove("open");$("scrim").classList.add("hide");render()}catch(e){setPill($("pPill"),"err","Non eliminato: "+e.message)}};
+ clearTimeout(timer);pending=null;try{if(!r._new)await DB.delRow(r.id);st.rows=st.rows.filter(x=>x!==r);st.open=null;$("panel").classList.remove("open");$("scrim").classList.add("hide");render();if(st.sheet)renderSheet()}catch(e){setPill($("pPill"),"err","Non eliminato: "+e.message)}};
 function ask(t,h){return new Promise(res=>{$("dTitle").textContent=t;$("dText").innerHTML=h;$("dlg").classList.remove("hide");$("scrim").classList.remove("hide");const done=v=>{$("dlg").classList.add("hide");if(!st.open)$("scrim").classList.add("hide");res(v)};$("dYes").onclick=()=>done(true);$("dNo").onclick=()=>done(false)})}
 
 /* ---------- aziende ---------- */
