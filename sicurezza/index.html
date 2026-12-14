@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sicurezza in azienda</title>
+<meta name="claude:search" content="Registro della salute e sicurezza sul lavoro per più aziende: organigramma della sicurezza, lavoratori, formazione, sorveglianza sanitaria, DPI, attrezzature e verifiche, documenti, infortuni e azioni correttive. Un cruscotto mostra scadenze scadute e imminenti e le lacune; i dati si salvano da soli mentre si scrive. Sembra un quadro di cantiere con segnaletica gialla e nera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, da registro tecnico; parla come un RSPP preciso.
+   IDEA: il quadro di cantiere — una lavagna di scadenze con nastro di segnaletica.
+   PICTURE: il semaforo delle scadenze (barre per area) in cima al cruscotto.
+   COLOUR and TYPE: bianco, nero, cemento #d8d8d4, giallo sicurezza #ffe600; rosso solo per lo scaduto. Hanken Grotesk.
+   LAYOUT: barra superiore con azienda, schede di sezione che scorrono, tabella + pannello laterale con salvataggio automatico. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#151514,#ecebe6);--mut:light-dark(#62625d,#a3a29c);--con:light-dark(#d8d8d4,#33332f);--soft:light-dark(#f2f2ef,#242422);--y:#ffe600;--red:light-dark(#c8102e,#ff5a6e);--amb:light-dark(#b25e00,#ffb347);--ok:light-dark(#2e6b3f,#7fcf95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);padding:0 16px;font-weight:700}
+button.pri{background:var(--ink);color:var(--bg)}button.y{background:var(--y);color:#151514;border-color:#151514}
+button.ghost{border-color:transparent;background:transparent}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--con);border-radius:6px;background:var(--bg);padding:8px 10px;font-size:16px}
+textarea{min-height:88px;resize:vertical}
+label{display:block;font-size:14px;font-weight:700;margin:14px 0 5px}
+.scroll{overflow-x:auto}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.tape{height:10px;background:repeating-linear-gradient(-45deg,#151514 0 14px,var(--y) 14px 28px)}
+header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px max(4vw,16px);border-bottom:1.5px solid var(--con)}
+.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.top .sp{flex:1}
+.who{font-size:14px;color:var(--mut)}
+#azSel{width:auto;min-width:220px;max-width:100%;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.pill.saving i{background:var(--amb)}.pill.err i{background:var(--red)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px);border-bottom:1.5px solid var(--con);scrollbar-width:thin}
+nav.tabs button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 12px;font-weight:600;color:var(--mut)}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--y)}
+nav.tabs .n{font-size:12px;margin-left:5px;padding:1px 6px;border-radius:99px;background:var(--soft)}
+nav.tabs .n.r{background:var(--red);color:#fff}
+.demo{background:var(--soft);font-size:14px;padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.demo select{width:auto;min-height:36px}
+</style>
+<div class="tape"></div>
+<header class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 26H2Z" fill="#ffe600" stroke="#151514" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 10v8" stroke="#151514" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="22" r="1.8" fill="#151514"/></svg>Sicurezza in azienda</div>
+  <select id="azSel" aria-label="Azienda"></select>
+  <button id="azEdit" class="ghost" title="Dati azienda">Dati azienda</button>
+  <span class="sp"></span>
+  <span id="savePill" class="pill"><i></i><span>Pronto</span></span>
+  <span id="who" class="who"></span>
+  <button id="btnXls">Esporta Excel</button>
+  <button id="btnOut" class="ghost hide">Esci</button>
+</header>
+<div id="demoBar" class="demo hide">
+  <b>Modalità dimostrativa</b><span>Dati di esempio salvati solo in questo browser.</span>
+  <label style="margin:0;display:flex;gap:8px;align-items:center">Vedi come <select id="demoRole"><option value="admin">Consulente (tutte le aziende)</option><option value="cliente">Cliente (solo la sua azienda)</option></select></label>
+  <button id="demoReset" class="ghost">Ripristina esempio</button>
+</div>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+
+<style>
+main{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1400px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.head h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+.head p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools input{width:220px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5px;background:var(--con);border:1.5px solid var(--con);margin-bottom:22px}
+.kpi{background:var(--bg);padding:16px}
+.kpi b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amb)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.board h2,.box h2{font-size:20px;font-weight:800;margin-bottom:10px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.bar .t{display:flex;height:26px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar .t i{display:block;height:100%}
+.bar .t .r{background:var(--red)}.bar .t .a{background:var(--y)}.bar .t .o{background:var(--con)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;color:var(--mut)}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 64px}.bar .t{grid-column:1/-1;order:3}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--con)}
+.list li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--con);cursor:pointer}
+.list li:hover{background:var(--soft)}
+.list .d{font-weight:800;white-space:nowrap}
+.list .d.r{color:var(--red)}.list .d.a{color:var(--amb)}
+.list small{display:block;color:var(--mut);font-size:13px}
+.gap li{grid-template-columns:28px minmax(0,1fr);cursor:default}
+.gap li::before{content:"!";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--y);color:#151514;font-weight:800;font-size:14px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1.5px dashed var(--con);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mut);font-weight:700;padding:8px 10px;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td{padding:10px;border-bottom:1px solid var(--con);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+td.dt{white-space:nowrap}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st.r{background:var(--red);color:#fff}.st.a{background:var(--y);color:#151514}.st.o{background:var(--soft)}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<main id="main"><div class="empty">Caricamento…</div></main>
+
+<style>
+.panel{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--bg);border-left:1.5px solid var(--ink);box-shadow:-20px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column;z-index:20}
+.panel.open{transform:none}
+.panel header{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1.5px solid var(--con)}
+.panel header h2{flex:1;font-size:20px;font-weight:800}
+.panel .body{overflow:auto;padding:4px 18px 24px;flex:1}
+.panel footer{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1.5px solid var(--con);font-size:13px;color:var(--mut)}
+.hint{font-size:13px;color:var(--mut);margin-top:4px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:19}
+.dlg{position:fixed;inset:auto 50% 50% auto;transform:translate(50%,50%);background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:22px;width:min(420px,92vw);z-index:30}
+.dlg h3{font-size:20px;margin-bottom:8px}.dlg .act{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#login{max-width:440px;margin:8vh auto;padding:0 16px}
+#login h1{font-size:40px;font-weight:800;margin-bottom:10px}
+</style>
+<div id="scrim" class="scrim hide"></div>
+<aside id="panel" class="panel" aria-hidden="true">
+  <header><h2 id="pTitle">Scheda</h2><span id="pPill" class="pill"><i></i><span>Salvato</span></span><button id="pClose" class="ghost" aria-label="Chiudi">Chiudi</button></header>
+  <div class="body" id="pBody"></div>
+  <footer><span id="pMeta"></span><button id="pDel" class="ghost" style="color:var(--red)">Elimina</button></footer>
+</aside>
+<div id="dlg" class="dlg hide" role="dialog" aria-modal="true"><h3 id="dTitle"></h3><div id="dText"></div><div class="act"><button id="dNo">Annulla</button><button id="dYes" class="pri">Conferma</button></div></div>
+
+<script src="config.js" onerror="void 0"></script>
+<script>
+{
+/* ---------- costanti di dominio (periodicità proposte, modificabili nella scheda) ---------- */
+const CORSI=[["Formazione generale lavoratori (4 h)",0],["Formazione specifica lavoratori",60],["Aggiornamento lavoratori (6 h)",60],["Preposto",24],["Aggiornamento preposto (6 h)",24],["Dirigente",60],["Datore di lavoro",60],["Datore di lavoro RSPP",60],["RSPP / ASPP",60],["RLS (aggiornamento annuale)",12],["Addetto antincendio",60],["Addetto primo soccorso",36],["Carrelli elevatori",60],["PLE",60],["Gru",60],["Lavori in quota / DPI III cat.",60],["PES / PAV (CEI 11-27)",60],["Spazi confinati",60],["Altro",0]];
+const ATTR=[["Impianto di terra / scariche atmosferiche (DPR 462/01)",60],["Impianto di terra in luoghi a maggior rischio (DPR 462/01)",24],["Ascensore / montacarichi (DPR 162/99)",24],["Gru e apparecchi di sollevamento (All. VII)",12],["Piattaforma di lavoro elevabile (All. VII)",12],["Apparecchio a pressione (DM 329/04)",24],["Generatore di vapore (DM 329/04)",24],["Estintori – sorveglianza/controllo (UNI 9994-1)",6],["Idranti / naspi (UNI 10779)",6],["Porte e uscite di emergenza",6],["Illuminazione di emergenza",6],["Impianto rilevazione incendi",6],["Carrello elevatore – controllo/manutenzione",12],["Funi e catene (art. 71 c.8)",3],["Ponteggio",0],["Altra attrezzatura",12]];
+const DOCS=[["DVR – Documento di valutazione dei rischi",0],["Valutazione rischio incendio (DM 3/9/2021)",0],["Piano di emergenza ed evacuazione",0],["Prova di evacuazione",12],["Verbale riunione periodica (art. 35)",12],["Valutazione rumore",48],["Valutazione vibrazioni",48],["Valutazione rischio chimico",0],["Valutazione MMC / movimenti ripetitivi",0],["Valutazione stress lavoro-correlato",0],["Valutazione campi elettromagnetici",48],["Valutazione radiazioni ottiche artificiali",48],["Valutazione ATEX (DPCM / art. 294)",0],["Valutazione lavoratrici madri",0],["DUVRI",0],["Nomina medico competente",0],["Designazione RSPP",0],["Altro documento",0]];
+const RUOLI=["Datore di lavoro","Dirigente","Preposto","RSPP","ASPP","Medico competente","RLS","RLST","Addetto antincendio","Addetto primo soccorso","Coordinatore emergenze","Altro"];
+const SN=["Sì","No"];
+const months=a=>Object.fromEntries(a);
+const MC=months(CORSI),MA=months(ATTR),MD=months(DOCS);
+
+/* ---------- utilità date ---------- */
+const pad=n=>String(n).padStart(2,"0");
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const parse=s=>{if(!s)return null;const [y,m,d]=s.split("-").map(Number);return y?new Date(y,m-1,d):null};
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addM=(s,m)=>{const d=parse(s);if(!d||!m)return "";const t=new Date(d.getFullYear(),d.getMonth()+Number(m),d.getDate());if(t.getDate()!==d.getDate())t.setDate(0);return iso(t)};
+const fmt=s=>{const d=parse(s);return d?pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear():""};
+const days=s=>{const d=parse(s);if(!d)return null;return Math.round((d-parse(todayISO()))/864e5)};
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+
+/* ---------- sezioni ---------- */
+const LAV={k:"lavoratore",l:"Lavoratore",t:"ref"};
+const S={
+ figure:{t:"Organigramma",one:"Figura della sicurezza",d:"Chi ricopre i ruoli previsti dal D.Lgs. 81/2008.",f:[{k:"ruolo",l:"Ruolo",t:"sel",o:RUOLI},{k:"nominativo",l:"Nominativo"},{k:"tipo",l:"Interno / esterno",t:"sel",o:["Interno","Esterno"]},{k:"data_nomina",l:"Data nomina / designazione",t:"date"},{k:"note",l:"Note",t:"area"}],cols:["ruolo","nominativo","tipo","data_nomina"]},
+ lavoratori:{t:"Lavoratori",one:"Lavoratore",d:"Anagrafica di base: serve a collegare formazione, visite e DPI.",f:[{k:"nominativo",l:"Cognome e nome"},{k:"mansione",l:"Mansione"},{k:"reparto",l:"Reparto / sede"},{k:"data_assunzione",l:"Data assunzione",t:"date"},{k:"attivo",l:"In forza",t:"sel",o:SN,def:"Sì"},{k:"note",l:"Note",t:"area"}],cols:["nominativo","mansione","reparto","attivo"]},
+ formazione:{t:"Formazione",one:"Corso",d:"Corsi art. 37 e attrezzature. La scadenza si calcola dal tipo di corso (Accordo Stato-Regioni 17/4/2025, DM 2/9/2021, DM 388/2003) e si può correggere.",f:[LAV,{k:"corso",l:"Corso",t:"sel",o:CORSI.map(c=>c[0])},{k:"data",l:"Data completamento",t:"date"},{k:"ore",l:"Ore",t:"num"},{k:"ente",l:"Soggetto formatore"},{k:"validita",l:"Validità (mesi, 0 = nessun rinnovo)",t:"num",auto:r=>MC[r.corso]},{k:"scadenza",l:"Scadenza",t:"date",auto:r=>addM(r.data,r.validita??MC[r.corso])},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","corso","data","scadenza"],due:"scadenza",key:r=>r.lavoratore+"|"+r.corso},
+ visite:{t:"Sorveglianza sanitaria",one:"Visita",d:"Giudizi di idoneità (art. 41) e prossima visita secondo la periodicità del protocollo sanitario.",f:[LAV,{k:"data",l:"Data visita",t:"date"},{k:"tipo",l:"Tipo visita",t:"sel",o:["Preventiva","Periodica","Cambio mansione","Su richiesta","Rientro > 60 gg","Cessazione"]},{k:"esito",l:"Giudizio",t:"sel",o:["Idoneo","Idoneo con prescrizioni","Idoneo con limitazioni","Non idoneo temporaneo","Non idoneo permanente"]},{k:"prescrizioni",l:"Prescrizioni / limitazioni",t:"area"},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:()=>12},{k:"prossima",l:"Prossima visita",t:"date",auto:r=>addM(r.data,r.periodicita??12)}],cols:["lavoratore","data","esito","prossima"],due:"prossima",key:r=>r.lavoratore},
+ dpi:{t:"DPI",one:"Consegna DPI",d:"Consegne, sostituzioni e addestramento (obbligatorio per III categoria e otoprotettori).",f:[LAV,{k:"dpi",l:"DPI"},{k:"categoria",l:"Categoria",t:"sel",o:["I","II","III"]},{k:"data_consegna",l:"Data consegna",t:"date"},{k:"sostituzione",l:"Da sostituire entro",t:"date"},{k:"addestramento",l:"Addestramento svolto",t:"sel",o:["Sì","No","Non richiesto"]},{k:"note",l:"Note",t:"area"}],cols:["lavoratore","dpi","categoria","sostituzione"],due:"sostituzione"},
+ attrezzature:{t:"Attrezzature e impianti",one:"Attrezzatura / impianto",d:"Verifiche periodiche e controlli. La periodicità proposta va verificata caso per caso (es. All. VII D.Lgs. 81/08 per età e tipo di gru).",f:[{k:"descrizione",l:"Descrizione"},{k:"tipo",l:"Tipo",t:"sel",o:ATTR.map(a=>a[0])},{k:"matricola",l:"Matricola / n. fabbrica"},{k:"ubicazione",l:"Ubicazione"},{k:"ultima",l:"Ultima verifica / controllo",t:"date"},{k:"soggetto",l:"Eseguita da"},{k:"esito",l:"Esito",t:"sel",o:["Positivo","Con prescrizioni","Negativo"]},{k:"periodicita",l:"Periodicità (mesi)",t:"num",auto:r=>MA[r.tipo]},{k:"prossima",l:"Prossima scadenza",t:"date",auto:r=>addM(r.ultima,r.periodicita??MA[r.tipo])},{k:"note",l:"Note",t:"area"}],cols:["descrizione","tipo","ultima","prossima"],due:"prossima"},
+ documenti:{t:"Documenti",one:"Documento",d:"DVR, valutazioni specifiche, emergenza, riunione periodica. Indica la revisione prevista anche dove la legge non fissa una periodicità.",f:[{k:"tipo",l:"Tipo",t:"sel",o:DOCS.map(a=>a[0])},{k:"titolo",l:"Titolo / riferimento"},{k:"data",l:"Data emissione",t:"date"},{k:"revisione",l:"Revisione"},{k:"periodicita",l:"Periodicità (mesi, 0 = a evento)",t:"num",auto:r=>MD[r.tipo]},{k:"prossima",l:"Prossima revisione / scadenza",t:"date",auto:r=>addM(r.data,r.periodicita??MD[r.tipo])},{k:"link",l:"Collegamento al file (https://…)"},{k:"note",l:"Note",t:"area"}],cols:["tipo","titolo","data","prossima"],due:"prossima",key:r=>r.tipo==="Altro documento"?null:r.tipo},
+ eventi:{t:"Infortuni e near miss",one:"Evento",d:"Infortuni, mancati infortuni, malattie professionali. La denuncia INAIL va fatta entro 2 giorni per assenze oltre 3 giorni.",f:[{k:"data",l:"Data evento",t:"date"},{k:"tipo",l:"Tipo",t:"sel",o:["Infortunio","Near miss","Malattia professionale","Comportamento pericoloso","Infortunio in itinere"]},LAV,{k:"descrizione",l:"Descrizione",t:"area"},{k:"giorni",l:"Giorni di assenza",t:"num"},{k:"denuncia",l:"Denuncia INAIL",t:"sel",o:["Sì","No","Non dovuta"]},{k:"cause",l:"Analisi delle cause",t:"area"}],cols:["data","tipo","lavoratore","giorni"]},
+ azioni:{t:"Azioni",one:"Azione",d:"Misure di miglioramento, correttive e da audit/sopralluogo, con responsabile e scadenza.",f:[{k:"origine",l:"Origine",t:"sel",o:["DVR / programma di miglioramento","Infortunio / near miss","Audit","Sopralluogo","Riunione periodica","Organo di vigilanza","Altro"]},{k:"descrizione",l:"Descrizione",t:"area"},{k:"responsabile",l:"Responsabile"},{k:"scadenza",l:"Scadenza",t:"date"},{k:"stato",l:"Stato",t:"sel",o:["Aperta","In corso","Chiusa"],def:"Aperta"},{k:"chiusura",l:"Data chiusura",t:"date"},{k:"efficacia",l:"Verifica di efficacia",t:"area"}],cols:["descrizione","responsabile","scadenza","stato"],due:"scadenza"}
+};
+const ORDER=["figure","lavoratori","formazione","visite","dpi","attrezzature","documenti","eventi","azioni"];
+
+/* ---------- stato ---------- */
+const st={mode:"demo",me:{ruolo:"admin",email:""},az:[],azId:null,rows:[],tab:"cruscotto",q:"",open:null};
+const $=id=>document.getElementById(id);
+const CFG=window.SICUREZZA_CONFIG||{};
+
+/* ---------- backend: demo (localStorage) ---------- */
+const LKEY="sicurezza-demo-v1";
+const Demo={
+ load(){try{const j=JSON.parse(localStorage.getItem(LKEY));if(j&&j.az)return j}catch(e){}return seed()},
+ save(d){try{localStorage.setItem(LKEY,JSON.stringify(d))}catch(e){}},
+ d:null,
+ async init(){this.d=this.load();this.save(this.d)},
+ async me(){return{ruolo:$("demoRole").value,email:"demo",azienda_id:this.d.az[0]?.id}},
+ async aziende(){return this.d.az.slice()},
+ async saveAz(a){const i=this.d.az.findIndex(x=>x.id===a.id);i<0?this.d.az.push(a):this.d.az[i]=a;this.save(this.d)},
+ async delAz(id){this.d.az=this.d.az.filter(a=>a.id!==id);this.d.rows=this.d.rows.filter(r=>r.azienda_id!==id);this.save(this.d)},
+ async righe(az){return this.d.rows.filter(r=>r.azienda_id===az)},
+ async saveRow(r){r.updated_at=new Date().toISOString();r.updated_by=st.me.ruolo==="admin"?"Consulente":"Cliente";const i=this.d.rows.findIndex(x=>x.id===r.id);i<0?this.d.rows.push(r):this.d.rows[i]=r;this.save(this.d);return r},
+ async delRow(id){this.d.rows=this.d.rows.filter(r=>r.id!==id);this.save(this.d)},
+ listen(){},async logout(){}
+};
+
+/* ---------- backend: Supabase ---------- */
+let sb=null;
+const Supa={
+ async init(){
+  await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js";s.onload=ok;s.onerror=()=>ko(new Error("Libreria Supabase non raggiungibile"));document.head.appendChild(s)});
+  sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey);
+  const {data}=await sb.auth.getSession();
+  if(!data.session){await loginScreen();}
+ },
+ async me(){const {data:{user}}=await sb.auth.getUser();const {data}=await sb.from("profili").select("*").eq("user_id",user.id).maybeSingle();return{ruolo:data?.ruolo||null,azienda_id:data?.azienda_id||null,email:user.email}},
+ async aziende(){const {data,error}=await sb.from("aziende").select("*").order("ragione_sociale");if(error)throw error;return data.map(a=>({id:a.id,ragione_sociale:a.ragione_sociale,...(a.dati||{})}))},
+ async saveAz(a){const {id,ragione_sociale,...dati}=a;const row={ragione_sociale:ragione_sociale||"Nuova azienda",dati};const u=await sb.from("aziende").update(row).eq("id",id).select();if(u.error)throw u.error;if(!u.data.length){const {error}=await sb.from("aziende").insert({id,...row});if(error)throw error}},
+ async delAz(id){const {error}=await sb.from("aziende").delete().eq("id",id);if(error)throw error},
+ async righe(az){const {data,error}=await sb.from("registri").select("*").eq("azienda_id",az);if(error)throw error;return data.map(r=>({id:r.id,azienda_id:r.azienda_id,sezione:r.sezione,updated_at:r.updated_at,updated_by:r.updated_by,...r.dati}))},
+ async saveRow(r){const {id,azienda_id,sezione,updated_at,updated_by,...dati}=r;const {data,error}=await sb.from("registri").upsert({id,azienda_id,sezione,dati}).select().single();if(error)throw error;r.updated_at=data.updated_at;r.updated_by=data.updated_by;return r},
+ async delRow(id){const {error}=await sb.from("registri").delete().eq("id",id);if(error)throw error},
+ listen(cb){sb.channel("registri").on("postgres_changes",{event:"*",schema:"public",table:"registri"},cb).on("postgres_changes",{event:"*",schema:"public",table:"aziende"},cb).subscribe()},
+ async logout(){await sb.auth.signOut();location.reload()}
+};
+let DB=Demo;
+
+function loginScreen(){return new Promise(res=>{
+ $("main").innerHTML=`<div id="login"><h1>Accedi</h1><p class="hint" style="font-size:16px">Usa l'email con cui sei stato invitato.</p>
+ <form id="lf"><label for="le">Email</label><input id="le" type="email" autocomplete="email" required>
+ <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+ <p class="hint">Senza password ricevi un link di accesso via email.</p>
+ <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="pri" type="submit">Entra</button><button type="button" id="lr" class="ghost">Imposta / reimposta password</button></div>
+ <p id="lm" class="hint" role="status"></p></form></div>`;
+ $("tabs").classList.add("hide");document.querySelectorAll("header.top>*:not(.brand)").forEach(e=>e.classList.add("hide"));
+ const msg=t=>$("lm").textContent=t;
+ $("lf").onsubmit=async e=>{e.preventDefault();const email=$("le").value.trim(),password=$("lp").value;
+  if(password){const {error}=await sb.auth.signInWithPassword({email,password});if(error)return msg("Accesso non riuscito: "+error.message);location.reload()}
+  else{const {error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split("#")[0],shouldCreateUser:true}});msg(error?"Errore: "+error.message:"Ti abbiamo inviato un link: aprilo da questo dispositivo.")}};
+ $("lr").onclick=async()=>{const email=$("le").value.trim();if(!email)return msg("Scrivi prima l'email.");const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split("#")[0]+"#nuova-password"});msg(error?"Errore: "+error.message:"Controlla la posta per impostare la password.")};
+});}
+
+/* ---------- dati di esempio ---------- */
+function seed(){
+ const a1=uid(),a2=uid(),t=todayISO(),m=n=>addM(t,n);
+ const L=["Rossi Marco","Bianchi Laura","Esposito Giuseppe","Ferrari Anna","Russo Paolo"];
+ const R=[];const add=(az,sez,o)=>R.push({id:uid(),azienda_id:az,sezione:sez,updated_at:new Date().toISOString(),updated_by:"Consulente",...o});
+ [["Datore di lavoro","Verdi Antonio","Interno",m(-60)],["RSPP","Ing. Neri Paola","Esterno",m(-40)],["Medico competente","Dott. Gallo Fabio","Esterno",m(-36)],["Preposto","Rossi Marco","Interno",m(-20)],["Addetto antincendio","Esposito Giuseppe","Interno",m(-30)]].forEach(([ruolo,nominativo,tipo,data_nomina])=>add(a1,"figure",{ruolo,nominativo,tipo,data_nomina}));
+ L.forEach((n,i)=>add(a1,"lavoratori",{nominativo:n,mansione:["Carpentiere","Impiegata tecnica","Magazziniere","Saldatrice","Mulettista"][i],reparto:i===1?"Uffici":"Officina",data_assunzione:m(-30-i*14),attivo:"Sì"}));
+ const fz=(n,c,d)=>add(a1,"formazione",{lavoratore:n,corso:c,data:d,ore:c.includes("generale")?4:8,ente:"Ente bilaterale",validita:MC[c],scadenza:addM(d,MC[c])});
+ fz(L[0],"Preposto",m(-23));fz(L[0],"Formazione specifica lavoratori",m(-50));fz(L[1],"Formazione specifica lavoratori",m(-20));fz(L[2],"Carrelli elevatori",m(-59));fz(L[2],"Addetto antincendio",m(-30));fz(L[3],"Formazione specifica lavoratori",m(-61));fz(L[4],"Carrelli elevatori",m(-12));
+ const vs=(n,d,e)=>add(a1,"visite",{lavoratore:n,data:d,tipo:"Periodica",esito:e,periodicita:12,prossima:addM(d,12)});
+ vs(L[0],m(-11),"Idoneo");vs(L[2],m(-13),"Idoneo con prescrizioni");vs(L[3],m(-6),"Idoneo");vs(L[4],m(-3),"Idoneo");
+ add(a1,"dpi",{lavoratore:L[3],dpi:"Maschera per saldatura con filtro",categoria:"III",data_consegna:m(-10),sostituzione:m(1),addestramento:"No"});
+ add(a1,"dpi",{lavoratore:L[0],dpi:"Imbracatura anticaduta",categoria:"III",data_consegna:m(-8),sostituzione:m(40),addestramento:"Sì"});
+ const at=(descrizione,tipo,u,matricola)=>add(a1,"attrezzature",{descrizione,tipo,matricola,ubicazione:"Officina",ultima:u,soggetto:"Organismo abilitato",esito:"Positivo",periodicita:MA[tipo],prossima:addM(u,MA[tipo])});
+ at("Carroponte 5 t","Gru e apparecchi di sollevamento (All. VII)",m(-11),"CP-0457");at("Impianto di terra capannone","Impianto di terra / scariche atmosferiche (DPR 462/01)",m(-50),"");at("Estintori (12)","Estintori – sorveglianza/controllo (UNI 9994-1)",m(-7),"");at("Compressore 500 l","Apparecchio a pressione (DM 329/04)",m(-20),"98231");
+ const dc=(tipo,d,titolo)=>add(a1,"documenti",{tipo,titolo,data:d,revisione:"Rev. 3",periodicita:MD[tipo],prossima:addM(d,MD[tipo])});
+ dc("DVR – Documento di valutazione dei rischi",m(-14),"DVR generale");dc("Verbale riunione periodica (art. 35)",m(-13),"Riunione annuale");dc("Valutazione rumore",m(-47),"Relazione fonometrica");dc("Prova di evacuazione",m(-9),"Prova annuale");
+ add(a1,"eventi",{data:m(-2),tipo:"Near miss",lavoratore:L[4],descrizione:"Pallet scivolato dalle forche in corsia 3.",giorni:0,denuncia:"Non dovuta",cause:"Forche non inserite a fondo; pavimentazione sconnessa."});
+ add(a1,"azioni",{origine:"Infortunio / near miss",descrizione:"Ripristino pavimentazione corsia 3",responsabile:"Verdi Antonio",scadenza:(()=>{const d=parse(t);d.setDate(d.getDate()-5);return iso(d)})(),stato:"In corso"});
+ add(a1,"azioni",{origine:"DVR / programma di miglioramento",descrizione:"Aggiornare la valutazione rumore dopo l'installazione della nuova pressa",responsabile:"Ing. Neri Paola",scadenza:m(2),stato:"Aperta"});
+ add(a2,"figure",{ruolo:"Datore di lavoro",nominativo:"Colombo Sara",tipo:"Interno",data_nomina:m(-24)});
+ add(a2,"lavoratori",{nominativo:"Marino Luca",mansione:"Autista",reparto:"Logistica",data_assunzione:m(-5),attivo:"Sì"});
+ return{az:[{id:a1,ragione_sociale:"Officine Meccaniche Valle Srl",piva:"01234567890",sede:"Via dell'Industria 12",ateco:"25.62.00",rischio:"Alto",lavoratori_n:"5"},{id:a2,ragione_sociale:"Trasporti Colombo Snc",piva:"09876543210",sede:"Via Roma 4",ateco:"49.41.00",rischio:"Medio",lavoratori_n:"1"}],rows:R};
+}
+
+/* ---------- calcolo scadenze e lacune ---------- */
+function lavAttivi(){return new Set(st.rows.filter(r=>r.sezione==="lavoratori"&&r.attivo!=="No").map(r=>r.nominativo))}
+function scadenze(){
+ const out=[],att=lavAttivi();
+ for(const k of ORDER){const s=S[k];if(!s.due)continue;
+  let rs=st.rows.filter(r=>r.sezione===k&&r[s.due]);
+  if(s.f[0]===LAV)rs=rs.filter(r=>!r.lavoratore||att.has(r.lavoratore));
+  if(k==="azioni")rs=rs.filter(r=>r.stato!=="Chiusa");
+  if(s.key){const last={};for(const r of st.rows.filter(r=>r.sezione===k)){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
+   rs=rs.filter(r=>{const kk=s.key(r);return kk==null||last[kk]===r})}
+  for(const r of rs){const g=days(r[s.due]);out.push({r,k,g,due:r[s.due],what:titolo(k,r)})}}
+ return out.sort((a,b)=>a.g-b.g);
+}
+function titolo(k,r){switch(k){
+ case"formazione":return(r.corso||"Corso")+" — "+(r.lavoratore||"");
+ case"visite":return"Visita medica — "+(r.lavoratore||"");
+ case"dpi":return(r.dpi||"DPI")+" — "+(r.lavoratore||"");
+ case"attrezzature":return(r.descrizione||r.tipo||"Attrezzatura");
+ case"documenti":return(r.titolo||r.tipo||"Documento");
+ case"azioni":return(r.descrizione||"Azione");
+ case"figure":return(r.ruolo||"")+" — "+(r.nominativo||"");
+ case"lavoratori":return r.nominativo||"Lavoratore";
+ case"eventi":return(r.tipo||"Evento")+" del "+fmt(r.data);
+ default:return""}}
+function lacune(){
+ const g=[],rs=st.rows,fig=new Set(rs.filter(r=>r.sezione==="figure").map(r=>r.ruolo)),att=[...lavAttivi()];
+ const azd=st.az.find(a=>a.id===st.azId)||{};
+ if(!fig.has("Datore di lavoro"))g.push("Manca il datore di lavoro nell'organigramma.");
+ if(!fig.has("RSPP")&&!rs.some(r=>r.sezione==="formazione"&&r.corso==="Datore di lavoro RSPP"))g.push("Nessun RSPP designato (art. 17).");
+ if(!fig.has("RLS")&&!fig.has("RLST"))g.push("Nessun RLS o RLST indicato (art. 47-48).");
+ if(!fig.has("Addetto antincendio"))g.push("Nessun addetto antincendio designato (art. 18 c.1 lett. b).");
+ if(!fig.has("Addetto primo soccorso"))g.push("Nessun addetto al primo soccorso designato.");
+ if(rs.some(r=>r.sezione==="visite")&&!fig.has("Medico competente"))g.push("Ci sono visite registrate ma manca il medico competente.");
+ if(!rs.some(r=>r.sezione==="documenti"&&(r.tipo||"").startsWith("DVR")))g.push("DVR non registrato.");
+ if(Number(azd.lavoratori_n)>15&&!rs.some(r=>r.sezione==="documenti"&&(r.tipo||"").startsWith("Verbale riunione")))g.push("Oltre 15 lavoratori: manca il verbale della riunione periodica (art. 35).");
+ for(const n of att){
+  if(!rs.some(r=>r.sezione==="formazione"&&r.lavoratore===n&&/lavoratori/.test(r.corso||"")))g.push(n+": nessuna formazione lavoratori registrata.");
+  if(rs.some(r=>r.sezione==="visite")&&!rs.some(r=>r.sezione==="visite"&&r.lavoratore===n))g.push(n+": nessuna visita medica registrata.");}
+ for(const r of rs.filter(r=>r.sezione==="dpi"&&r.categoria==="III"&&r.addestramento==="No"))g.push((r.lavoratore||"")+": addestramento mancante per DPI di III categoria ("+(r.dpi||"")+").");
+ for(const r of rs.filter(r=>r.sezione==="eventi"&&r.tipo==="Infortunio"&&Number(r.giorni)>3&&r.denuncia!=="Sì"))g.push("Infortunio del "+fmt(r.data)+" con più di 3 giorni di assenza senza denuncia INAIL registrata.");
+ return g;
+}
+const cls=g=>g<0?"r":g<=60?"a":"o";
+const stato=g=>g<0?"Scaduto da "+(-g)+" gg":g===0?"Scade oggi":g<=60?"Tra "+g+" gg":"Tra "+Math.round(g/30)+" mesi";
+
+/* ---------- render ---------- */
+function renderTabs(){
+ const sc=scadenze();const cnt=k=>sc.filter(x=>x.k===k&&x.g<0).length;
+ const tab=(id,t,n,red)=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}">${t}${n!=null?`<span class="n${red?" r":""}">${n}</span>`:""}</button>`;
+ $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+ORDER.map(k=>{const c=cnt(k);return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
+}
+function render(){
+ renderTabs();const m=$("main");
+ if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>':"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;return}
+ if(st.tab==="cruscotto")return renderDash(m);
+ if(st.tab==="accessi")return renderAccessi(m);
+ renderSez(m,st.tab);
+}
+function renderDash(m){
+ const sc=scadenze(),sca=sc.filter(x=>x.g<0),s30=sc.filter(x=>x.g>=0&&x.g<=30),s60=sc.filter(x=>x.g>30&&x.g<=60),gap=lacune(),az=st.az.find(a=>a.id===st.azId)||{};
+ const aree=ORDER.filter(k=>S[k].due).map(k=>{const xs=sc.filter(x=>x.k===k),n=xs.length||1;const r=xs.filter(x=>x.g<0).length,a=xs.filter(x=>x.g>=0&&x.g<=60).length;return{k,n:xs.length,r,a,o:xs.length-r-a,w:v=>(v/n*100).toFixed(1)+"%"}});
+ const prossime=sc.filter(x=>x.g<=90).slice(0,14);
+ m.innerHTML=`<div class="head"><div><h1>${sca.length?esc(sca.length+" scadenze superate"):"Nessuna scadenza superata"}</h1><p>${esc(az.ragione_sociale||"")}${az.rischio?" · rischio "+esc(az.rischio.toLowerCase()):""}${az.lavoratori_n?" · "+esc(az.lavoratori_n)+" lavoratori":""} · situazione al ${fmt(todayISO())}</p></div></div>
+ <div class="kpis"><div class="kpi r"><b>${sca.length}</b><span>Scadute</span></div><div class="kpi a"><b>${s30.length}</b><span>Entro 30 giorni</span></div><div class="kpi"><b>${s60.length}</b><span>Tra 31 e 60 giorni</span></div><div class="kpi"><b>${gap.length}</b><span>Lacune da colmare</span></div><div class="kpi"><b>${st.rows.filter(r=>r.sezione==="azioni"&&r.stato!=="Chiusa").length}</b><span>Azioni aperte</span></div></div>
+ <div class="grid2"><section class="board"><h2>Scadenze per area</h2><div class="bars">${aree.map(a=>`<div class="bar"><span>${S[a.k].t}</span><div class="t" role="img" aria-label="${a.r} scadute, ${a.a} entro 60 giorni, ${a.o} in regola">${a.n?`<i class="r" style="width:${a.w(a.r)}"></i><i class="a" style="width:${a.w(a.a)}"></i><i class="o" style="width:${a.w(a.o)}"></i>`:""}</div><em>${a.n?a.r+" / "+a.n:"—"}</em></div>`).join("")}</div>
+ <div class="legend"><span><i style="background:var(--red)"></i>Scaduto</span><span><i style="background:var(--y)"></i>Entro 60 giorni</span><span><i style="background:var(--con)"></i>In regola</span></div>
+ <h2 style="margin-top:28px">Prossimi 90 giorni e arretrati</h2>${prossime.length?`<ul class="list">${prossime.map(x=>`<li data-id="${esc(x.r.id)}" data-k="${x.k}"><span class="d ${cls(x.g)}">${fmt(x.due)}</span><span>${esc(x.what)}<small>${S[x.k].t} · ${stato(x.g)}</small></span></li>`).join("")}</ul>`:'<div class="empty">Niente in scadenza nei prossimi 90 giorni.</div>'}</section>
+ <section class="box"><h2>Lacune</h2>${gap.length?`<ul class="list gap">${gap.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul>`:'<div class="empty">Nessuna lacuna rilevata sui dati inseriti.</div>'}
+ <p class="note">Le lacune sono controlli automatici sui dati presenti: non sostituiscono la verifica degli obblighi applicabili all'azienda.</p></section></div>`;
+ m.querySelectorAll(".list li[data-id]").forEach(li=>li.onclick=()=>openRow(li.dataset.id));
+}
+function cell(f,r){const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
+function renderSez(m,k){
+ const s=S[k],q=st.q.toLowerCase();
+ let rs=st.rows.filter(r=>r.sezione===k);
+ if(q)rs=rs.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q)));
+ const sortK=s.due||s.cols.find(c=>(s.f.find(f=>f.k===c)||{}).t==="date");
+ rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):String(a[s.cols[0]]||"").localeCompare(String(b[s.cols[0]]||"")));
+ if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
+ const F=s.cols.map(c=>s.f.find(f=>f.k===c));
+ m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
+ ${rs.length?`<div class="scroll"><table class="stack"><thead><tr>${F.map(f=>`<th>${f.l.replace(/ \(.*\)/,"")}</th>`).join("")}${s.due?"<th>Stato</th>":""}</tr></thead><tbody>${rs.map(r=>{const g=s.due&&r[s.due]?days(r[s.due]):null;const chiusa=k==="azioni"&&r.stato==="Chiusa";return`<tr data-id="${esc(r.id)}" tabindex="0">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${g==null||chiusa?(chiusa?'<span class="st o">Chiusa</span>':""):`<span class="st ${cls(g)}">${stato(g)}</span>`}</td>`:""}</tr>`}).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
+ $("q").oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;renderSez(m,k);const n=$("q");n.focus();n.setSelectionRange(p,p)};
+ $("nuovo").onclick=()=>newRow(k);
+ m.querySelectorAll("tbody tr").forEach(tr=>{tr.onclick=()=>openRow(tr.dataset.id);tr.onkeydown=e=>{if(e.key==="Enter")openRow(tr.dataset.id)}});
+}
+
+/* ---------- pannello con salvataggio automatico ---------- */
+let timer=null,pending=null;
+function setPill(el,stt,t){el.className="pill "+stt;el.querySelector("span").textContent=t}
+function newRow(k){const r={id:uid(),azienda_id:st.azId,sezione:k,_new:true};S[k].f.forEach(f=>{if(f.def)r[f.k]=f.def});st.rows.push(r);openRow(r.id)}
+function openRow(id){
+ const r=st.rows.find(x=>x.id===id);if(!r)return;st.open=r;const s=S[r.sezione];
+ restoreDel();$("pTitle").textContent=s.one;
+ s.f.filter(f=>f.auto).forEach(f=>{const v=f.auto(r);if(r[f.k]!==undefined&&r[f.k]!==""&&String(r[f.k])!==String(v??""))r["_m_"+f.k]=true});
+ const lavs=[...new Set(st.rows.filter(x=>x.sezione==="lavoratori").map(x=>x.nominativo).filter(Boolean))].sort();
+ const field=f=>{const v=r[f.k]??"",id="f_"+f.k;let h;
+  if(f.t==="sel"||f.t==="ref"){const o=f.t==="ref"?lavs:f.o;h=`<select id="${id}" data-k="${f.k}"><option value=""></option>${o.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}${v&&!o.includes(v)?`<option selected>${esc(v)}</option>`:""}</select>`}
+  else if(f.t==="area")h=`<textarea id="${id}" data-k="${f.k}">${esc(v)}</textarea>`;
+  else h=`<input id="${id}" data-k="${f.k}" type="${f.t==="date"?"date":f.t==="num"?"number":"text"}" ${f.t==="num"?'inputmode="numeric" min="0"':""} value="${esc(v)}">`;
+  return`<div><label for="${id}">${f.l}</label>${h}${f.auto?`<div class="hint" id="h_${f.k}"></div>`:""}</div>`};
+ $("pBody").innerHTML=s.f.map(field).join("")+(r.sezione==="formazione"||r.sezione==="visite"||r.sezione==="dpi"?(lavs.length?"":`<p class="hint">Aggiungi prima i lavoratori nella scheda Lavoratori.</p>`):"");
+ const upd=()=>{s.f.filter(f=>f.auto).forEach(f=>{const v=f.auto(r);const h=$("h_"+f.k);if(h)h.textContent=v!==undefined&&v!==""?"Proposto: "+(f.t==="date"?fmt(v):v+" mesi")+(r[f.k]!==undefined&&r[f.k]!==""&&String(r[f.k])!==String(v)?" (modificato a mano)":""):""})};
+ upd();
+ $("pBody").querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
+  const k=el.dataset.k;r[k]=el.type==="number"?(el.value===""?"":Number(el.value)):el.value;
+  // ricalcolo automatico dei campi derivati se non toccati a mano
+  s.f.filter(f=>f.auto&&f.k!==k).forEach(f=>{if(!r["_m_"+f.k]){const v=f.auto(r);r[f.k]=v??"";const e=$("f_"+f.k);if(e)e.value=v??""}});
+  r["_m_"+k]=s.f.some(f=>f.k===k&&f.auto);
+  upd();queueSave(r)}));
+ $("pDel").classList.toggle("hide",st.me.ruolo!=="admin"&&DB===Supa);
+ meta(r);setPill($("pPill"),"",r._new?"Nuovo":"Salvato");
+ $("panel").classList.add("open");$("panel").setAttribute("aria-hidden","false");$("scrim").classList.remove("hide");
+ setTimeout(()=>$("pBody").querySelector("input,select,textarea")?.focus(),60);
+}
+function meta(r){$("pMeta").textContent=r.updated_at?"Ultima modifica "+new Date(r.updated_at).toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"})+(r.updated_by?" · "+r.updated_by:""):"Si salva da solo mentre scrivi"}
+const clean=r=>Object.fromEntries(Object.entries(r).filter(([k])=>!k.startsWith("_")));
+function queueSave(r){pending=r;setPill($("pPill"),"saving","Salvataggio…");setPill($("savePill"),"saving","Salvataggio…");clearTimeout(timer);timer=setTimeout(flush,700)}
+async function flush(){clearTimeout(timer);const r=pending;pending=null;if(!r)return;
+ try{const saved=await DB.saveRow(clean(r));r.updated_at=saved.updated_at;r.updated_by=saved.updated_by;delete r._new;
+  const t=new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});setPill($("pPill"),"","Salvato");setPill($("savePill"),"","Salvato alle "+t);if(st.open===r)meta(r)}
+ catch(e){setPill($("pPill"),"err","Non salvato");setPill($("savePill"),"err","Errore: "+(e.message||e));pending=r;timer=setTimeout(flush,5000)}}
+async function closePanel(){await flush();restoreDel();const r=st.open;st.open=null;
+ if(r&&r._new){st.rows=st.rows.filter(x=>x!==r)}
+ $("panel").classList.remove("open");$("panel").setAttribute("aria-hidden","true");$("scrim").classList.add("hide");render()}
+$("pClose").onclick=closePanel;$("scrim").onclick=closePanel;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.open)closePanel()});
+$("pDel").onclick=async()=>{const r=st.open;if(!r)return;if(!await ask("Eliminare questa scheda?",esc(titolo(r.sezione,r))+"<br>L'operazione non si può annullare."))return;
+ clearTimeout(timer);pending=null;try{if(!r._new)await DB.delRow(r.id);st.rows=st.rows.filter(x=>x!==r);st.open=null;$("panel").classList.remove("open");$("scrim").classList.add("hide");render()}catch(e){setPill($("pPill"),"err","Non eliminato: "+e.message)}};
+function ask(t,h){return new Promise(res=>{$("dTitle").textContent=t;$("dText").innerHTML=h;$("dlg").classList.remove("hide");$("scrim").classList.remove("hide");const done=v=>{$("dlg").classList.add("hide");if(!st.open)$("scrim").classList.add("hide");res(v)};$("dYes").onclick=()=>done(true);$("dNo").onclick=()=>done(false)})}
+
+/* ---------- aziende ---------- */
+const AZF=[{k:"ragione_sociale",l:"Ragione sociale"},{k:"piva",l:"Partita IVA"},{k:"sede",l:"Sede operativa"},{k:"ateco",l:"Codice ATECO"},{k:"rischio",l:"Classe di rischio (Accordo S-R)",t:"sel",o:["Basso","Medio","Alto"]},{k:"lavoratori_n",l:"Numero lavoratori",t:"num"},{k:"note",l:"Note",t:"area"}];
+function renderAzSel(){$("azSel").innerHTML=st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale||"Senza nome")}</option>`).join("")+(st.me.ruolo==="admin"?'<option value="__new">+ Nuova azienda…</option>':"");$("azSel").disabled=st.me.ruolo!=="admin"&&st.az.length<2}
+async function newAz(){const a={id:uid(),ragione_sociale:"Nuova azienda"};await DB.saveAz(a);st.az.push(a);st.azId=a.id;await loadRows();renderAzSel();editAz()}
+function editAz(){const a=st.az.find(x=>x.id===st.azId);if(!a)return;st.open=null;
+ $("pTitle").textContent="Dati azienda";
+ $("pBody").innerHTML=AZF.map(f=>{const v=a[f.k]??"",id="a_"+f.k;return`<label for="${id}">${f.l}</label>`+(f.t==="sel"?`<select id="${id}" data-k="${f.k}"><option value=""></option>${f.o.map(o=>`<option${o===v?" selected":""}>${o}</option>`).join("")}</select>`:f.t==="area"?`<textarea id="${id}" data-k="${f.k}">${esc(v)}</textarea>`:`<input id="${id}" data-k="${f.k}" type="${f.t==="num"?"number":"text"}" value="${esc(v)}">`)}).join("");
+ $("pBody").querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{a[el.dataset.k]=el.value;setPill($("pPill"),"saving","Salvataggio…");clearTimeout(timer);timer=setTimeout(async()=>{try{await DB.saveAz(a);setPill($("pPill"),"","Salvato");renderAzSel()}catch(e){setPill($("pPill"),"err","Non salvato")}},700)}));
+ $("pMeta").textContent="Si salva da solo mentre scrivi";
+ $("pDel").classList.toggle("hide",st.me.ruolo!=="admin");
+ $("pDel").onclick=async()=>{if(!await ask("Eliminare l'azienda?",esc(a.ragione_sociale)+" e <b>tutti i suoi dati</b>. L'operazione non si può annullare."))return;await DB.delAz(a.id);st.az=st.az.filter(x=>x!==a);st.azId=st.az[0]?.id||null;$("panel").classList.remove("open");$("scrim").classList.add("hide");restoreDel();await loadRows();renderAzSel();render()};
+ $("panel").classList.add("open");$("scrim").classList.remove("hide");
+}
+const delRowHandler=$("pDel").onclick;function restoreDel(){$("pDel").onclick=delRowHandler}
+$("pClose").addEventListener("click",restoreDel);
+$("azEdit").onclick=editAz;
+$("azSel").onchange=async e=>{if(e.target.value==="__new")return newAz();st.azId=e.target.value;try{localStorage.setItem("sicurezza-az",st.azId)}catch(x){}await loadRows();render()};
+
+/* ---------- accessi (solo Supabase, solo admin) ---------- */
+async function renderAccessi(m){
+ const {data,error}=await sb.from("inviti").select("*").order("email");
+ const azn=id=>(st.az.find(a=>a.id===id)||{}).ragione_sociale||"—";
+ m.innerHTML=`<div class="head"><div><h1>Accessi</h1><p>Chi può entrare e quale azienda vede. Il cliente entra con questa email (link via posta o password) e vede solo la sua azienda; può inserire e modificare, non eliminare.</p></div></div>
+ ${error?`<div class="empty">${esc(error.message)}</div>`:`<div class="scroll"><table class="stack"><thead><tr><th>Email</th><th>Ruolo</th><th>Azienda</th><th></th></tr></thead><tbody>${data.map(i=>`<tr><td>${esc(i.email)}</td><td>${i.ruolo==="admin"?"Consulente":"Cliente"}</td><td>${esc(azn(i.azienda_id))}</td><td><button class="ghost" data-del="${esc(i.email)}">Rimuovi</button></td></tr>`).join("")}</tbody></table></div>`}
+ <form id="invF" style="max-width:560px;margin-top:24px"><h2 style="font-size:20px">Nuovo accesso</h2><div class="row2"><div><label for="ie">Email</label><input id="ie" type="email" required></div><div><label for="ir">Ruolo</label><select id="ir"><option value="cliente">Cliente</option><option value="admin">Consulente</option></select></div></div>
+ <label for="ia">Azienda</label><select id="ia">${st.az.map(a=>`<option value="${esc(a.id)}"${a.id===st.azId?" selected":""}>${esc(a.ragione_sociale)}</option>`).join("")}</select>
+ <div style="margin-top:14px"><button class="pri">Aggiungi</button> <span id="im" class="hint"></span></div></form>`;
+ m.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(!await ask("Rimuovere l'accesso?",esc(b.dataset.del)))return;await sb.from("inviti").delete().eq("email",b.dataset.del);renderAccessi(m)});
+ $("invF").onsubmit=async e=>{e.preventDefault();const ruolo=$("ir").value;const {error}=await sb.from("inviti").upsert({email:$("ie").value.trim().toLowerCase(),ruolo,azienda_id:ruolo==="admin"?null:$("ia").value});if(error)$("im").textContent=error.message;else renderAccessi(m)};
+}
+
+/* ---------- export Excel ---------- */
+$("btnXls").onclick=async()=>{
+ const b=$("btnXls");b.disabled=true;const old=b.textContent;b.textContent="Preparo…";
+ try{
+  if(!window.XLSX)await new Promise((ok,ko)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+  const az=st.az.find(a=>a.id===st.azId)||{},wb=XLSX.utils.book_new();
+  const sc=scadenze().map(x=>({Area:S[x.k].t,Voce:x.what,Scadenza:parse(x.due),Stato:stato(x.g)}));
+  const ws0=XLSX.utils.json_to_sheet(sc,{cellDates:true,dateNF:"dd/mm/yyyy"});ws0["!cols"]=[{wch:24},{wch:60},{wch:12},{wch:20}];XLSX.utils.book_append_sheet(wb,ws0,"Scadenzario");
+  const g=lacune().map(t=>({Lacuna:t}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(g.length?g:[{Lacuna:"Nessuna"}]),"Lacune");
+  for(const k of ORDER){const s=S[k];const rows=st.rows.filter(r=>r.sezione===k&&!r._new).map(r=>Object.fromEntries(s.f.map(f=>[f.l.replace(/ \(.*\)/,""),f.t==="date"?parse(r[f.k]):r[f.k]??""])));
+   const ws=XLSX.utils.json_to_sheet(rows.length?rows:[Object.fromEntries(s.f.map(f=>[f.l.replace(/ \(.*\)/,""),""]))],{cellDates:true,dateNF:"dd/mm/yyyy"});ws["!cols"]=s.f.map(f=>({wch:f.t==="date"?12:f.t==="area"?50:24}));
+   XLSX.utils.book_append_sheet(wb,ws,s.t.slice(0,31))}
+  const name=("Sicurezza "+(az.ragione_sociale||"azienda")+" "+todayISO()).replace(/[^\p{L}\p{N} ._-]/gu,"")+".xlsx";
+  const buf=XLSX.write(wb,{bookType:"xlsx",type:"array",cellDates:true});
+  const dl=window.claude?await window.claude.use("downloads"):null;
+  if(dl)await dl.save({filename:name,data:new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf]));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+ }catch(e){setPill($("savePill"),"err","Export non riuscito")}
+ b.disabled=false;b.textContent=old;
+};
+
+/* ---------- avvio ---------- */
+async function loadRows(){st.rows=st.azId?await DB.righe(st.azId):[]}
+let rl=null;
+async function refresh(){clearTimeout(rl);rl=setTimeout(async()=>{if(st.open||pending)return;st.az=await DB.aziende();await loadRows();renderAzSel();render()},400)}
+async function boot(){
+ if(CFG.supabaseUrl&&CFG.supabaseKey){DB=Supa;st.mode="live"}else{$("demoBar").classList.remove("hide")}
+ try{await DB.init()}catch(e){$("main").innerHTML=`<div class="empty">Impossibile avviare: ${esc(e.message)}</div>`;return}
+ if(DB===Supa&&!(await sb.auth.getSession()).data.session)return;
+ st.me=await DB.me();
+ if(!st.me.ruolo){$("main").innerHTML=`<div class="empty">Accesso effettuato come ${esc(st.me.email)}, ma questo indirizzo non è ancora autorizzato. Chiedi al consulente di aggiungerlo.</div>`;$("btnOut").classList.remove("hide");$("btnOut").onclick=()=>DB.logout();return}
+ st.az=await DB.aziende();
+ if(DB===Demo&&st.me.ruolo==="cliente")st.az=st.az.filter(a=>a.id===st.me.azienda_id);
+ let saved=null;try{saved=localStorage.getItem("sicurezza-az")}catch(e){}
+ st.azId=(st.az.find(a=>a.id===saved)||(st.me.ruolo==="cliente"&&st.az.find(a=>a.id===st.me.azienda_id))||st.az[0]||{}).id||null;
+ $("who").textContent=DB===Supa?st.me.email+(st.me.ruolo==="admin"?" · consulente":" · cliente"):"";
+ if(DB===Supa){$("btnOut").classList.remove("hide");$("btnOut").onclick=()=>DB.logout()}
+ $("azEdit").classList.toggle("hide",!st.azId);
+ await loadRows();renderAzSel();
+ const h=location.hash.slice(1);if(S[h]||h==="cruscotto")st.tab=h;
+ render();
+ DB.listen(refresh);
+}
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;st.tab=b.dataset.tab;st.q="";try{history.replaceState(null,"","#"+st.tab)}catch(x){}render()};
+$("demoRole").onchange=()=>{try{localStorage.removeItem("sicurezza-az")}catch(e){}boot()};
+$("demoReset").onclick=async()=>{if(!await ask("Ripristinare i dati di esempio?","Le modifiche fatte in questa dimostrazione andranno perse."))return;try{localStorage.removeItem(LKEY)}catch(e){}boot()};
+window.addEventListener("beforeunload",e=>{if(pending){flush();e.preventDefault()}});
+boot();
+}
+</script>
+</body>
+</html>
