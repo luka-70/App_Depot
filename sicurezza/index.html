@@ -44,7 +44,7 @@ header.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:99px;background:var(--soft);white-space:nowrap}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 .pill.saving i{background:var(--amb)}.pill.err i{background:var(--red)}
-nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px);border-bottom:1.5px solid var(--con);scrollbar-width:thin}
+nav.tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding:0 max(4vw,16px);border-bottom:1.5px solid var(--con);scrollbar-width:thin}
 nav.tabs button{flex:none;border:0;border-bottom:4px solid transparent;border-radius:0;background:none;padding:0 12px;font-weight:600;color:var(--mut)}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--y)}
 nav.tabs .n{font-size:12px;margin-left:5px;padding:1px 6px;border-radius:99px;background:var(--soft)}
@@ -112,6 +112,12 @@ td.dt{white-space:nowrap}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .st.r{background:var(--red);color:#fff}.st.a{background:var(--y);color:#151514}.st.o{background:var(--soft)}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
+.tbox{overflow:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);border-bottom:1px solid var(--con)}
+.tbox thead th{position:sticky;top:0;z-index:2;background:var(--bg)}
+th button.sb{all:unset;cursor:pointer;display:inline-flex;gap:2px;white-space:nowrap;min-height:28px;align-items:center}
+th button.sb:focus-visible{outline:3px solid var(--y)}
+th button.sb span{color:var(--con);font-size:11px}th[aria-sort=ascending] button.sb span,th[aria-sort=descending] button.sb span{color:var(--ink)}
+@media(max-width:600px){.tbox{max-height:none;overflow:visible}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
 <main id="main"><div class="empty">Caricamento…</div></main>
@@ -333,7 +339,7 @@ const stato=g=>g<0?"Scaduto da "+(-g)+" gg":g===0?"Scade oggi":g<=60?"Tra "+g+" 
 function renderTabs(){
  const sc=scadenze();const cnt=k=>sc.filter(x=>x.k===k&&x.g<0).length;
  const tab=(id,t,n,red)=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}">${t}${n!=null?`<span class="n${red?" r":""}">${n}</span>`:""}</button>`;
- $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+ORDER.map(k=>{const c=cnt(k);return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
+ $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+ORDER.map(k=>{const c=cnt(k),sup=NASCONDI.has(k)?superati(k):null;return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
 }
 function render(){
  renderTabs();const m=$("main");
@@ -356,19 +362,29 @@ function renderDash(m){
  m.querySelectorAll(".list li[data-id]").forEach(li=>li.onclick=()=>openRow(li.dataset.id));
 }
 function cell(f,r){const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
+const NASCONDI=new Set(["formazione","visite"]);
+st.sort={};
+function cmpV(a,b,t){const ea=a==null||a==="",eb=b==null||b==="";if(ea||eb)return ea&&eb?0:ea?1:-1;
+ if(t==="num")return Number(a)-Number(b);return String(a).localeCompare(String(b),"it",{numeric:true,sensitivity:"base"})}
 function renderSez(m,k){
- const s=S[k],q=st.q.toLowerCase();
+ const s=S[k],q=st.q.toLowerCase(),sup=superati(k);
  let rs=st.rows.filter(r=>r.sezione===k);
+ const nasc=NASCONDI.has(k)?rs.filter(r=>sup.has(r)).length:0;
+ if(nasc)rs=rs.filter(r=>!sup.has(r));
  if(q)rs=rs.filter(r=>Object.values(r).some(v=>String(v).toLowerCase().includes(q)));
- const sortK=s.due||s.cols.find(c=>(s.f.find(f=>f.k===c)||{}).t==="date");
- rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):String(a[s.cols[0]]||"").localeCompare(String(b[s.cols[0]]||"")));
- if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
- const F=s.cols.map(c=>s.f.find(f=>f.k===c)),sup=superati(k);
- if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b));
- m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
- ${rs.length?`<div class="scroll"><table class="stack"><thead><tr>${F.map(f=>`<th>${f.l.replace(/ \(.*\)/,"")}</th>`).join("")}${s.due?"<th>Stato</th>":""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
+ const F=s.cols.map(c=>s.f.find(f=>f.k===c)),so=st.sort[k];
+ if(so){const f=so.c==="_stato"?{k:s.due,t:"date"}:(s.f.find(x=>x.k===so.c)||{k:so.c});
+  rs.sort((a,b)=>{const ea=a[f.k]==null||a[f.k]==="",eb=b[f.k]==null||b[f.k]==="";if(ea||eb)return cmpV(a[f.k],b[f.k]);return cmpV(a[f.k],b[f.k],f.t)*so.d})}
+ else{const sortK=s.due||s.cols.find(c=>(s.f.find(f=>f.k===c)||{}).t==="date");
+  rs.sort((a,b)=>sortK?String(a[sortK]||"9999").localeCompare(String(b[sortK]||"9999")):cmpV(a[s.cols[0]],b[s.cols[0]]));
+  if(k==="figure")rs.sort((a,b)=>RUOLI.indexOf(a.ruolo)-RUOLI.indexOf(b.ruolo));
+  if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b))}
+ const th=(c,l)=>{const on=so&&so.c===c;return`<th aria-sort="${on?(so.d>0?"ascending":"descending"):"none"}"><button class="sb" data-c="${c}">${l}<span aria-hidden="true">${on?(so.d>0?" ▲":" ▼"):" ↕"}</span></button></th>`};
+ m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}${nasc?` <b>${nasc} ${k==="visite"?"visite precedenti":"corsi già rinnovati"}</b> sono nascosti qui: li trovi nella scheda di ciascun lavoratore (doppio clic sul nome).`:""}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
+ ${rs.length?`<div class="tbox"><table class="stack"><thead><tr>${F.map(f=>th(f.k,f.l.replace(/ \(.*\)/,""))).join("")}${s.due?th("_stato","Stato"):""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
  $("q").oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;renderSez(m,k);const n=$("q");n.focus();n.setSelectionRange(p,p)};
  $("nuovo").onclick=()=>newRow(k);
+ m.querySelectorAll("button.sb").forEach(b=>b.onclick=()=>{const c=b.dataset.c,o=st.sort[k];st.sort[k]=o&&o.c===c?(o.d>0?{c,d:-1}:null):{c,d:1};const y=m.querySelector(".tbox")?.scrollTop||0;renderSez(m,k);const t=m.querySelector(".tbox");if(t)t.scrollTop=y;m.querySelector(`button.sb[data-c="${c}"]`)?.focus()});
  bindRows(m);
 }
 
