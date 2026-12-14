@@ -116,6 +116,10 @@ td.dt{white-space:nowrap}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .st.r{background:var(--red);color:#fff}.st.a{background:var(--y);color:#151514}.st.o{background:var(--soft)}
 .note{font-size:13px;color:var(--mut);margin-top:14px}
+.filt{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:14px 16px;background:var(--soft);border-radius:8px;margin-bottom:14px}
+.filt label{margin:0;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.filt input[type=number]{width:92px}.filt select{width:auto}.filt .chk input{width:20px;min-height:20px;accent-color:#151514}
+.sumline{margin:0 0 10px}.red{color:var(--red)}b.d.r{color:var(--red)}b.d.a{color:var(--amb)}
 .tbox{overflow:auto;max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px);border-bottom:1px solid var(--con)}
 .tbox thead th{position:sticky;top:0;z-index:2;background:var(--bg)}
 th button.sb{all:unset;cursor:pointer;display:inline-flex;gap:2px;white-space:nowrap;min-height:28px;align-items:center}
@@ -224,6 +228,7 @@ const Demo={
  async saveAz(a){const i=this.d.az.findIndex(x=>x.id===a.id);i<0?this.d.az.push(a):this.d.az[i]=a;this.save(this.d)},
  async delAz(id){this.d.az=this.d.az.filter(a=>a.id!==id);this.d.rows=this.d.rows.filter(r=>r.azienda_id!==id);this.save(this.d)},
  async righe(az){return this.d.rows.filter(r=>r.azienda_id===az)},
+ async tutte(){return this.d.rows.filter(r=>this.d.az.some(a=>a.id===r.azienda_id))},
  async saveRow(r){r.updated_at=new Date().toISOString();r.updated_by=st.me.ruolo==="admin"?"Consulente":"Cliente";const i=this.d.rows.findIndex(x=>x.id===r.id);i<0?this.d.rows.push(r):this.d.rows[i]=r;this.save(this.d);return r},
  async delRow(id){this.d.rows=this.d.rows.filter(r=>r.id!==id);this.save(this.d)},
  listen(){},async logout(){}
@@ -242,7 +247,10 @@ const Supa={
  async aziende(){const {data,error}=await sb.from("aziende").select("*").order("ragione_sociale");if(error)throw error;return data.map(a=>({id:a.id,ragione_sociale:a.ragione_sociale,...(a.dati||{})}))},
  async saveAz(a){const {id,ragione_sociale,...dati}=a;const row={ragione_sociale:ragione_sociale||"Nuova azienda",dati};const u=await sb.from("aziende").update(row).eq("id",id).select();if(u.error)throw u.error;if(!u.data.length){const {error}=await sb.from("aziende").insert({id,...row});if(error)throw error}},
  async delAz(id){const {error}=await sb.from("aziende").delete().eq("id",id);if(error)throw error},
- async righe(az){const {data,error}=await sb.from("registri").select("*").eq("azienda_id",az);if(error)throw error;return data.map(r=>({id:r.id,azienda_id:r.azienda_id,sezione:r.sezione,updated_at:r.updated_at,updated_by:r.updated_by,...r.dati}))},
+ async righe(az){return this._pag(q=>q.eq("azienda_id",az))},
+ async tutte(){return this._pag(q=>q)},
+ async _pag(f){const out=[];for(let from=0;;from+=1000){const {data,error}=await f(sb.from("registri").select("*")).order("id").range(from,from+999);if(error)throw error;
+  out.push(...data.map(r=>({id:r.id,azienda_id:r.azienda_id,sezione:r.sezione,updated_at:r.updated_at,updated_by:r.updated_by,...r.dati})));if(data.length<1000)break}return out},
  async saveRow(r){const {id,azienda_id,sezione,updated_at,updated_by,...dati}=r;const {data,error}=await sb.from("registri").upsert({id,azienda_id,sezione,dati}).select().single();if(error)throw error;r.updated_at=data.updated_at;r.updated_by=data.updated_by;return r},
  async delRow(id){const {error}=await sb.from("registri").delete().eq("id",id);if(error)throw error},
  listen(cb){sb.channel("registri").on("postgres_changes",{event:"*",schema:"public",table:"registri"},cb).on("postgres_changes",{event:"*",schema:"public",table:"aziende"},cb).subscribe()},
@@ -291,21 +299,21 @@ function seed(){
 }
 
 /* ---------- calcolo scadenze e lacune ---------- */
-function lavAttivi(){return new Set(st.rows.filter(r=>r.sezione==="lavoratori"&&r.attivo!=="No").map(r=>r.nominativo))}
-function superati(k){const s=S[k],out=new Set(),rs=st.rows.filter(r=>r.sezione===k);
+function lavAttivi(rows=st.rows){return new Set(rows.filter(r=>r.sezione==="lavoratori"&&r.attivo!=="No").map(r=>r.nominativo))}
+function superati(k,rows=st.rows){const s=S[k],out=new Set(),rs=rows.filter(r=>r.sezione===k);
  if(s.key){const last={};for(const r of rs){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
   for(const r of rs){const kk=s.key(r);if(kk!=null&&last[kk]!==r)out.add(r)}}
  for(const r of rs)if(r.rinnovato==="Sì")out.add(r);return out}
 function statoCell(k,r,sup){const s=S[k];if(k==="azioni"&&r.stato==="Chiusa")return'<span class="st o">Chiusa</span>';
  if(sup.has(r))return'<span class="st o">'+(k==="visite"?"Rinnovata":k==="documenti"?"Revisionato":"Rinnovato")+'</span>';
  const g=s.due&&r[s.due]?days(r[s.due]):null;return g==null?"":`<span class="st ${cls(g)}">${stato(g)}</span>`}
-function scadenze(){
- const out=[],att=lavAttivi();
+function scadenze(rows=st.rows){
+ const out=[],att=lavAttivi(rows);
  for(const k of ORDER){const s=S[k];if(!s.due)continue;
-  let rs=st.rows.filter(r=>r.sezione===k&&r[s.due]);
+  let rs=rows.filter(r=>r.sezione===k&&r[s.due]);
   if(s.f[0]===LAV)rs=rs.filter(r=>!r.lavoratore||att.has(r.lavoratore));
   if(k==="azioni")rs=rs.filter(r=>r.stato!=="Chiusa");
-  const sup=superati(k);rs=rs.filter(r=>!sup.has(r));
+  const sup=superati(k,rows);rs=rs.filter(r=>!sup.has(r));
   for(const r of rs){const g=days(r[s.due]);out.push({r,k,g,due:r[s.due],what:titolo(k,r)})}}
  return out.sort((a,b)=>a.g-b.g);
 }
@@ -345,12 +353,13 @@ const stato=g=>g<0?"Scaduto da "+(-g)+" gg":g===0?"Scade oggi":g<=60?"Tra "+g+" 
 function renderTabs(){
  const sc=scadenze();const cnt=k=>sc.filter(x=>x.k===k&&x.g<0).length;
  const tab=(id,t,n,red)=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}">${t}${n!=null?`<span class="n${red?" r":""}">${n}</span>`:""}</button>`;
- $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+ORDER.map(k=>{const c=cnt(k),sup=NASCONDI.has(k)?superati(k):null;return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
+ $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+tab("scadenze","Scadenze")+ORDER.map(k=>{const c=cnt(k),sup=NASCONDI.has(k)?superati(k):null;return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
 }
 function render(){
  renderTabs();const m=$("main");
  if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>'+(DB===Supa?' <button id="demoAz">Carica aziende di esempio</button>':""):"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;const b2=$("demoAz");if(b2)b2.onclick=loadDemo;return}
  if(st.tab==="cruscotto")return renderDash(m);
+ if(st.tab==="scadenze")return renderScad(m);
  if(st.tab==="accessi")return renderAccessi(m);
  renderSez(m,st.tab);
 }
@@ -366,6 +375,73 @@ function renderDash(m){
  <section class="box"><h2>Lacune</h2>${gap.length?`<ul class="list gap">${gap.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul>`:'<div class="empty">Nessuna lacuna rilevata sui dati inseriti.</div>'}
  <p class="note">Le lacune sono controlli automatici sui dati presenti: non sostituiscono la verifica degli obblighi applicabili all'azienda.</p></section></div>`;
  m.querySelectorAll(".list li[data-id]").forEach(li=>li.onclick=()=>openRow(li.dataset.id));
+}
+/* ---------- scadenze dei prossimi X giorni ---------- */
+const pref=(k,d)=>{try{const v=localStorage.getItem("sicurezza-"+k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const setPref=(k,v)=>{try{localStorage.setItem("sicurezza-"+k,JSON.stringify(v))}catch(e){}};
+const SC={gg:pref("gg",60),scad:pref("scad",true),area:"",tutte:false,all:null};
+async function datiScad(){
+ let list;
+ if(SC.tutte&&st.me.ruolo==="admin"){if(!SC.all)SC.all=await DB.tutte();const by={};SC.all.forEach(r=>(by[r.azienda_id]=by[r.azienda_id]||[]).push(r));
+  list=[];for(const a of st.az)list.push(...scadenze(by[a.id]||[]).map(x=>({...x,az:a})))}
+ else{const a=st.az.find(x=>x.id===st.azId)||{};list=scadenze().map(x=>({...x,az:a}))}
+ const gg=Math.max(0,Number(SC.gg)||0);
+ return list.filter(x=>x.g<=gg&&(SC.scad||x.g>=0)&&(!SC.area||x.k===SC.area)).sort((a,b)=>a.g-b.g||a.what.localeCompare(b.what,"it"));
+}
+async function renderScad(m){SC.all=null;
+ const multi=st.me.ruolo==="admin"&&st.az.length>1;
+ m.innerHTML=`<div class="head"><div><h1>Scadenze</h1><p>Tutto ciò che scade nel periodo scelto: corsi, visite, DPI, verifiche, documenti e azioni. Corsi e visite già rinnovati non compaiono.</p></div>
+ <div class="tools"><button class="y" id="pdf">Esporta PDF</button></div></div>
+ <form class="filt" id="filt"><label>Prossimi <input id="gg" type="number" min="0" max="3650" inputmode="numeric" value="${esc(SC.gg)}"> giorni</label>
+ <label class="chk"><input type="checkbox" id="scad" ${SC.scad?"checked":""}> Includi le scadute</label>
+ <label>Area <select id="area"><option value="">Tutte</option>${ORDER.filter(k=>S[k].due).map(k=>`<option value="${k}"${SC.area===k?" selected":""}>${S[k].t}</option>`).join("")}</select></label>
+ ${multi?`<label class="chk"><input type="checkbox" id="tutte" ${SC.tutte?"checked":""}> Tutte le aziende</label>`:""}</form>
+ <div id="scadOut"><div class="empty">Calcolo…</div></div>`;
+ const out=$("scadOut");
+ const draw=async()=>{let xs;try{xs=await datiScad()}catch(e){out.innerHTML=`<div class="empty">${esc(e.message||e)}</div>`;return}
+  const nS=xs.filter(x=>x.g<0).length,fino=addDays(Number(SC.gg)||0);
+  out.innerHTML=`<p class="sumline"><b>${xs.length}</b> scadenze fino al <b>${fmt(fino)}</b>${SC.scad?` · di cui <b class="red">${nS} già scadute</b>`:""}</p>
+  ${xs.length?`<div class="tbox"><table class="stack"><thead><tr><th>Scadenza</th><th>Stato</th>${SC.tutte?"<th>Azienda</th>":""}<th>Area</th><th>Voce</th></tr></thead><tbody>${xs.map(x=>`<tr data-rid="${esc(x.r.id)}" data-az="${esc(x.az.id||"")}" tabindex="0"><td class="dt"><b class="d ${cls(x.g)}">${fmt(x.due)}</b></td><td><span class="st ${cls(x.g)}">${stato(x.g)}</span></td>${SC.tutte?`<td>${esc(x.az.ragione_sociale||"")}</td>`:""}<td>${S[x.k].t}</td><td>${esc(x.what)}</td></tr>`).join("")}</tbody></table></div>`:'<div class="empty">Nessuna scadenza nel periodo scelto.</div>'}`;
+  out.querySelectorAll("tr[data-rid]").forEach(tr=>{const go=async()=>{if(tr.dataset.az&&tr.dataset.az!==st.azId){st.azId=tr.dataset.az;await loadRows();renderAzSel()}openRow(tr.dataset.rid)};tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter")go()}});
+  SC.last=xs};
+ const f=$("filt");f.onsubmit=e=>e.preventDefault();
+ $("gg").oninput=e=>{SC.gg=e.target.value;setPref("gg",Number(SC.gg)||0);draw()};
+ $("scad").onchange=e=>{SC.scad=e.target.checked;setPref("scad",SC.scad);draw()};
+ $("area").onchange=e=>{SC.area=e.target.value;draw()};
+ const t=$("tutte");if(t)t.onchange=e=>{SC.tutte=e.target.checked;SC.all=null;draw()};
+ $("pdf").onclick=()=>pdfScad();
+ draw();
+}
+function addDays(n){const d=parse(todayISO());d.setDate(d.getDate()+n);return iso(d)}
+const loadJs=src=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>ko(new Error("Libreria non raggiungibile"));document.head.appendChild(s)});
+async function pdfScad(){
+ const b=$("pdf");b.disabled=true;const old=b.textContent;b.textContent="Preparo…";
+ try{
+  if(!window.jspdf)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  if(!window.jspdf.jsPDF.API.autoTable)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");
+  const xs=SC.last||await datiScad(),{jsPDF}=window.jspdf,doc=new jsPDF({unit:"mm",format:"a4"});
+  const az=SC.tutte?"Tutte le aziende":((st.az.find(a=>a.id===st.azId)||{}).ragione_sociale||"");
+  const W=doc.internal.pageSize.getWidth();
+  doc.setFillColor(255,230,0);doc.rect(0,0,W,4,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(21,21,20);doc.text("Scadenzario salute e sicurezza",14,17);
+  doc.setFontSize(12);doc.text(az,14,25);
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(98,98,93);
+  const nS=xs.filter(x=>x.g<0).length;
+  doc.text(`Scadenze fino al ${fmt(addDays(Number(SC.gg)||0))} (prossimi ${Number(SC.gg)||0} giorni)${SC.scad?", comprese le "+nS+" già scadute":""}${SC.area?" · area: "+S[SC.area].t:""} · situazione al ${fmt(todayISO())}`,14,31,{maxWidth:W-28});
+  const head=[["Scadenza","Stato",...(SC.tutte?["Azienda"]:[]),"Area","Voce"]];
+  const body=xs.map(x=>[fmt(x.due),stato(x.g),...(SC.tutte?[x.az.ragione_sociale||""]:[]),S[x.k].t,x.what]);
+  doc.autoTable({head,body,startY:36,theme:"plain",styles:{fontSize:9,cellPadding:{top:2.2,bottom:2.2,left:2,right:2},textColor:[21,21,20],lineColor:[216,216,212],lineWidth:{bottom:.2}},
+   headStyles:{fontStyle:"bold",textColor:[21,21,20],lineWidth:{bottom:.6},lineColor:[21,21,20]},
+   columnStyles:SC.tutte?{0:{cellWidth:22,fontStyle:"bold"},1:{cellWidth:28},2:{cellWidth:42},3:{cellWidth:30}}:{0:{cellWidth:22,fontStyle:"bold"},1:{cellWidth:30},2:{cellWidth:38}},
+   didParseCell:d=>{if(d.section==="body"){const x=xs[d.row.index];if(x.g<0)d.cell.styles.textColor=[200,16,46];else if(x.g<=30&&d.column.index<2)d.cell.styles.textColor=[178,94,0]}},
+   didDrawPage:()=>{const H=doc.internal.pageSize.getHeight();doc.setFontSize(8);doc.setTextColor(140);doc.text("Sicurezza in azienda · "+az,14,H-8);doc.text("Pagina "+doc.internal.getCurrentPageInfo().pageNumber,W-14,H-8,{align:"right"})}});
+  if(!xs.length){doc.setFontSize(11);doc.setTextColor(21);doc.text("Nessuna scadenza nel periodo scelto.",14,44)}
+  const name=("Scadenze "+az+" "+todayISO()).replace(/[^\p{L}\p{N} ._-]/gu,"")+".pdf",blob=doc.output("blob");
+  const dl=window.claude?await window.claude.use("downloads"):null;
+  if(dl)await dl.save({filename:name,data:blob});
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+ }catch(e){setPill($("savePill"),"err","PDF non riuscito: "+(e.message||e))}
+ b.disabled=false;b.textContent=old;
 }
 function cell(f,r){const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
 const NASCONDI=new Set(["formazione","visite"]);
