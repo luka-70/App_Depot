@@ -304,15 +304,15 @@ function superati(k,rows=st.rows){const s=S[k],out=new Set(),rs=rows.filter(r=>r
  if(s.key){const last={};for(const r of rs){const kk=s.key(r);if(kk==null)continue;const dk=r.data||"";if(!last[kk]||dk>(last[kk].data||""))last[kk]=r}
   for(const r of rs){const kk=s.key(r);if(kk!=null&&last[kk]!==r)out.add(r)}}
  for(const r of rs)if(r.rinnovato==="Sì")out.add(r);return out}
-/* l'aggiornamento preposto vale anche come aggiornamento lavoratori */
+/* l'aggiornamento preposto copre anche l'aggiornamento lavoratori: la scadenza resta separata, con una nota */
 const LAVCH=new Set(["Formazione specifica lavoratori","Aggiornamento lavoratori (6 h)"]);
 function coperti(rows=st.rows){const m=new Map(),sup=superati("formazione",rows),F=rows.filter(r=>r.sezione==="formazione"&&!sup.has(r)&&r.data);
  const P={};for(const r of F)if(r.corso==="Aggiornamento preposto (6 h)"&&r.scadenza&&(!P[r.lavoratore]||r.data>P[r.lavoratore].data))P[r.lavoratore]=r;
  for(const r of F)if(LAVCH.has(r.corso)){const p=P[r.lavoratore];if(p&&p.data>=r.data&&(!r.scadenza||p.scadenza>r.scadenza))m.set(r,p)}return m}
 let COP=new Map();
-const effDue=(k,r)=>k==="formazione"&&COP.has(r)?COP.get(r).scadenza:r[S[k].due];
+const effDue=(k,r)=>r[S[k].due];
 function statoCell(k,r,sup){const s=S[k];if(k==="azioni"&&r.stato==="Chiusa")return'<span class="st o">Chiusa</span>';
- if(k==="formazione"&&COP.has(r)&&!sup.has(r)){const g=days(COP.get(r).scadenza);return`<span class="st ${cls(g)}">${stato(g)}</span><small class="cov">assolto con aggiornamento preposto del ${fmt(COP.get(r).data)}</small>`}
+
  if(sup.has(r))return'<span class="st o">'+(k==="visite"?"Rinnovata":k==="documenti"?"Revisionato":"Rinnovato")+'</span>';
  const g=s.due&&r[s.due]?days(r[s.due]):null;return g==null?"":`<span class="st ${cls(g)}">${stato(g)}</span>`}
 function scadenze(rows=st.rows){
@@ -322,7 +322,6 @@ function scadenze(rows=st.rows){
   if(s.f[0]===LAV)rs=rs.filter(r=>!r.lavoratore||att.has(r.lavoratore));
   if(k==="azioni")rs=rs.filter(r=>r.stato!=="Chiusa");
   const sup=superati(k,rows);rs=rs.filter(r=>!sup.has(r));
-  if(k==="formazione"){const cop=coperti(rows);rs=rs.filter(r=>!cop.has(r))}
   for(const r of rs){const g=days(r[s.due]);out.push({r,k,g,due:r[s.due],what:titolo(k,r)})}}
  return out.sort((a,b)=>a.g-b.g);
 }
@@ -453,7 +452,7 @@ async function pdfScad(){
  }catch(e){setPill($("savePill"),"err","PDF non riuscito: "+(e.message||e))}
  b.disabled=false;b.textContent=old;
 }
-function cell(f,r){if(f.k==="scadenza"&&r.sezione==="formazione"&&COP.has(r))return fmt(COP.get(r).scadenza)+'<small class="cov">agg. preposto</small>';const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
+function cell(f,r){if(f.k==="scadenza"&&r.sezione==="formazione"&&COP.has(r)){const p=COP.get(r);return fmt(r.scadenza)+`<small class="cov">Coperto anche dall'aggiornamento preposto del ${fmt(p.data)}, valido fino al ${fmt(p.scadenza)}</small>`}const v=r[f.k];if(!v&&v!==0)return"";if(f.t==="date")return fmt(v);return esc(v)}
 const NASCONDI=new Set(["formazione","visite"]);
 st.sort={};
 function cmpV(a,b,t){const ea=a==null||a==="",eb=b==null||b==="";if(ea||eb)return ea&&eb?0:ea?1:-1;
