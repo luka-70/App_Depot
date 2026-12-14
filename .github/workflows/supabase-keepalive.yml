@@ -1,0 +1,22 @@
+# Tiene attivo il database Supabase dell'app "Sicurezza in azienda":
+# il piano gratuito mette in pausa i progetti senza attività per 7 giorni.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: "17 6 */6 * *"   # ogni 6 giorni (giorni 1, 7, 13, 19, 25, 31 del mese), 06:17 UTC
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping del database
+        env:
+          SUPABASE_URL: https://jlemzthxncttsnmtgply.supabase.co
+          SUPABASE_KEY: sb_publishable_bO_GTu-U31-k5MJ9AEoKVQ_c_USFuU2   # chiave pubblica, già presente in sicurezza/config.js
+        run: |
+          code=$(curl -s -o risposta.txt -w "%{http_code}" -X POST "$SUPABASE_URL/rest/v1/rpc/ping" \
+            -H "apikey: $SUPABASE_KEY" -H "Content-Type: application/json" -d '{}')
+          echo "HTTP $code"; cat risposta.txt; echo
+          test "$code" = "200"
