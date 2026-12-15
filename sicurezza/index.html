@@ -264,6 +264,10 @@ b.d.r,.list .d.r,.red{color:var(--red)}b.d.a,.list .d.a{color:var(--amb)}
 #sheet .shs .tbox,#sheet .shs .scroll{border:0}
 .dl{border-top:1px solid var(--con)}.dl div{border-bottom:1px solid var(--con)}
 small.cov{color:var(--mut)}
+th.ckh,td.ck{text-align:center;width:1%;white-space:nowrap}
+th.ckh{font-size:.72rem;padding:8px 6px}
+td.ck{cursor:default}td.ck input{width:18px;height:18px;min-height:0;accent-color:var(--acc);cursor:pointer;margin:0;vertical-align:middle}
+@media(max-width:600px){td.ck{text-align:start}}
 header.top .sw{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 6px}
 .sw .trk{position:relative;width:34px;height:18px;border-radius:999px;background:rgba(255,255,255,.25);transition:background .15s}
 .sw .knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
@@ -591,12 +595,26 @@ function renderSez(m,k){
   if(sup.size)rs.sort((a,b)=>sup.has(a)-sup.has(b))}
  const th=(c,l)=>{const on=so&&so.c===c;return`<th aria-sort="${on?(so.d>0?"ascending":"descending"):"none"}"><button class="sb" data-c="${c}" title="Ordina per ${l.toLowerCase()}">${l}<span class="ar" aria-hidden="true"><i class="${on&&so.d>0?"on":""}">▲</i><i class="${on&&so.d<0?"on":""}">▼</i></span></button></th>`};
  m.innerHTML=`<div class="head"><div><h1>${s.t}</h1><p>${esc(s.d)}${nasc?` <b>${nasc} ${k==="visite"?"visite precedenti":"corsi già rinnovati"}</b> sono nascosti qui: li trovi nella scheda di ciascun lavoratore (doppio clic sul nome).`:""}</p></div><div class="tools"><input id="q" type="search" placeholder="Cerca…" value="${esc(st.q)}" aria-label="Cerca"><button class="y" id="nuovo">+ ${s.one}</button></div></div>
- ${rs.length?`<div class="tbox"><table class="stack"><thead><tr>${F.map(f=>th(f.k,f.l.replace(/ \(.*\)/,""))).join("")}${s.due?th("_stato","Stato"):""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
+ ${rs.length?`<div class="tbox"><table class="stack"><thead><tr>${F.map(f=>th(f.k,f.l.replace(/ \(.*\)/,""))).join("")}${s.due?th("_stato","Stato"):""}${k==="lavoratori"?FIGCOL.map(([r,l])=>`<th class="ckh" title="${r}">${l}</th>`).join(""):""}</tr></thead><tbody>${rs.map(r=>`<tr data-id="${esc(r.id)}" tabindex="0" class="${sup.has(r)?"old":""}">${F.map(f=>`<td class="${f.t==="date"?"dt":""}">${cell(f,r)}</td>`).join("")}${s.due?`<td>${statoCell(k,r,sup)}</td>`:""}${k==="lavoratori"?figCells(r):""}</tr>`).join("")}</tbody></table></div>`:`<div class="empty">${q?"Nessun risultato.":"Ancora nessun dato. Premi “+ "+s.one+"”."}</div>`}`;
  $("q").oninput=e=>{st.q=e.target.value;const p=e.target.selectionStart;renderSez(m,k);const n=$("q");n.focus();n.setSelectionRange(p,p)};
  $("nuovo").onclick=()=>newRow(k);
  m.querySelectorAll("button.sb").forEach(b=>b.onclick=()=>{const c=b.dataset.c,o=st.sort[k];st.sort[k]=o&&o.c===c?(o.d>0?{c,d:-1}:null):{c,d:1};const y=m.querySelector(".tbox")?.scrollTop||0;renderSez(m,k);const t=m.querySelector(".tbox");if(t)t.scrollTop=y;m.querySelector(`button.sb[data-c="${c}"]`)?.focus()});
  bindRows(m);
+ if(k==="lavoratori")bindFig(m,k);
 }
+/* spunte dei ruoli della sicurezza nell'elenco lavoratori (collegate all'organigramma) */
+const FIGCOL=[["Dirigente","Dirigente"],["Preposto","Preposto"],["Addetto antincendio","Add. antincendio"],["Addetto primo soccorso","Add. primo soccorso"],["RLS","RLS"]];
+function figMap(){const m={};for(const r of st.rows)if(r.sezione==="figure"&&r.nominativo){(m[normN(r.nominativo)]=m[normN(r.nominativo)]||new Set()).add(r.ruolo)}return m}
+function figCells(r){const m=figMap()[normN(r.nominativo)]||new Set();return FIGCOL.map(([ru,l])=>`<td class="ck"><input type="checkbox" aria-label="${esc(r.nominativo||"")}: ${ru}" data-fig="${ru}" data-n="${esc(r.nominativo||"")}"${m.has(ru)?" checked":""}${!r.nominativo?" disabled":""}></td>`).join("")}
+function bindFig(m,k){m.querySelectorAll("input[data-fig]").forEach(cb=>{
+ const stop=e=>e.stopPropagation();cb.addEventListener("click",stop);cb.addEventListener("dblclick",stop);cb.closest("td").addEventListener("click",stop);cb.closest("td").addEventListener("dblclick",stop);
+ cb.onchange=async()=>{const n=cb.dataset.n,ru=cb.dataset.fig;
+  try{
+   if(cb.checked){const r={id:uid(),azienda_id:st.azId,sezione:"figure",ruolo:ru,nominativo:n,tipo:"Interno"};const sv=await DB.saveRow(r);st.rows.push({...r,...sv})}
+   else{if(st.me.ruolo!=="admin"&&DB===Supa){cb.checked=true;return ask("Non consentito","Solo il consulente può togliere un ruolo dall'organigramma.")}
+    for(const r of st.rows.filter(x=>x.sezione==="figure"&&x.ruolo===ru&&normN(x.nominativo)===normN(n))){await DB.delRow(r.id);st.rows=st.rows.filter(x=>x!==r)}}
+   setPill($("savePill"),"","Salvato alle "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}));renderTabs()
+  }catch(e){cb.checked=!cb.checked;setPill($("savePill"),"err","Errore: "+(e.message||e))}}})}
 
 /* ---------- clic singolo = modifica, doppio clic = scheda lavoratore ---------- */
 let ct=null;
