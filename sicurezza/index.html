@@ -9,6 +9,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0E3A52">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("sicurezza-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <style>
 /* VOICE: sobrio, da registro tecnico; parla come un RSPP preciso.
    IDEA: il quadro di cantiere — una lavagna di scadenze con nastro di segnaletica.
@@ -61,6 +62,7 @@ nav.tabs .n.r{background:var(--red);color:#fff}
   <button id="azEdit" class="tb" title="Dati azienda">Dati azienda</button>
   <span class="sp"></span>
   <span id="savePill" class="pill"><i></i><span>Pronto</span></span>
+  <button id="thm" class="tb sw" role="switch" aria-checked="true" title="Tema scuro o chiaro"><span class="trk" aria-hidden="true"><span class="knob"></span></span><span class="lbl">Scuro</span></button>
   <button id="btnXls" class="tb">Esporta Excel</button>
   <span id="who" class="who"></span>
   <button id="btnOut" class="tb hide">Esci</button>
@@ -262,7 +264,14 @@ b.d.r,.list .d.r,.red{color:var(--red)}b.d.a,.list .d.a{color:var(--amb)}
 #sheet .shs .tbox,#sheet .shs .scroll{border:0}
 .dl{border-top:1px solid var(--con)}.dl div{border-bottom:1px solid var(--con)}
 small.cov{color:var(--mut)}
+header.top .sw{display:inline-flex;align-items:center;gap:8px;padding:0 10px 0 6px}
+.sw .trk{position:relative;width:34px;height:18px;border-radius:999px;background:rgba(255,255,255,.25);transition:background .15s}
+.sw .knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true] .trk{background:var(--acc)}.sw[aria-checked=true] .knob{transform:translateX(16px)}
+:root[data-theme=dark] .panel{box-shadow:-12px 0 40px rgba(0,0,0,.5)}
+:root[data-theme=dark] #azSel option{color:#E5ECF1;background:#131E27}
 @media(max-width:760px){
+ header.top .sw .lbl{display:none}
  #shell{grid-template-columns:minmax(0,1fr)}
  nav.tabs{display:none}
  nav.tabs.open{display:block;position:fixed;top:56px;left:0;bottom:0;width:270px;height:auto;z-index:30;box-shadow:0 0 30px rgba(0,0,0,.3)}
@@ -769,6 +778,8 @@ async function boot(){
  render();
  DB.listen(refresh);
 }
+{const t=$("thm"),set=d=>{document.documentElement.dataset.theme=d?"dark":"light";t.setAttribute("aria-checked",String(d));t.querySelector(".lbl").textContent=d?"Scuro":"Chiaro";try{localStorage.setItem("sicurezza-theme",d?"dark":"light")}catch(e){}};
+ set(document.documentElement.dataset.theme!=="light");t.onclick=()=>set(t.getAttribute("aria-checked")!=="true")}
 $("mb").onclick=()=>{if(matchMedia("(max-width:760px)").matches){$("tabs").classList.toggle("open");return}const off=document.body.classList.toggle("navoff");setPref("navoff",off)};if(pref("navoff",false))document.body.classList.add("navoff");
 $("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;$("tabs").classList.remove("open");st.tab=b.dataset.tab;st.q="";try{history.replaceState(null,"","#"+st.tab)}catch(x){}render()};
 $("demoRole").onchange=()=>{try{localStorage.removeItem("sicurezza-az")}catch(e){}boot()};
