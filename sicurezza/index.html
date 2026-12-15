@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sicurezza in azienda</title>
 <meta name="claude:search" content="Registro della salute e sicurezza sul lavoro per più aziende: organigramma della sicurezza, lavoratori, formazione, sorveglianza sanitaria, DPI, attrezzature e verifiche, documenti, infortuni e azioni correttive. Un cruscotto mostra scadenze scadute e imminenti e le lacune; i dati si salvano da soli mentre si scrive. Sembra un quadro di cantiere con segnaletica gialla e nera.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23151514%22/%3E%3Cpath%20d%3D%22M32%209%2058%2054H6Z%22%20fill%3D%22%23ffe600%22%20stroke%3D%22%23ffe600%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%2024v14%22%20stroke%3D%22%23151514%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2246%22%20r%3D%223.6%22%20fill%3D%22%23151514%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23C4560F%22/%3E%3Cpath%20d%3D%22M7.5%2020.5a8.5%208.5%200%200%201%2017%200%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%225.5%22%20y%3D%2220.5%22%20width%3D%2221%22%20height%3D%223.2%22%20rx%3D%221.6%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M16%2012.2v4.6M12.4%2013.6l1.1%203.4M19.6%2013.6l-1.1%203.4%22%20stroke%3D%22%23C4560F%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#151514">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0E3A52">
 <style>
 /* VOICE: sobrio, da registro tecnico; parla come un RSPP preciso.
    IDEA: il quadro di cantiere — una lavagna di scadenze con nastro di segnaletica.
@@ -56,16 +54,16 @@ nav.tabs .n.r{background:var(--red);color:#fff}
 .demo{background:var(--soft);font-size:14px;padding:8px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
 .demo select{width:auto;min-height:36px}
 </style>
-<div class="tape"></div>
-<header class="top">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2 28 26H2Z" fill="#ffe600" stroke="#151514" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 10v8" stroke="#151514" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="22" r="1.8" fill="#151514"/></svg>Sicurezza in azienda</div>
+<header class="top" id="top">
+  <button id="mb" class="tb menu-btn" aria-label="Mostra o nascondi il menu">☰</button>
+  <span class="logo"><img class="mylogo" src="data:image/png;base64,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" alt="IngLG"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#C4560F"/><path d="M7.5 20.5a8.5 8.5 0 0 1 17 0" fill="#fff"/><rect x="5.5" y="20.5" width="21" height="3.2" rx="1.6" fill="#fff"/><path d="M16 12.2v4.6M12.4 13.6l1.1 3.4M19.6 13.6l-1.1 3.4" stroke="#C4560F" stroke-width="1.6" stroke-linecap="round"/></svg><span>Sicurezza</span></span>
   <select id="azSel" aria-label="Azienda"></select>
-  <button id="azEdit" class="ghost" title="Dati azienda">Dati azienda</button>
+  <button id="azEdit" class="tb" title="Dati azienda">Dati azienda</button>
   <span class="sp"></span>
   <span id="savePill" class="pill"><i></i><span>Pronto</span></span>
+  <button id="btnXls" class="tb">Esporta Excel</button>
   <span id="who" class="who"></span>
-  <button id="btnXls">Esporta Excel</button>
-  <button id="btnOut" class="ghost hide">Esci</button>
+  <button id="btnOut" class="tb hide">Esci</button>
 </header>
 <input type="file" id="impFile" accept=".json,application/json" class="hide">
 <div id="demoBar" class="demo hide">
@@ -73,7 +71,7 @@ nav.tabs .n.r{background:var(--red);color:#fff}
   <label style="margin:0;display:flex;gap:8px;align-items:center">Vedi come <select id="demoRole"><option value="admin">Consulente (tutte le aziende)</option><option value="cliente">Cliente (solo la sua azienda)</option></select></label>
   <button id="demoReset" class="ghost">Ripristina esempio</button>
 </div>
-<nav class="tabs" id="tabs" role="tablist"></nav>
+<div id="shell"><nav class="tabs" id="tabs" aria-label="Sezioni"></nav>
 
 <style>
 main{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1400px;margin:0 auto}
@@ -130,7 +128,7 @@ th button.sb:hover .ar i{opacity:.8}th button.sb:hover .ar i.on{opacity:1}
 @media(max-width:600px){.tbox{max-height:none;overflow:visible}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
 </style>
-<main id="main"><div class="empty">Caricamento…</div></main>
+<main id="main"><div class="empty">Caricamento…</div></main></div>
 
 <style>
 .panel{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--bg);border-left:1.5px solid var(--ink);box-shadow:-20px 0 40px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column;z-index:20}
@@ -171,7 +169,111 @@ tr.old td{color:var(--mut)}
 </aside>
 <div id="dlg" class="dlg hide" role="dialog" aria-modal="true"><h3 id="dTitle"></h3><div id="dText"></div><div class="act"><button id="dNo">Annulla</button><button id="dYes" class="pri">Conferma</button></div></div>
 
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* ===== Aspetto allineato all'app SGA 14001 ===== */
+:root{--bg:#EDF0F3;--surf:#FFFFFF;--ink:#0F1B25;--mut:#55636F;--con:#D2D9E0;--soft:#E3E9EE;--brand:#0E3A52;--brand-soft:#D9E6EE;--brand-text:#0E3A52;--acc:#C4560F;--acc-text:#A24509;--okb:#DDF0E3;--ok:#1D6B3A;--okc:#3E9A62;--bb:#FBEFD3;--bi:#764E00;--amc:#E2A93B;--cb:#FADFD9;--red:#9E2813;--amb:#8A5A00;--y:#C4560F;--fn:'Arial Narrow','Liberation Sans Narrow','Roboto Condensed','Helvetica Neue Condensed',Arial,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#0B1319;--surf:#131E27;--ink:#E5ECF1;--mut:#96A5B1;--con:#25323C;--soft:#1A2630;--brand:#113A52;--brand-soft:#17303F;--brand-text:#86C5DD;--acc:#F28A3F;--acc-text:#F5A268;--okb:#16301F;--ok:#8ED6A5;--okc:#3E9A62;--bb:#33280F;--bi:#EBC463;--amc:#C9952F;--cb:#3A1A14;--red:#F29A87;--amb:#EBC463;--y:#F28A3F;color-scheme:dark}
+body{background:var(--bg);font:15px/1.5 var(--fn)}
+h1,h2,h3{font-family:var(--fn);font-weight:600}
+:focus-visible{outline:2px solid var(--brand-text);outline-offset:1px}
+button{min-height:34px;border-radius:7px;border:1px solid var(--con);background:var(--surf);padding:0 12px;font-weight:400;font-size:.92rem}
+button:hover{border-color:var(--brand-text)}
+button.pri,button.y{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.ghost{border-color:transparent;background:transparent}button.ghost:hover{background:var(--soft)}
+input,select,textarea{min-height:34px;border:1px solid var(--con);border-radius:7px;padding:6px 9px;background:var(--surf);font-size:15px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand-text);outline-offset:-1px}
+label{font-size:.82rem;font-weight:500;color:var(--mut);margin:12px 0 4px}
+/* barra superiore */
+header.top{position:sticky;top:0;z-index:12;height:56px;flex-wrap:nowrap;gap:12px;background:var(--brand);color:#fff;border:0;padding:0 16px}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.15rem;font-weight:600;white-space:nowrap}
+.mylogo{height:40px;width:auto;margin-right:4px}
+header.top .tb{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;min-height:30px;padding:0 12px;font-size:.85rem}
+header.top .tb:hover{background:rgba(255,255,255,.12)}
+header.top .menu-btn{width:34px;height:34px;padding:0;font-size:1rem}
+#azSel{width:auto;min-width:200px;max-width:340px;min-height:32px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35);font-weight:600;font-size:1rem;border-left:1px solid rgba(255,255,255,.3)}
+#azSel option{color:#0F1B25;background:#fff}
+header.top .pill{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;font-size:.8rem}
+header.top .pill i{background:#7FD39B}header.top .pill.saving i{background:#F2C14E}header.top .pill.err i{background:#FF8A70}
+header.top .who{color:rgba(255,255,255,.85);font-size:.85rem;white-space:nowrap}
+.demo{background:var(--bb);color:var(--bi);font-size:.88rem;padding:6px 16px}
+.demo select{min-height:30px}
+/* barra laterale */
+#shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:calc(100vh - 56px)}
+body.navoff #shell{grid-template-columns:0 minmax(0,1fr)}body.navoff nav.tabs{overflow:hidden;border:0}
+nav.tabs{display:block;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;background:var(--surf);border:0;border-right:1px solid var(--con);padding:6px 0 30px;z-index:5}
+nav.tabs .grp{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:14px 18px 4px;font-weight:600}
+nav.tabs button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;min-height:0;padding:6px 18px;border:0;border-left:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-weight:400;font-size:.95rem}
+nav.tabs button:hover{background:var(--soft)}
+nav.tabs button[aria-selected=true]{background:var(--brand-soft);border-left-color:var(--acc);border-bottom:0;font-weight:600;color:var(--brand-text)}
+nav.tabs .n{margin-left:auto;font-size:.72rem;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--mut)}
+nav.tabs .n.r{background:var(--cb);color:var(--red)}
+main{padding:22px 28px 60px;max-width:1340px;width:100%;margin:0}
+/* intestazioni di pagina */
+.head{margin-bottom:16px;align-items:flex-end}
+.head h1{font-size:1.6rem;font-weight:600;line-height:1.2}
+.head h1::before{content:"Salute e sicurezza · D.Lgs. 81/2008";display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--acc-text);font-weight:600;margin-bottom:4px}
+.head p{font-size:.95rem;color:var(--mut)}
+/* schede e cruscotto */
+.kpis{gap:14px;background:none;border:0}
+.kpi{background:var(--surf);border:1px solid var(--con);border-radius:10px;padding:14px 16px}
+.kpi b{font-size:2rem;font-weight:600}.kpi span{font-size:.85rem}
+.kpi.r b{color:var(--red)}.kpi.a b{color:var(--amb)}
+.board,.box{background:var(--surf);border:1px solid var(--con);border-radius:10px;padding:16px}
+.board h2,.box h2,.shs h2{font-size:1.1rem;font-weight:600}
+.bar .t{height:12px;border-radius:6px;background:var(--soft)}
+.bar .t .r{background:#C8452C}.bar .t .a{background:var(--amc)}.bar .t .o{background:var(--okc)}
+.bar{font-size:.9rem}
+.list{border-top:1px solid var(--con)}.list li{border-bottom:1px solid var(--con);padding:8px 6px}
+.list li:hover{background:var(--brand-soft)}
+.list .d{font-weight:600}
+.gap li::before{background:var(--bb);color:var(--bi)}
+.empty{background:var(--surf);border:1px dashed var(--con);border-radius:10px}
+/* tabelle */
+.tbox,.scroll{background:var(--surf);border:1px solid var(--con);border-radius:10px}
+table{font-size:.9rem}
+th{background:var(--soft);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--con)}
+.tbox thead th{background:var(--soft)}
+td{padding:7px 10px;border-bottom:1px solid var(--con)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:none}tbody tr:hover td{background:var(--brand-soft)}
+th button.sb{text-transform:uppercase}
+th button.sb .ar i{color:var(--mut)}
+.st{font-size:.75rem;font-weight:600;padding:2px 7px;border-radius:4px}
+.st.r{background:var(--cb);color:var(--red)}.st.a{background:var(--bb);color:var(--bi)}.st.o{background:var(--soft);color:var(--mut)}.st.y2{background:var(--brand-soft);color:var(--brand-text)}
+b.d.r,.list .d.r,.red{color:var(--red)}b.d.a,.list .d.a{color:var(--amb)}
+.filt{background:var(--surf);border:1px solid var(--con);border-radius:10px}
+.filt .chk input{accent-color:var(--acc)}
+/* pannello laterale e finestre */
+.panel{width:min(620px,100%);background:var(--surf);border-left:1px solid var(--con);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+.panel header{background:var(--soft);border-bottom:1px solid var(--con)}
+.panel header h2{font-size:1.2rem}
+.panel footer{border-top:1px solid var(--con)}
+.pill{background:var(--soft)}
+.scrim{background:rgba(10,20,30,.35)}
+.dlg{border:1px solid var(--con);border-radius:12px;background:var(--surf)}
+/* scheda lavoratore */
+#sheet{background:var(--bg);border-top:0}
+#sheet{overflow-x:hidden}#sheet .shtop{background:var(--brand);color:#fff;margin:calc(-1*clamp(18px,3vw,36px)) calc(50% - 50vw) 20px;padding:20px calc(50vw - 50% + max(4vw,16px))}
+#sheet .shtop .eyebrow,#sheet .shtop .sub{color:rgba(255,255,255,.8)}
+#sheet .shtop h1{font-size:2rem}
+#sheet .shtop button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+#sheet .shtop button.pri{background:var(--acc);border-color:var(--acc)}
+#sheet .shs{background:var(--surf);border:1px solid var(--con);border-radius:10px;padding:14px 16px}
+#sheet .shs .tbox,#sheet .shs .scroll{border:0}
+.dl{border-top:1px solid var(--con)}.dl div{border-bottom:1px solid var(--con)}
+small.cov{color:var(--mut)}
+@media(max-width:760px){
+ #shell{grid-template-columns:minmax(0,1fr)}
+ nav.tabs{display:none}
+ nav.tabs.open{display:block;position:fixed;top:56px;left:0;bottom:0;width:270px;height:auto;z-index:30;box-shadow:0 0 30px rgba(0,0,0,.3)}
+ .mylogo,#azEdit,#btnXls,header.top .who,.logo>span{display:none}
+ #azSel{min-width:0;flex:1}
+ header.top .pill{padding:4px 6px}header.top .pill span{display:none}
+ main{padding:16px}
+ input,select,textarea{font-size:16px}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/[▲▼↕]/g,'').trim()}}).observe(document,{childList:true,subtree:true})</script>
 <script src="config.js" onerror="void 0"></script>
 <script>
 {
@@ -360,10 +462,17 @@ const stato=g=>g<0?"Scaduto da "+(-g)+" gg":g===0?"Scade oggi":g<=60?"Tra "+g+" 
 
 /* ---------- render ---------- */
 function renderTabs(){
- const sc=scadenze();const cnt=k=>sc.filter(x=>x.k===k&&x.g<0).length;
- const tab=(id,t,n,red)=>`<button role="tab" data-tab="${id}" aria-selected="${st.tab===id}">${t}${n!=null?`<span class="n${red?" r":""}">${n}</span>`:""}</button>`;
- $("tabs").innerHTML=tab("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length||null,true)+tab("scadenze","Scadenze")+ORDER.map(k=>{const c=cnt(k),sup=NASCONDI.has(k)?superati(k):null;return tab(k,S[k].t,c||st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length,c>0)}).join("")+(st.me.ruolo==="admin"&&DB===Supa?tab("accessi","Accessi"):"");
+ const sc=scadenze(),cnt=k=>sc.filter(x=>x.k===k&&x.g<0).length,tot=k=>{const sup=NASCONDI.has(k)?superati(k):null;return st.rows.filter(r=>r.sezione===k&&!(sup&&sup.has(r))).length};
+ const it=(id,t,n,red)=>`<button data-tab="${id}" aria-current="${st.tab===id?"page":"false"}" aria-selected="${st.tab===id}"><span>${t}</span>${n?`<span class="n${red?" r":""}">${n}</span>`:""}</button>`;
+ const sez=k=>{const c=cnt(k);return it(k,S[k].t,c||tot(k),c>0)};
+ const G=[["Sistema",it("cruscotto","Cruscotto",sc.filter(x=>x.g<0).length,true)+it("scadenze","Scadenze",sc.filter(x=>x.g>=0&&x.g<=30).length,false)],
+  ["Persone",["figure","lavoratori","formazione","visite","dpi"].map(sez).join("")],
+  ["Luoghi e attrezzature",["attrezzature","documenti"].map(sez).join("")],
+  ["Eventi e miglioramento",["eventi","azioni"].map(sez).join("")]];
+ if(st.me.ruolo==="admin"&&DB===Supa)G.push(["Gestione",it("accessi","Accessi")]);
+ $("tabs").innerHTML=G.map(([g,h])=>`<div class="grp">${g}</div>${h}`).join("");
 }
+
 function render(){
  COP=coperti();renderTabs();const m=$("main");
  if(!st.azId){m.innerHTML=`<div class="empty">${st.me.ruolo==="admin"?'Nessuna azienda. <button id="firstAz" class="pri">Aggiungi azienda</button>'+(DB===Supa?' <button id="demoAz">Carica aziende di esempio</button>':""):"Il tuo account non è ancora collegato a un'azienda. Contatta il consulente."}</div>`;const b=$("firstAz");if(b)b.onclick=newAz;const b2=$("demoAz");if(b2)b2.onclick=loadDemo;return}
@@ -379,7 +488,7 @@ function renderDash(m){
  m.innerHTML=`<div class="head"><div><h1>${sca.length?esc(sca.length+" scadenze superate"):"Nessuna scadenza superata"}</h1><p>${esc(az.ragione_sociale||"")}${az.rischio?" · rischio "+esc(az.rischio.toLowerCase()):""}${az.lavoratori_n?" · "+esc(az.lavoratori_n)+" lavoratori":""} · situazione al ${fmt(todayISO())}</p></div></div>
  <div class="kpis"><div class="kpi r"><b>${sca.length}</b><span>Scadute</span></div><div class="kpi a"><b>${s30.length}</b><span>Entro 30 giorni</span></div><div class="kpi"><b>${s60.length}</b><span>Tra 31 e 60 giorni</span></div><div class="kpi"><b>${gap.length}</b><span>Lacune da colmare</span></div><div class="kpi"><b>${st.rows.filter(r=>r.sezione==="azioni"&&r.stato!=="Chiusa").length}</b><span>Azioni aperte</span></div></div>
  <div class="grid2"><section class="board"><h2>Scadenze per area</h2><div class="bars">${aree.map(a=>`<div class="bar"><span>${S[a.k].t}</span><div class="t" role="img" aria-label="${a.r} scadute, ${a.a} entro 60 giorni, ${a.o} in regola">${a.n?`<i class="r" style="width:${a.w(a.r)}"></i><i class="a" style="width:${a.w(a.a)}"></i><i class="o" style="width:${a.w(a.o)}"></i>`:""}</div><em>${a.n?a.r+" / "+a.n:"—"}</em></div>`).join("")}</div>
- <div class="legend"><span><i style="background:var(--red)"></i>Scaduto</span><span><i style="background:var(--y)"></i>Entro 60 giorni</span><span><i style="background:var(--con)"></i>In regola</span></div>
+ <div class="legend"><span><i style="background:var(--red)"></i>Scaduto</span><span><i style="background:var(--amc)"></i>Entro 60 giorni</span><span><i style="background:var(--okc)"></i>In regola</span></div>
  <h2 style="margin-top:28px">Prossimi 90 giorni e arretrati</h2>${prossime.length?`<ul class="list">${prossime.map(x=>`<li data-id="${esc(x.r.id)}" data-k="${x.k}"><span class="d ${cls(x.g)}">${fmt(x.due)}</span><span>${esc(x.what)}<small>${S[x.k].t} · ${stato(x.g)}</small></span></li>`).join("")}</ul>`:'<div class="empty">Niente in scadenza nei prossimi 90 giorni.</div>'}</section>
  <section class="box"><h2>Lacune</h2>${gap.length?`<ul class="list gap">${gap.map(t=>`<li><span>${esc(t)}</span></li>`).join("")}</ul>`:'<div class="empty">Nessuna lacuna rilevata sui dati inseriti.</div>'}
  <p class="note">Le lacune sono controlli automatici sui dati presenti: non sostituiscono la verifica degli obblighi applicabili all'azienda.</p></section></div>`;
@@ -660,7 +769,8 @@ async function boot(){
  render();
  DB.listen(refresh);
 }
-$("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;st.tab=b.dataset.tab;st.q="";try{history.replaceState(null,"","#"+st.tab)}catch(x){}render()};
+$("mb").onclick=()=>{if(matchMedia("(max-width:760px)").matches){$("tabs").classList.toggle("open");return}const off=document.body.classList.toggle("navoff");setPref("navoff",off)};if(pref("navoff",false))document.body.classList.add("navoff");
+$("tabs").onclick=e=>{const b=e.target.closest("button[data-tab]");if(!b)return;$("tabs").classList.remove("open");st.tab=b.dataset.tab;st.q="";try{history.replaceState(null,"","#"+st.tab)}catch(x){}render()};
 $("demoRole").onchange=()=>{try{localStorage.removeItem("sicurezza-az")}catch(e){}boot()};
 $("demoReset").onclick=async()=>{if(!await ask("Ripristinare i dati di esempio?","Le modifiche fatte in questa dimostrazione andranno perse."))return;try{localStorage.removeItem(LKEY)}catch(e){}boot()};
 window.addEventListener("beforeunload",e=>{if(pending){flush();e.preventDefault()}});
