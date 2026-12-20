@@ -256,16 +256,24 @@ function vistaCinema(L) {
   }).join("");
 }
 
+// cinema che pubblicano solo gli orari del giorno (niente vendita online)
+function avvisoSoloOggi() {
+  if (st.giorno === oggiISO()) return "";
+  const nomi = DATA.cinema.filter((c) => (!st.cinema.size || st.cinema.has(c.id)) && c.film.length && c.film.every((f) => f.soloOggi)).map((c) => c.nome);
+  return nomi.length ? `<div class="count warn">${esc(nomi.join(", "))}: il sito pubblica solo gli orari del giorno, controlla domani o telefona al cinema.</div>` : "";
+}
+
 function render() {
   chips();
   const L = filtrate();
+  const avviso = avvisoSoloOggi();
   const film = new Set(L.map((r) => r.f.titolo.toLowerCase())).size;
   if (!L.length) {
-    $("#out").innerHTML = `<div class="empty">Nessuno spettacolo con questi filtri.<br>Prova un'altra fascia oraria o “Tutto il giorno”.</div>`;
+    $("#out").innerHTML = avviso + `<div class="empty">Nessuno spettacolo con questi filtri.<br>Prova un'altra fascia oraria o “Tutto il giorno”.</div>`;
     return;
   }
   const head = `<div class="count">${L.length} spettacoli · ${film} film</div>`;
-  $("#out").innerHTML = head + (st.vista === "film" ? vistaFilm(L) : st.vista === "cinema" ? vistaCinema(L) : vistaOrario(L));
+  $("#out").innerHTML = avviso + head + (st.vista === "film" ? vistaFilm(L) : st.vista === "cinema" ? vistaCinema(L) : vistaOrario(L));
 }
 
 document.addEventListener("click", (e) => {

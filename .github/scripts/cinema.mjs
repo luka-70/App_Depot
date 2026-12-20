@@ -19,6 +19,11 @@ const CINEMA = [
   { id: "uci-roma-est", nome: "UCI Roma Est", luogo: "Roma Est (Lunghezza)", indirizzo: "Via Collatina 858, Roma – C.C. Roma Est", tel: "", path: "/cinema/roma/uci-cinemas-roma-est/4916/" },
 ];
 
+// Durate da inserire a mano quando comingsoon.it non le riporta (titolo in minuscolo -> minuti)
+const DURATE = {
+  "nella gioia e nel dolore": 134,
+};
+
 const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -66,17 +71,33 @@ function dataDa(g, mese) {
 }
 
 // 1. Pagina del cinema
+// Ogni film ha più link "?idf=NUMERO" (titolo, biglietti, altri cinema): il blocco di un film
+// va dal suo primo link fino al primo link di un film diverso.
 function parseCinema(html) {
   const film = [];
-  const re = /\/ticket\/\?idf=(\d+)/g;
-  let prev = 0, m;
+  const link = [...html.matchAll(/href="[^"]*\?idf=(\d+)[^"]*"/g)];
+  const blocchi = [];
+  for (const m of link) {
+    const ult = blocchi[blocchi.length - 1];
+    if (ult && ult.id === m[1]) continue;
+    if (ult) ult.fine = m.index;
+    blocchi.push({ id: m[1], inizio: m.index, fine: html.length });
+  }
+  // l'ultimo blocco si chiude dove finisce l'elenco dei film
+  if (blocchi.length) {
+    const u = blocchi[blocchi.length - 1];
+    const stop = html.slice(u.inizio).search(/Informazioni su Cinema|Dove acquistare i biglietti/);
+    if (stop > 0) u.fine = u.inizio + stop;
+  }
   const seen = new Set();
-  while ((m = re.exec(html))) {
-    const id = m[1];
-    const chunk = html.slice(prev, m.index);
-    prev = m.index + m[0].length;
+  for (const b of blocchi) {
+    const id = b.id;
     if (seen.has(id)) continue;
     seen.add(id);
+    // si parte dall'<a> che contiene il primo link del film
+    const a = html.lastIndexOf("<a", b.inizio);
+    const chunk = html.slice(a >= 0 ? a : b.inizio, b.fine);
+    const ticket = (chunk.match(new RegExp(`href="([^"]*\\/ticket\\/\\?idf=${id})"`)) || [])[1] || "";
 
     // titolo: il primo link al film con del testo dentro
     let titolo = "";
@@ -119,6 +140,7 @@ function parseCinema(html) {
       durata,
       uscita: val("Uscita al cinema"),
       scheda: scheda ? new URL(scheda, BASE).href : "",
+      ticketPath: ticket,
       oggi: oggiSp,
     });
   }
@@ -174,12 +196,16 @@ for (const c of CINEMA) {
   for (const f of film) {
     await sleep(400);
     let giorni = [];
-    const ticket = `${url}ticket/?idf=${f.id}`;
-    try { giorni = parseTicket(await get(ticket)); } catch (e) { console.warn(`${c.nome} / ${f.titolo}: ${e.message}`); }
+    // alcuni cinema (es. il Giuseppetti) non vendono online: niente pagina ticket, solo gli orari di oggi
+    const ticket = f.ticketPath ? new URL(f.ticketPath, BASE).href : "";
+    if (ticket) {
+      try { giorni = parseTicket(await get(ticket)); } catch (e) { console.warn(`${c.nome} / ${f.titolo}: ${e.message}`); }
+    }
     // se la pagina ticket non dà nulla, si usano almeno gli orari di oggi
     if (!giorni.length && f.oggi.length) giorni = [{ data: oggi, orari: f.oggi.map((o) => o.ora) }];
 
     if (!f.durata && f.scheda) { await sleep(400); f.durata = await durataDaScheda(f.scheda); }
+    if (!f.durata) f.durata = DURATE[f.titolo.toLowerCase()] || null;
 
     // sala, prezzo e tag: si abbinano per orario a quelli di oggi (di solito restano uguali nei giorni)
     const perOra = new Map(f.oggi.map((o) => [o.ora, o]));
@@ -188,8 +214,9 @@ for (const c of CINEMA) {
       const o = perOra.get(ora);
       f.spettacoli.push({ data: g.data, ora, ...(o ? { sala: o.sala, tags: o.tags, prezzo: o.prezzo } : {}) });
     }
-    f.ticket = ticket;
-    delete f.oggi;
+    f.ticket = ticket || f.scheda || url;
+    f.soloOggi = !ticket;
+    delete f.oggi; delete f.ticketPath;
   }
 
   film = film.filter((f) => f.spettacoli.length);
