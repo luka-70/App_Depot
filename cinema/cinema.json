@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-20T15:44:26.026Z",
+ "aggiornato": "2026-12-20T20:11:34.310Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -65,55 +65,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-20",
-       "ora": "17:20",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "17:50",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "18:20",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "19:00",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "19:25",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "20:00",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "21:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-20",
        "ora": "21:30",
@@ -807,27 +758,6 @@
      "spettacoli": [
       {
        "data": "2026-12-20",
-       "ora": "17:30",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "18:30",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "20:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
        "ora": "21:50",
        "sala": "A7",
        "tags": [],
@@ -1041,20 +971,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-20",
-       "ora": "18:35",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "20:30",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-21",
        "ora": "15:05"
@@ -1367,13 +1283,6 @@
      "spettacoli": [
       {
        "data": "2026-12-20",
-       "ora": "20:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 12.7
-      },
-      {
-       "data": "2026-12-20",
        "ora": "23:50",
        "sala": "12",
        "tags": [],
@@ -1476,20 +1385,6 @@
        "sala": "12",
        "tags": [],
        "prezzo": 12.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "17:20",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "21:20",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
       },
       {
        "data": "2026-12-21",
@@ -1755,15 +1650,6 @@
        "prezzo": 10.7
       },
       {
-       "data": "2026-12-20",
-       "ora": "18:40",
-       "sala": "1",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 10.2
-      },
-      {
        "data": "2026-12-21",
        "ora": "11:00",
        "sala": "1",
@@ -1861,13 +1747,6 @@
         "3D"
        ],
        "prezzo": 10.2
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "18:20",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
       },
       {
        "data": "2026-12-20",
@@ -1980,15 +1859,6 @@
        "sala": "11",
        "tags": [],
        "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "20:40",
-       "sala": "4",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
       },
       {
        "data": "2026-12-21",
@@ -2084,20 +1954,6 @@
        "data": "2026-12-20",
        "ora": "00:10",
        "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "19:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "19:20",
-       "sala": "9",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2282,27 +2138,6 @@
        "sala": "5",
        "tags": [],
        "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "17:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "20:20",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-20",
-       "ora": "21:00",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
       },
       {
        "data": "2026-12-21",
@@ -2525,13 +2360,6 @@
      "spettacoli": [
       {
        "data": "2026-12-20",
-       "ora": "18:10",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-20",
        "ora": "21:30",
        "sala": "7",
        "tags": [],
@@ -2635,13 +2463,6 @@
      "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-20",
-       "ora": "18:50",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
        "data": "2026-12-21",
        "ora": "16:00",
        "sala": "10",
@@ -2696,13 +2517,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-20",
-       "ora": "17:30",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-21",
        "ora": "10:10",
@@ -2813,13 +2627,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/un-talento-per-il-crimine/69163/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-20",
-       "ora": "19:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-21",
        "ora": "11:10"
