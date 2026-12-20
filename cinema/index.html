@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema vicino · Tivoli, Guidonia, Roma Est</title>
+<meta name="description" content="Programmazione dei cinema vicino a Tivoli: titoli, orari di inizio e fine, durata e sala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f1f4f6; --surface:#ffffff; --surface2:#f6f3fb; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
+  --c:#7a3fd1; --c-soft:#efe7fb; --ok:#1d8a5b; --warn:#b26a00;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e151c; --surface:#131c25; --surface2:#1a1f2e; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
+  --c:#b28cff; --c-soft:#2a2240; --ok:#4fd39a; --warn:#f2b33a;
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 40px}
+a{color:inherit}
+.back{display:inline-block;font-size:.85rem;color:var(--muted);text-decoration:none;margin-bottom:10px}
+header{border-bottom:3px solid var(--fg);padding-bottom:12px;margin-bottom:14px}
+.kicker{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--c)}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,7vw,2.9rem);line-height:.95}
+header p{color:var(--muted);font-size:.88rem;margin-top:4px}
+
+.ctl{margin:10px 0}
+.lbl{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;color:var(--muted);margin-bottom:5px}
+.row{display:flex;gap:6px;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:6px 12px;font:500 .86rem var(--body);cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}
+.chip small{opacity:.75;font-weight:400}
+.search{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;color:var(--fg);padding:7px 12px;font:500 .86rem var(--body);cursor:pointer}
+.seg button.on{background:var(--c-soft);color:var(--c);font-weight:600}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.tog{font-size:.85rem;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+.tog input{accent-color:var(--c)}
+
+.count{font-size:.85rem;color:var(--muted);margin:14px 0 6px}
+.sect{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.25rem;margin:18px 0 6px;display:flex;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:3px}
+.sect small{font-family:var(--body);text-transform:none;font-weight:400;font-size:.82rem;color:var(--muted)}
+
+.show{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;margin:7px 0;text-decoration:none}
+.show.past{opacity:.45}
+.t{min-width:62px;font-variant-numeric:tabular-nums}
+.t b{display:block;font-size:1.25rem;line-height:1.1}
+.t span{font-size:.78rem;color:var(--muted)}
+.info{flex:1;min-width:0}
+.ti{font-weight:600}
+.meta{font-size:.84rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:.74rem;padding:1px 7px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:var(--surface2)}
+.tag.x{color:var(--c);border-color:var(--c)}
+
+.card{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px;margin:10px 0}
+.card h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.35rem;line-height:1.05}
+.card .meta{margin:2px 0 6px}
+.cin{margin-top:8px}
+.cin .n{font-size:.82rem;font-weight:600;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.pill{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-radius:9px;padding:4px 9px;text-decoration:none;background:var(--surface2);font-variant-numeric:tabular-nums}
+.pill b{font-size:1rem}
+.pill span{font-size:.7rem;color:var(--muted)}
+.pill.past{opacity:.4}
+.pill .x{color:var(--c);font-size:.68rem;font-weight:600}
+
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.note{font-size:.8rem;color:var(--muted);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
+.note p{margin:4px 0}
+.warn{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Le app di Luca</a>
+  <header>
+    <div class="kicker">Cinema · Orari</div>
+    <h1>Cinema vicino</h1>
+    <p id="sub">Tivoli · Guidonia · Roma Est — orario di inizio, fine e durata</p>
+  </header>
+
+  <div class="ctl">
+    <div class="lbl">Giorno</div>
+    <div class="row" id="giorni"></div>
+  </div>
+  <div class="ctl">
+    <div class="lbl">Fascia oraria</div>
+    <div class="row" id="fasce"></div>
+  </div>
+  <div class="ctl">
+    <div class="lbl">Cinema</div>
+    <div class="row" id="cinema"></div>
+  </div>
+  <div class="ctl">
+    <input class="search" id="q" type="search" placeholder="Cerca un film…" autocomplete="off">
+  </div>
+  <div class="ctl flex">
+    <div class="seg" id="vista">
+      <button data-v="orario">Per orario</button>
+      <button data-v="film">Per film</button>
+      <button data-v="cinema">Per cinema</button>
+    </div>
+    <label class="tog"><input type="checkbox" id="nascondi" checked> Nascondi già iniziati</label>
+  </div>
+
+  <div id="out"><div class="empty">Carico la programmazione…</div></div>
+
+  <div class="note">
+    <p id="agg"></p>
+    <p>Dati da comingsoon.it, aggiornati in automatico tre volte al giorno. L'orario di fine è calcolato dalla durata del film (pubblicità e trailer esclusi). Tocca uno spettacolo per aprire la pagina dei biglietti. Prima di partire conviene sempre una verifica con il cinema.</p>
+  </div>
+</div>
+
+<script>
+const FASCE = [
+  { id: "mattina", nome: "Mattina", da: 0, a: 13 * 60 },
+  { id: "pomeriggio", nome: "Pomeriggio", da: 13 * 60, a: 19 * 60 },
+  { id: "sera", nome: "Sera", da: 19 * 60, a: 29 * 60 },
+  { id: "tutte", nome: "Tutto il giorno", da: 0, a: 29 * 60 },
+];
+const GG = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
+const MM = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+
+let DATA = null;
+const ls = {
+  get(k, d) { try { const v = localStorage.getItem("cinema." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("cinema." + k, JSON.stringify(v)); } catch {} },
+};
+const st = {
+  giorno: null,
+  fascia: ls.get("fascia", "pomeriggio"),
+  cinema: new Set(ls.get("cinema", [])),   // vuoto = tutti
+  vista: ls.get("vista", "orario"),
+  q: "",
+  nascondi: ls.get("nascondi", true),
+};
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const oggiISO = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+const oraOra = () => { const p = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()).split(":"); return +p[0] * 60 + +p[1]; };
+// minuti dall'inizio della giornata; gli spettacoli dopo mezzanotte (00:10) contano come fine serata
+const min = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return (h < 5 ? h + 24 : h) * 60 + m; };
+const fmt = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const durTxt = (d) => d ? `${Math.floor(d / 60)}h ${String(d % 60).padStart(2, "0")}′` : "durata n.d.";
+function etichettaGiorno(iso) {
+  const oggi = oggiISO();
+  const d = new Date(iso + "T12:00:00");
+  const dom = new Date(oggi + "T12:00:00"); dom.setDate(dom.getDate() + 1);
+  const base = `${GG[d.getDay()]} ${d.getDate()} ${MM[d.getMonth()]}`;
+  if (iso === oggi) return `Oggi <small>${base}</small>`;
+  if (iso === dom.toISOString().slice(0, 10)) return `Domani <small>${base}</small>`;
+  return base;
+}
+
+// tutti gli spettacoli come righe piatte
+function righe() {
+  const out = [];
+  for (const c of DATA.cinema) for (const f of c.film) for (const s of f.spettacoli) {
+    const inizio = min(s.ora);
+    out.push({ c, f, s, inizio, fine: f.durata ? inizio + f.durata : null });
+  }
+  return out;
+}
+
+function chips() {
+  const tutte = righe();
+  const oggi = oggiISO();
+  const giorni = [...new Set(tutte.map((r) => r.s.data))].filter((d) => d >= oggi).sort();
+  if (!st.giorno || !giorni.includes(st.giorno)) st.giorno = giorni[0] || oggi;
+  $("#giorni").innerHTML = giorni.map((g) => `<button class="chip${g === st.giorno ? " on" : ""}" data-g="${g}">${etichettaGiorno(g)}</button>`).join("") || `<span class="meta">Nessun giorno disponibile</span>`;
+  $("#fasce").innerHTML = FASCE.map((f) => `<button class="chip${f.id === st.fascia ? " on" : ""}" data-f="${f.id}">${f.nome}</button>`).join("");
+  $("#cinema").innerHTML = `<button class="chip${st.cinema.size ? "" : " on"}" data-c="">Tutti</button>` +
+    DATA.cinema.map((c) => `<button class="chip${st.cinema.has(c.id) ? " on" : ""}" data-c="${c.id}">${esc(c.nome)} <small>${esc(c.luogo)}</small></button>`).join("");
+  document.querySelectorAll("#vista button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.vista));
+  $("#nascondi").checked = st.nascondi;
+}
+
+function filtrate() {
+  const fa = FASCE.find((f) => f.id === st.fascia) || FASCE[3];
+  const q = st.q.trim().toLowerCase();
+  const adesso = st.giorno === oggiISO() ? oraOra() : -1;
+  return righe()
+    .filter((r) => r.s.data === st.giorno)
+    .filter((r) => r.inizio >= fa.da && r.inizio < fa.a)
+    .filter((r) => !st.cinema.size || st.cinema.has(r.c.id))
+    .filter((r) => !q || (r.f.titolo + " " + (r.f.originale || "")).toLowerCase().includes(q))
+    .map((r) => ({ ...r, passato: adesso >= 0 && r.inizio < adesso }))
+    .filter((r) => !(st.nascondi && r.passato))
+    .sort((a, b) => a.inizio - b.inizio || a.f.titolo.localeCompare(b.f.titolo));
+}
+
+const tagsHtml = (s) => (s.tags || []).map((t) => `<span class="tag x">${esc(t)}</span>`).join("") +
+  (s.sala ? `<span class="tag">Sala ${esc(s.sala)}</span>` : "") +
+  (s.prezzo ? `<span class="tag">${s.prezzo.toFixed(2).replace(".", ",")} €</span>` : "");
+const finTxt = (r) => r.fine ? `fine ${fmt(r.fine)}` : "fine n.d.";
+
+function vistaOrario(L) {
+  return L.map((r) => `
+    <a class="show${r.passato ? " past" : ""}" href="${esc(r.f.ticket)}" target="_blank" rel="noopener">
+      <div class="t"><b>${r.s.ora}</b><span>${finTxt(r)}</span></div>
+      <div class="info">
+        <div class="ti">${esc(r.f.titolo)}</div>
+        <div class="meta">${esc(r.c.nome)} · ${esc(r.c.luogo)} · ${durTxt(r.f.durata)}</div>
+        <div class="tags">${tagsHtml(r.s)}</div>
+      </div>
+    </a>`).join("");
+}
+
+function pill(r) {
+  const x = (r.s.tags || []).join(" ");
+  return `<a class="pill${r.passato ? " past" : ""}" href="${esc(r.f.ticket)}" target="_blank" rel="noopener" title="${r.s.sala ? "Sala " + esc(r.s.sala) : ""}">
+    <b>${r.s.ora}</b><span>→ ${r.fine ? fmt(r.fine) : "?"}</span>${x ? `<span class="x">${esc(x)}</span>` : ""}</a>`;
+}
+
+function vistaFilm(L) {
+  const perFilm = new Map();
+  for (const r of L) {
+    const k = r.f.titolo.toLowerCase();
+    if (!perFilm.has(k)) perFilm.set(k, { f: r.f, primo: r.inizio, cin: new Map() });
+    const g = perFilm.get(k);
+    g.primo = Math.min(g.primo, r.inizio);
+    if (!g.f.durata && r.f.durata) g.f = r.f;
+    if (!g.cin.has(r.c.id)) g.cin.set(r.c.id, { c: r.c, R: [] });
+    g.cin.get(r.c.id).R.push(r);
+  }
+  return [...perFilm.values()].sort((a, b) => a.f.titolo.localeCompare(b.f.titolo)).map((g) => `
+    <div class="card">
+      <h3>${esc(g.f.titolo)}</h3>
+      <div class="meta">${durTxt(g.f.durata)}${g.f.genere ? " · " + esc(g.f.genere) : ""}${g.f.originale ? " · <i>" + esc(g.f.originale) + "</i>" : ""}</div>
+      ${[...g.cin.values()].map((x) => `<div class="cin"><div class="n">${esc(x.c.nome)} · ${esc(x.c.luogo)}</div><div class="pills">${x.R.map(pill).join("")}</div></div>`).join("")}
+    </div>`).join("");
+}
+
+function vistaCinema(L) {
+  return DATA.cinema.filter((c) => L.some((r) => r.c.id === c.id)).map((c) => {
+    const perFilm = new Map();
+    for (const r of L.filter((r) => r.c.id === c.id)) {
+      if (!perFilm.has(r.f.id)) perFilm.set(r.f.id, { f: r.f, R: [] });
+      perFilm.get(r.f.id).R.push(r);
+    }
+    return `<div class="sect">${esc(c.nome)} <small>${esc(c.indirizzo)}${c.tel ? " · " + esc(c.tel) : ""}</small></div>` +
+      [...perFilm.values()].sort((a, b) => a.R[0].inizio - b.R[0].inizio).map((g) => `
+        <div class="card">
+          <h3>${esc(g.f.titolo)}</h3>
+          <div class="meta">${durTxt(g.f.durata)}${g.f.genere ? " · " + esc(g.f.genere) : ""}</div>
+          <div class="pills">${g.R.map(pill).join("")}</div>
+        </div>`).join("");
+  }).join("");
+}
+
+function render() {
+  chips();
+  const L = filtrate();
+  const film = new Set(L.map((r) => r.f.titolo.toLowerCase())).size;
+  if (!L.length) {
+    $("#out").innerHTML = `<div class="empty">Nessuno spettacolo con questi filtri.<br>Prova un'altra fascia oraria o “Tutto il giorno”.</div>`;
+    return;
+  }
+  const head = `<div class="count">${L.length} spettacoli · ${film} film</div>`;
+  $("#out").innerHTML = head + (st.vista === "film" ? vistaFilm(L) : st.vista === "cinema" ? vistaCinema(L) : vistaOrario(L));
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.g) st.giorno = b.dataset.g;
+  else if (b.dataset.f) { st.fascia = b.dataset.f; ls.set("fascia", st.fascia); }
+  else if (b.dataset.c !== undefined) {
+    const id = b.dataset.c;
+    if (!id) st.cinema.clear();
+    else { st.cinema.has(id) ? st.cinema.delete(id) : st.cinema.add(id); if (st.cinema.size === DATA.cinema.length) st.cinema.clear(); }
+    ls.set("cinema", [...st.cinema]);
+  } else if (b.dataset.v) { st.vista = b.dataset.v; ls.set("vista", st.vista); }
+  else return;
+  render();
+});
+$("#q").addEventListener("input", (e) => { st.q = e.target.value; render(); });
+$("#nascondi").addEventListener("change", (e) => { st.nascondi = e.target.checked; ls.set("nascondi", st.nascondi); render(); });
+
+fetch("cinema.json?t=" + Date.now(), { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => {
+    DATA = d;
+    // pulisce cinema salvati che non esistono più
+    for (const id of [...st.cinema]) if (!d.cinema.some((c) => c.id === id)) st.cinema.delete(id);
+    const agg = new Date(d.aggiornato);
+    const ore = (Date.now() - agg) / 36e5;
+    $("#agg").innerHTML = `Aggiornato il ${agg.toLocaleString("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })}` +
+      (ore > 24 ? ` <span class="warn">— dati vecchi di oltre un giorno</span>` : "");
+    render();
+  })
+  .catch(() => { $("#out").innerHTML = `<div class="empty">Programmazione non disponibile al momento.<br>Riprova tra qualche minuto.</div>`; });
+setInterval(() => DATA && st.giorno === oggiISO() && render(), 60000);
+</script>
+</body>
+</html>

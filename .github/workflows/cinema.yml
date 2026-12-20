@@ -1,0 +1,40 @@
+name: Aggiorna programmazione cinema
+
+on:
+  schedule:
+    - cron: "23 4,10,16 * * *"   # 3 volte al giorno (circa 5:23, 11:23 e 17:23 ora italiana)
+  workflow_dispatch:              # pulsante "Run workflow" nella scheda Actions
+  push:                           # parte subito anche quando cambi lo script
+    branches: [main]
+    paths:
+      - ".github/workflows/cinema.yml"
+      - ".github/scripts/cinema.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cinema-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Scarica la programmazione da comingsoon.it
+        run: node .github/scripts/cinema.mjs
+      - name: Salva se cambiata
+        run: |
+          if git diff --quiet -- cinema/cinema.json && git ls-files --error-unmatch cinema/cinema.json >/dev/null 2>&1; then
+            echo "Nessun cambiamento"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add cinema/cinema.json
+          git commit -m "Aggiorna programmazione cinema"
+          git pull --rebase
+          git push
