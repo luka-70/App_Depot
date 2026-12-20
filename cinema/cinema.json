@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-20T07:43:56.242Z",
+ "aggiornato": "2026-12-20T07:46:27.765Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -10,7 +10,42 @@
    "tel": "0774 335087",
    "path": "/cinema/roma/giuseppetti-tivoli/567/",
    "url": "https://www.comingsoon.it/cinema/roma/giuseppetti-tivoli/567/",
-   "film": []
+   "film": [
+    {
+     "id": "22534",
+     "titolo": "Nella Gioia e nel Dolore",
+     "originale": "",
+     "genere": "",
+     "durata": 134,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "spettacoli": [
+      {
+       "data": "2026-12-20",
+       "ora": "16:00",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      },
+      {
+       "data": "2026-12-20",
+       "ora": "18:30",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      },
+      {
+       "data": "2026-12-20",
+       "ora": "21:00",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "soloOggi": true
+    }
+   ]
   },
   {
    "id": "space-guidonia",
@@ -842,7 +877,8 @@
        "prezzo": 8.2
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22699"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22699",
+     "soloOggi": false
     },
     {
      "id": "22440",
@@ -1098,14 +1134,15 @@
        "ora": "22:00"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22440"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22440",
+     "soloOggi": false
     },
     {
      "id": "22534",
      "titolo": "Nella Gioia e nel Dolore",
      "originale": "",
      "genere": "",
-     "durata": null,
+     "durata": 134,
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
@@ -1249,7 +1286,8 @@
        "ora": "20:50"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534",
+     "soloOggi": false
     },
     {
      "id": "22389",
@@ -1288,7 +1326,8 @@
        "ora": "11:40"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22389"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22389",
+     "soloOggi": false
     },
     {
      "id": "22983",
@@ -1322,7 +1361,8 @@
        "ora": "11:15"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22983"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22983",
+     "soloOggi": false
     },
     {
      "id": "22883",
@@ -1376,7 +1416,8 @@
        "ora": "22:30"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22883"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22883",
+     "soloOggi": false
     },
     {
      "id": "22189",
@@ -1402,7 +1443,8 @@
        "prezzo": 8.2
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22189"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22189",
+     "soloOggi": false
     },
     {
      "id": "23010",
@@ -1444,7 +1486,8 @@
        "ora": "11:10"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23010"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23010",
+     "soloOggi": false
     },
     {
      "id": "22150",
@@ -1467,7 +1510,8 @@
        "ora": "10:30"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22150"
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22150",
+     "soloOggi": false
     }
    ]
   },
@@ -2383,7 +2427,8 @@
        "prezzo": 7.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22699"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22699",
+     "soloOggi": false
     },
     {
      "id": "22440",
@@ -2699,14 +2744,15 @@
        "prezzo": 9.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440",
+     "soloOggi": false
     },
     {
      "id": "22534",
      "titolo": "Nella Gioia e nel Dolore",
      "originale": "",
      "genere": "",
-     "durata": null,
+     "durata": 134,
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
@@ -2823,7 +2869,8 @@
        "prezzo": 7.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534",
+     "soloOggi": false
     },
     {
      "id": "22389",
@@ -2891,7 +2938,8 @@
        "prezzo": 9.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22389"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22389",
+     "soloOggi": false
     },
     {
      "id": "22983",
@@ -2984,7 +3032,8 @@
        "prezzo": 7.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22983"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22983",
+     "soloOggi": false
     },
     {
      "id": "22780",
@@ -3027,7 +3076,8 @@
        "ora": "21:40"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22780"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22780",
+     "soloOggi": false
     },
     {
      "id": "22585",
@@ -3089,7 +3139,8 @@
        "ora": "22:40"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22585"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22585",
+     "soloOggi": false
     },
     {
      "id": "22875",
@@ -3162,7 +3213,8 @@
        "prezzo": 7.7
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22875"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22875",
+     "soloOggi": false
     },
     {
      "id": "22219",
@@ -3189,7 +3241,8 @@
        "ora": "00:10"
       }
      ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22219"
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22219",
+     "soloOggi": false
     }
    ]
   }
