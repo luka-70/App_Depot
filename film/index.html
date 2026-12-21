@@ -25,6 +25,7 @@ button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);fon
 .ctl label{font-size:.8rem;color:var(--mut)}
 .ctl select,#q{width:100%;display:block;font-size:1rem;color:var(--ink)}
 @media(min-width:700px){.ctl{grid-template-columns:repeat(3,1fr)}}
+#srv{padding-bottom:0}
 #stato{color:var(--mut);font-size:.88rem;margin:12px 0}
 .err{color:#b3261e}@media(prefers-color-scheme:dark){.err{color:#ff9d94}}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -59,7 +60,8 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 </form>
 <section id="app" hidden>
   <input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo">
-  <div class="chips" id="gen" role="group" aria-label="Categorie"></div>
+  <div class="chips" id="srv" role="group" aria-label="Piattaforme"></div>
+  <div class="chips" id="gen" role="group" aria-label="Generi"></div>
   <div class="ctl">
     <label>Ordina per<select id="ord">
       <option value="voto">Voto, dal migliore</option><option value="voti">Numero di voti</option>
@@ -75,7 +77,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
   <button id="altri" hidden>Mostra altri film</button>
   <button id="agg">Aggiorna catalogo</button>
 </section>
-<footer>Disponibilità su RaiPlay: dati JustWatch tramite TMDB; può differire dal sito RaiPlay. Voti: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<footer>Disponibilità in Italia: dati JustWatch tramite TMDB; può differire da quella mostrata dalle piattaforme. Voti: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 </main>
 <script>
 "use strict";
@@ -87,7 +89,11 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const attesa=ms=>new Promise(r=>setTimeout(r,ms));
 const num=n=>n.toLocaleString("it-IT"), dec=n=>n.toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1});
 
-let film=[], generi=[], sel=new Set(), mostra=40, giro=0, avviso="", carico="";
+const SERVIZI=[
+  {k:"r",nome:"RaiPlay",re:/^rai\s*play$/i,sito:"raiplay.it"},
+  {k:"p",nome:"Prime Video",re:/^(amazon )?prime video( with ads)?$/i,sito:"primevideo.com"},
+  {k:"d",nome:"Disney+",re:/^disney\s*(plus|\+)$/i,sito:"disneyplus.com"}];
+let srv=new Set(get("srv")||[]), film=[], generi=[], sel=new Set(), mostra=40, giro=0, avviso="", carico="";
 
 async function tmdb(p,par={},tent=0){
   const k=get("kt"), u=new URL(T+p), h={};
@@ -103,20 +109,27 @@ async function pool(n,fn){await Promise.all(Array.from({length:n},fn))}
 
 async function carica(forza){
   const io=++giro; avviso="";
-  const c=get("cat");
+  const c=get("cat2");
   if(c&&!forza&&Date.now()-c.t<G){film=c.film;generi=c.generi;return prepara()}
   carico="Carico il catalogo…"; stato();
   try{
     const [pr,ge]=await Promise.all([tmdb("/watch/providers/movie",{watch_region:"IT",language:"it-IT"}),tmdb("/genre/movie/list",{language:"it-IT"})]);
-    const rai=pr.results.filter(x=>/^rai\s*play/i.test(x.provider_name)).map(x=>x.provider_id);
-    if(!rai.length)throw Error("RaiPlay non compare più tra i servizi elencati da TMDB.");
-    const par={watch_region:"IT",with_watch_providers:rai.join("|"),language:"it-IT",sort_by:"vote_count.desc",include_adult:"false"};
-    const m=new Map(), add=r=>r.results.forEach(x=>m.set(x.id,{id:x.id,t:x.title,o:x.original_title,y:+(x.release_date||"").slice(0,4)||0,g:x.genre_ids||[],p:x.poster_path,d:x.overview,v:x.vote_average||0,n:x.vote_count||0}));
-    const uno=await tmdb("/discover/movie",{...par,page:1}); add(uno);
-    const tot=Math.min(uno.total_pages,500); let pg=2;
-    await pool(6,async()=>{while(pg<=tot&&io===giro){const q=pg++;add(await tmdb("/discover/movie",{...par,page:q}));carico=`Carico il catalogo… ${m.size} film`;stato()}});
+    const m=new Map(), manca=[]; let coda=[];
+    const add=(k,r)=>r.results.forEach(x=>{
+      const f=m.get(x.id)||{id:x.id,t:x.title,o:x.original_title===x.title?"":x.original_title,y:+(x.release_date||"").slice(0,4)||0,g:x.genre_ids||[],p:x.poster_path,v:x.vote_average||0,n:x.vote_count||0,s:""};
+      if(!f.s.includes(k))f.s+=k; m.set(x.id,f)});
+    await Promise.all(SERVIZI.map(async z=>{
+      const ids=pr.results.filter(x=>z.re.test(x.provider_name.trim())).map(x=>x.provider_id);
+      if(!ids.length)return manca.push(z.nome);
+      const par={watch_region:"IT",with_watch_providers:ids.join("|"),language:"it-IT",sort_by:"vote_count.desc",include_adult:"false"};
+      const uno=await tmdb("/discover/movie",{...par,page:1}); add(z.k,uno);
+      for(let q=2;q<=Math.min(uno.total_pages,500);q++)coda.push([z.k,{...par,page:q}]);
+    }));
+    if(manca.length===SERVIZI.length)throw Error("Le piattaforme non compaiono più nell’elenco di TMDB.");
+    if(manca.length)avviso="Non trovo su TMDB: "+manca.join(", ")+".";
+    await pool(8,async()=>{let x;while(io===giro&&(x=coda.shift())){add(x[0],await tmdb("/discover/movie",x[1]));carico=`Carico il catalogo… ${num(m.size)} film`;stato()}});
     if(io!==giro)return;
-    film=[...m.values()]; generi=ge.genres; put("cat",{t:Date.now(),film,generi});
+    film=[...m.values()]; generi=ge.genres; try{localStorage.removeItem("frp_cat")}catch(e){} put("cat2",{t:Date.now(),film,generi});
   }catch(e){
     if(io!==giro)return;
     avviso=e instanceof TypeError?"Connessione assente o servizio bloccato. Riprova.":e.message;
@@ -127,6 +140,7 @@ async function carica(forza){
 
 function passa(f){
   const q=$("q").value.trim().toLowerCase(), d=+$("dec").value;
+  if(srv.size&&![...srv].some(k=>f.s.includes(k)))return false;
   if(sel.size&&!f.g.some(x=>sel.has(x)))return false;
   if(d&&(f.y<d||f.y>d+9))return false;
   return !q||(f.t+" "+f.o).toLowerCase().includes(q);
@@ -139,13 +153,15 @@ function elenco(){
 }
 function prepara(){
   const usati=new Set(film.flatMap(f=>f.g));
-  $("gen").innerHTML=`<button data-g="" aria-pressed="true">Tutte</button>`+generi.filter(g=>usati.has(g.id)).sort((a,b)=>a.name.localeCompare(b.name,"it")).map(g=>`<button data-g="${+g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("");
+  $("gen").innerHTML=`<button data-g="" aria-pressed="true">Tutti i generi</button>`+generi.filter(g=>usati.has(g.id)).sort((a,b)=>a.name.localeCompare(b.name,"it")).map(g=>`<button data-g="${+g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("");
   chips();
   const ds=[...new Set(film.filter(f=>f.y).map(f=>Math.floor(f.y/10)*10))].sort((a,b)=>b-a), prima=$("dec").value;
   $("dec").innerHTML='<option value="">Tutti gli anni</option>'+ds.map(d=>`<option value="${d}">${d}-${d+9}</option>`).join("");
   $("dec").value=prima; disegna();
 }
-function chips(){document.querySelectorAll("#gen button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g?sel.has(+b.dataset.g):!sel.size))}
+function chips(){
+  $("srv").innerHTML=[{k:"",nome:"Tutte le piattaforme"},...SERVIZI].map(z=>`<button data-k="${z.k}" aria-pressed="${z.k?srv.has(z.k):!srv.size}">${z.nome}</button>`).join("");
+  document.querySelectorAll("#gen button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g?sel.has(+b.dataset.g):!sel.size))}
 let ultimi=0;
 function stato(){
   const s=$("stato");
@@ -156,10 +172,17 @@ function disegna(){
   const l=elenco(), nomi=Object.fromEntries(generi.map(g=>[g.id,g.name])); ultimi=l.length;
   $("lista").innerHTML=l.slice(0,mostra).map(f=>{
     const b=f.n?`<span class="voto"><b>${dec(f.v)}</b> su 10, ${num(f.n)} voti</span>`:`<span class="voto">Senza voti</span>`;
-    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}${f.d?`<details><summary>Trama</summary><p>${esc(f.d)}</p></details>`:""}<div class="link"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:raiplay.it film "+f.t)}">Trova su RaiPlay</a><a target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun film con questi filtri. Prova ad abbassare i voti minimi o a togliere una categoria.</li>":"");
+    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}<details data-id="${+f.id}"><summary>Trama</summary><p>Carico la trama…</p></details><div class="link">${SERVIZI.filter(z=>f.s.includes(z.k)).map(z=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:"+z.sito+" film "+f.t)}">Trova su ${z.nome}</a>`).join("")}<a target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun film con questi filtri. Prova ad abbassare i voti minimi o a togliere una piattaforma o un genere.</li>":"");
   $("altri").hidden=l.length<=mostra; stato();
 }
+$("lista").addEventListener("toggle",async e=>{
+  const d=e.target; if(!d.open||d.dataset.ok)return; d.dataset.ok=1;
+  const p=d.querySelector("p");
+  try{p.textContent=(await tmdb("/movie/"+d.dataset.id,{language:"it-IT"})).overview||"Trama in italiano non disponibile."}
+  catch(x){p.textContent="Non riesco a caricare la trama. Chiudi e riapri per riprovare.";delete d.dataset.ok}
+},true);
 const daCapo=()=>{mostra=40;disegna()};
+$("srv").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(!k)srv.clear();else srv.has(k)?srv.delete(k):srv.add(k);put("srv",[...srv]);chips();daCapo()};
 $("gen").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=+b.dataset.g;if(!g)sel.clear();else sel.has(g)?sel.delete(g):sel.add(g);chips();daCapo()};
 ["ord","min","dec"].forEach(i=>$(i).onchange=daCapo); $("q").oninput=daCapo;
 $("altri").onclick=()=>{mostra+=40;disegna()};
