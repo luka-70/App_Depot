@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Film e serie</title>
 <style>
-:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#5a6878;--line:#d8dfe7;--acc:#123f73;--accink:#fff;--gold:#f2c230;--goldink:#2b2100}
-@media(prefers-color-scheme:dark){:root{--bg:#0e151d;--card:#18222d;--ink:#e9eef4;--mut:#9aa9b9;--line:#2b3947;--acc:#8fbcf0;--accink:#0b1a2b}}
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#5a6878;--line:#d8dfe7;--acc:#123f73;--accink:#fff;--gold:#f2c230;--goldink:#2b2100;--cuore:#c2244f}
+@media(prefers-color-scheme:dark){:root{--bg:#0e151d;--card:#18222d;--ink:#e9eef4;--mut:#9aa9b9;--line:#2b3947;--acc:#8fbcf0;--accink:#0b1a2b;--cuore:#ff8aa8}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
 main,header>div{max-width:900px;margin:auto;padding:0 14px}
@@ -27,6 +27,12 @@ button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);fon
 .ctl label{font-size:.8rem;color:var(--mut)}
 .ctl select,#q{width:100%;display:block;font-size:1rem;color:var(--ink)}
 @media(min-width:700px){.ctl{grid-template-columns:repeat(3,1fr)}}
+.cerca{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#solo{white-space:nowrap}#solo[aria-pressed=true]{background:var(--cuore);color:var(--accink);border-color:var(--cuore)}
+.testa{display:flex;justify-content:space-between;gap:6px}
+.cuore{flex:none;width:44px;height:44px;margin:-6px -6px 0 0;padding:0;border:0;background:none;font-size:1.55rem;line-height:1;color:var(--mut)}
+.cuore[aria-pressed=true]{color:var(--cuore)}
+.via{font-size:.85rem;color:var(--mut);padding:9px 0}
 .tipo{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 10px}
 .tipo button{font-weight:600;border-radius:10px 0 0 10px}.tipo button+button{border-radius:0 10px 10px 0;border-left:0}
 .tipo button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
@@ -57,7 +63,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 <main>
 <form id="setup" hidden>
   <h2>Collega i dati</h2>
-  <p>Serve una chiave gratuita. Resta solo in questo browser.</p>
+  <p>Serve una chiave gratuita. Resta solo in questo browser, come i preferiti.</p>
   <label for="kt">Chiave TMDB</label>
   <input id="kt" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <p class="meta">Si ottiene da <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org, Impostazioni, API</a>.</p>
@@ -65,7 +71,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 </form>
 <section id="app" hidden>
   <div class="tipo" id="tipo" role="group" aria-label="Cosa cerchi"><button data-t="movie">Film</button><button data-t="tv">Serie TV</button></div>
-  <input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo">
+  <div class="cerca"><input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo"><button id="solo" aria-pressed="false"></button></div>
   <div class="chips" id="srv" role="group" aria-label="Piattaforme"></div>
   <div class="chips" id="gen" role="group" aria-label="Generi"></div>
   <div class="ctl">
@@ -147,6 +153,21 @@ async function carica(forza){
   carico=""; prepara();
 }
 
+// preferiti: copia della scheda, così restano anche se il titolo esce dal catalogo
+let solo=false, pref=get("pref")||{};
+const chiave=id=>tipo+id;
+const miei=()=>{const m=new Map(film.map(f=>[f.id,f]));return Object.entries(pref).filter(([k])=>k.startsWith(tipo)).map(([,f])=>m.get(f.id)||(film.length?{...f,s:""}:f))};
+function contaPref(){const n=Object.keys(pref).filter(k=>k.startsWith(tipo)).length;$("solo").textContent="♥︎ Preferiti"+(n?" "+n:"");$("solo").setAttribute("aria-pressed",solo)}
+function segna(b){
+  pref=get("pref")||{}; const id=+b.dataset.id, k=chiave(id), f=film.find(x=>x.id===id)||tolti.get(k);
+  if(pref[k]){tolti.set(k,pref[k]);delete pref[k]}else if(f)pref[k]=f;
+  put("pref",pref);
+  let ok=false;try{ok=localStorage.getItem("frp_pref")===JSON.stringify(pref)}catch(e){}
+  if(!ok){avviso="Il browser non riesce a salvare i preferiti: andranno persi alla chiusura.";stato()}
+  const si=!!pref[k]; b.setAttribute("aria-pressed",si); b.textContent=si?"♥︎":"♡︎"; contaPref();
+}
+const tolti=new Map();
+
 function passa(f){
   const q=$("q").value.trim().toLowerCase(), d=+$("dec").value;
   if(srv.size&&![...srv].some(k=>f.s.includes(k)))return false;
@@ -156,7 +177,7 @@ function passa(f){
 }
 function elenco(){
   const min=+$("min").value,o=$("ord").value;
-  const l=film.filter(f=>passa(f)&&f.n>=min);
+  const l=(solo?miei():film).filter(f=>passa(f)&&(solo||f.n>=min));
   const c={voto:(a,b)=>b.v-a.v||b.n-a.n,voti:(a,b)=>b.n-a.n,new:(a,b)=>b.y-a.y||b.v-a.v,old:(a,b)=>(a.y||9999)-(b.y||9999)||b.v-a.v,az:(a,b)=>a.t.localeCompare(b.t,"it")};
   return l.sort(c[o]);
 }
@@ -175,13 +196,13 @@ let ultimi=0;
 function stato(){
   const s=$("stato");
   s.className=avviso?"err":"";
-  s.textContent=[carico||(film.length?`${num(ultimi)} ${nome()} su ${num(film.length)}`:""),avviso].filter(Boolean).join(" · ");
+  s.textContent=[carico||(solo?`${num(ultimi)} ${nome()} tra i preferiti`:film.length?`${num(ultimi)} ${nome()} su ${num(film.length)}`:""),avviso].filter(Boolean).join(" · ");
 }
 function disegna(){
-  const l=elenco(), nomi=Object.fromEntries(generi.map(g=>[g.id,g.name])); ultimi=l.length;
+  contaPref(); const l=elenco(), nomi=Object.fromEntries(generi.map(g=>[g.id,g.name])); ultimi=l.length;
   $("lista").innerHTML=l.slice(0,mostra).map(f=>{
     const b=f.n?`<span class="voto"><b>${dec(f.v)}</b> su 10, ${num(f.n)} voti</span>`:`<span class="voto">Senza voti</span>`;
-    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}<details data-id="${+f.id}"><summary>Trama</summary><p>Carico la trama…</p></details><div class="link">${SERVIZI.filter(z=>f.s.includes(z.k)).map(z=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:"+z.sito+" "+f.t)}">Trova su ${z.nome}</a>`).join("")}<a target="_blank" rel="noopener" href="https://www.themoviedb.org/${tipo}/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun titolo con questi filtri. Prova ad abbassare i voti minimi o a togliere una piattaforma o un genere.</li>":"");
+    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><div class="testa"><h2>${esc(f.t)}</h2><button class="cuore" data-id="${+f.id}" aria-pressed="${!!pref[chiave(f.id)]}" aria-label="Preferito: ${esc(f.t)}">${pref[chiave(f.id)]?"♥︎":"♡︎"}</button></div><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}<details data-id="${+f.id}"><summary>Trama</summary><p>Carico la trama…</p></details><div class="link">${f.s?"":`<span class="via">Non più nel catalogo</span>`}${SERVIZI.filter(z=>f.s.includes(z.k)).map(z=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:"+z.sito+" "+f.t)}">Trova su ${z.nome}</a>`).join("")}<a target="_blank" rel="noopener" href="https://www.themoviedb.org/${tipo}/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(solo?`<li style="display:block">${Object.keys(pref).some(k=>k.startsWith(tipo))?"Nessun preferito con questi filtri.":"Nessun preferito. Tocca il cuore accanto a un titolo per aggiungerlo."}</li>`:film.length&&!carico?"<li style='display:block'>Nessun titolo con questi filtri. Prova ad abbassare i voti minimi o a togliere una piattaforma o un genere.</li>":"");
   $("altri").hidden=l.length<=mostra; stato();
 }
 $("lista").addEventListener("toggle",async e=>{
@@ -192,8 +213,10 @@ $("lista").addEventListener("toggle",async e=>{
 },true);
 const daCapo=()=>{mostra=40;disegna()};
 const tipi=()=>document.querySelectorAll("#tipo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tipo));
-$("tipo").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.t===tipo)return;tipo=b.dataset.t;put("tipo",tipo);tipi();sel.clear();mostra=40;film=[];$("dec").value="";$("lista").innerHTML="";$("altri").hidden=true;carica(false)};
+$("tipo").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.t===tipo)return;tipo=b.dataset.t;put("tipo",tipo);tipi();sel.clear();mostra=40;film=[];$("dec").value="";$("lista").innerHTML="";$("altri").hidden=true;contaPref();carica(false)};
 tipi();
+$("solo").onclick=()=>{solo=!solo;daCapo()};
+$("lista").addEventListener("click",e=>{const b=e.target.closest(".cuore");if(b)segna(b)});
 $("srv").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(!k)srv.clear();else srv.has(k)?srv.delete(k):srv.add(k);put("srv",[...srv]);chips();daCapo()};
 $("gen").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=+b.dataset.g;if(!g)sel.clear();else sel.has(g)?sel.delete(g):sel.add(g);chips();daCapo()};
 ["ord","min","dec"].forEach(i=>$(i).onchange=daCapo); $("q").oninput=daCapo;
