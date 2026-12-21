@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le app di Luca</title>
-<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini.">
+<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini, ristoranti aperti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --snow:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --snow:#ffffff;
   --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --snow:#dfe8f0;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --snow:#dfe8f0;
   --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <div class="kicker">Raccolta di app</div>
     <h1>Le app di Luca</h1>
     <p>Strumenti fatti su misura per scegliere dove andare, quando partire e quali gare guardare.</p>
-    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span></div>
+    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span></div>
   </header>
 
   <main class="grid">
@@ -204,6 +204,30 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
         <div class="tag">Cinema · Orari</div>
         <h2>Cinema vicino</h2>
         <p>Cosa danno a Tivoli, Guidonia e Roma Est: titoli, ora di inizio e di fine, durata e sala, filtrando per giorno e fascia oraria.</p>
+        <span class="go">Apri l'app →</span>
+      </div>
+    </a>
+    <!-- RISTORANTI -->
+    <a class="card" href="ristoranti/" style="--c:var(--risto)">
+      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Tavola apparecchiata con un piatto di pasta e basilico">
+        <rect width="320" height="180" fill="var(--risto)" opacity=".22"/>
+        <circle cx="160" cy="90" r="66" fill="var(--surface)"/>
+        <circle cx="160" cy="90" r="46" fill="none" stroke="var(--line)" stroke-width="3"/>
+        <g fill="none" stroke="var(--sagre)" stroke-width="6" stroke-linecap="round">
+          <path d="M130 92c4-26 54-30 60-4 4 24-46 32-48 8-1-16 32-18 34-2 1 9-16 11-18 3"/>
+          <path d="M134 106c14 18 42 16 52-2"/>
+        </g>
+        <circle cx="146" cy="76" r="8" fill="var(--gare)"/><circle cx="178" cy="104" r="7" fill="var(--gare)"/>
+        <path d="M160 88c-4-14 6-24 20-24 0 14-8 24-20 24zM158 88c-12 2-20-4-22-14 12-2 20 4 22 14z" fill="var(--risto)"/>
+        <g fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="round">
+          <path d="M60 40v24c0 14 24 14 24 0V40M72 40v100"/>
+          <path d="M250 140V40c-16 8-18 40-12 56h12"/>
+        </g>
+      </svg>
+      <div class="body">
+        <div class="tag">Ristoranti · Orari</div>
+        <h2>Ristoranti aperti</h2>
+        <p>Chi è aperto oggi, domani o in un altro giorno, nel raggio che scegli: cucina, distanza, orari e sito web.</p>
         <span class="go">Apri l'app →</span>
       </div>
     </a>

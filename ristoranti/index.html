@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ristoranti aperti</title>
+<meta name="description" content="Ristoranti aperti oggi, domani o in un altro giorno, nel raggio che scegli: distanza, cucina, prezzo, giudizi e sito web.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
+  --c:#2a7a3e; --on:#ffffff; --c-soft:#e0f0e3; --star:#9a6200; --warn:#9a5b00; --err:#b3261e;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#2b3947;
+  --c:#6fcf87; --on:#0c1a10; --c-soft:#1b3524; --star:#f2b33a; --warn:#f2b33a; --err:#ff8a80;
+}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{color-scheme:light dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body)}
+.wrap{max-width:820px;margin:0 auto;padding:18px 14px 40px}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.back{display:inline-block;font-size:.88rem;color:var(--muted);text-decoration:none;padding:6px 0;margin-bottom:4px}
+header{border-bottom:3px solid var(--fg);padding-bottom:12px;margin-bottom:14px}
+h1{font:800 clamp(2rem,7vw,2.9rem)/.95 var(--display);text-transform:uppercase}
+.ctl{margin:14px 0}
+.lbl{display:flex;justify-content:space-between;font:700 1rem var(--display);color:var(--muted);margin-bottom:6px}
+.lbl b{color:var(--fg)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.row.scroll{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.chip{flex:none;min-height:42px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:500;font-size:.92rem;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.where{display:flex;gap:6px}
+.in{flex:1;width:100%;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-size:16px}
+.btn{min-height:44px;border:0;border-radius:10px;background:var(--c);color:var(--on);font-weight:600;padding:9px 16px}
+.btn.alt{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.wide{width:100%;margin-top:8px}
+#origin{margin-top:8px;color:var(--muted);font-size:.92rem}
+#origin b{color:var(--fg)}
+input[type=range]{width:100%;height:32px;accent-color:var(--c)}
+#date{flex:none;width:170px}
+#msg{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+#msg.err{border-color:var(--err);color:var(--err)}
+.note{color:var(--warn);font-size:.9rem;margin:8px 0}
+#count{font:700 1.35rem var(--display);margin-top:18px}
+#list{list-style:none;display:grid;gap:10px;margin-top:10px}
+.r{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.r h2{font:700 1.45rem/1.08 var(--display);overflow-wrap:anywhere}
+.dist{flex:none;font:700 1.3rem/1.1 var(--display)}
+.cuis{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.cuis span{background:var(--c-soft);color:var(--c);font-weight:600;font-size:.9rem;border-radius:6px;padding:3px 9px}
+.cuis .no{background:none;color:var(--muted);font-weight:400;padding-left:0}
+.hours b{color:var(--c)}
+.hours.un{color:var(--warn)}
+.facts{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:3px}
+.star{color:var(--star);font-weight:600}
+.addr{color:var(--muted);font-size:.9rem;margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.acts a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500;font-size:.92rem}
+.acts a.site{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
+details{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p,details ol{margin:10px 0;font-size:.93rem}
+details ol{padding-left:20px}
+details li{margin:5px 0}
+footer{color:var(--muted);font-size:.87rem;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Le app di Luca</a>
+  <header><h1>Ristoranti aperti</h1></header>
+
+  <section class="ctl">
+    <div class="lbl"><label for="q">Partenza</label></div>
+    <button class="btn wide" id="gps" style="margin:0 0 8px">Usa la mia posizione (GPS)</button>
+    <form class="where" id="where">
+      <input class="in" id="q" type="search" placeholder="Oppure città o indirizzo" autocomplete="off" enterkeyhint="search">
+      <button class="btn alt">Cerca</button>
+    </form>
+    <div class="row" id="alts" style="margin-top:8px"></div>
+    <div id="origin"></div>
+  </section>
+
+  <section class="ctl">
+    <div class="lbl"><label for="rad">Raggio</label><b id="radv"></b></div>
+    <input type="range" id="rad" min="0" max="11" step="1">
+  </section>
+
+  <section class="ctl">
+    <div class="lbl">Giorno</div>
+    <div class="row" id="days">
+      <button class="chip" data-d="0">Oggi</button>
+      <button class="chip" data-d="1">Domani</button>
+      <input class="in" type="date" id="date" aria-label="Altro giorno">
+    </div>
+    <div class="row" id="meals" style="margin-top:8px">
+      <button class="chip" data-m="all">Qualsiasi ora</button>
+      <button class="chip" data-m="now">Aperti ora</button>
+      <button class="chip" data-m="lunch">Pranzo</button>
+      <button class="chip" data-m="dinner">Cena</button>
+    </div>
+  </section>
+
+  <section class="ctl">
+    <div class="lbl">Ordina per</div>
+    <div class="row" id="sorts">
+      <button class="chip" data-s="dist">Distanza</button>
+      <button class="chip" data-s="price">Prezzo</button>
+      <button class="chip" data-s="rating">Giudizi</button>
+    </div>
+  </section>
+
+  <section class="ctl" id="cwrap" hidden>
+    <div class="lbl">Cucina</div>
+    <div class="row scroll" id="cuisines"></div>
+  </section>
+
+  <div id="msg" role="status">Scegli da dove partire: con il GPS o scrivendo una città.</div>
+  <div id="count" hidden></div>
+  <div id="notes"></div>
+  <ul id="list"></ul>
+  <button class="btn alt wide" id="more" hidden>Mostra altri</button>
+  <button class="btn alt wide" id="unk" hidden></button>
+  <button class="btn alt wide" id="widen" hidden>Cerca anche più lontano (fino a 12 chiamate Google)</button>
+
+  <details id="cfg">
+    <summary>Prezzi e giudizi: chiave Google</summary>
+    <p id="kstate"></p>
+    <p>Senza chiave l'app usa OpenStreetMap, gratuito ma privo di prezzi e giudizi, e con orari spesso mancanti. Con una tua chiave Google usa gli orari, i prezzi e le recensioni di Google Maps.</p>
+    <ol>
+      <li>Su <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> crea un progetto e attiva la fatturazione.</li>
+      <li>Abilita «Places API (New)».</li>
+      <li>In Credenziali crea una chiave API. Limitala al sito <b id="host"></b> e alla sola Places API (New).</li>
+      <li>In Quote abbassa il limite giornaliero di richieste, così non superi la soglia gratuita.</li>
+    </ol>
+    <form class="where" id="kform">
+      <input class="in" id="key" type="password" placeholder="Incolla qui la chiave" aria-label="Chiave Google" autocomplete="off">
+      <button class="btn">Salva</button>
+    </form>
+    <button class="btn alt wide" id="kdel" hidden>Rimuovi la chiave</button>
+    <p>La chiave resta solo in questo browser. Ogni ricerca usa da 1 a 3 chiamate; Google ne offre 1.000 gratis al mese per questo servizio, poi sono a pagamento. Cambiare giorno, ordine o cucina non ne consuma.</p>
+  </details>
+
+  <footer id="foot"></footer>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ristoranti.'+k))??d}catch{return d}},
+  set(k,v){try{localStorage.setItem('ristoranti.'+k,JSON.stringify(v))}catch{}}};
+const RADII=[.5,1,2,3,4,5,7,10,15,20,25,30];
+const MEALS={lunch:[12*60+30,14*60],dinner:[19*60+30,21*60+30]};
+const PAGE=30;
+const S={origin:null,rad:store.get('rad',5),day:new Date(),mode:'0',meal:'all',sort:'dist',dir:1,cuisine:null,
+  unk:false,shown:PAGE,all:[],src:null,truncated:false,widened:false,key:store.get('key','')};
+let run=0;
+
+/* ---------- utilità ---------- */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const midnight=(d,n=0)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const isToday=()=>iso(S.day)===iso(new Date());
+const hm=m=>{m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+const km=d=>d<1?`${Math.round(d*100)*10} m`:`${d.toFixed(1).replace('.',',')} km`;
+function dist(a,b){const r=Math.PI/180,x=Math.sin((b.lat-a.lat)*r/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin((b.lon-a.lon)*r/2)**2;
+  return 12742*Math.asin(Math.sqrt(x))}
+function url(u){if(!u)return null;u=String(u).split(';')[0].trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+  try{const x=new URL(u);return x.hostname.includes('.')?x.href:null}catch{return null}}
+function holiday(d){ // festività italiane e vigilie in cui gli orari cambiano spesso
+  const k=`${d.getDate()}/${d.getMonth()+1}`,y=d.getFullYear(),a=y%19,b=Math.floor(y/100),c=y%100,
+    h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,
+    l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),
+    e=new Date(y,Math.floor((h+l-7*m+114)/31)-1,(h+l-7*m+114)%31+1);
+  if(iso(d)===iso(e))return 'Pasqua'; if(iso(d)===iso(midnight(e,1)))return 'Pasquetta';
+  return {'1/1':'Capodanno','6/1':'Epifania','25/4':'25 aprile','1/5':'1° maggio','2/6':'2 giugno','15/8':'Ferragosto','1/11':'Ognissanti',
+    '8/12':'Immacolata','24/12':'vigilia di Natale','25/12':'Natale','26/12':'Santo Stefano','31/12':'San Silvestro'}[k]||null}
+function msg(t,err){$('msg').hidden=!t;$('msg').textContent=t||'';$('msg').className=err?'err':''}
+async function get(u,o={},ms=30000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(u,{...o,signal:c.signal});
+    if(!r.ok){let m='';try{m=(await r.json()).error?.message||''}catch{}const e=new Error(m||'HTTP '+r.status);e.status=r.status;throw e}
+    return await r.json()}finally{clearTimeout(t)}}
+
+/* ---------- cucina (OpenStreetMap) ---------- */
+const CU={italian:'Italiana',pizza:'Pizza',regional:'Regionale',local:'Locale',traditional:'Tradizionale',roman:'Romana',seafood:'Pesce',fish:'Pesce',
+ sushi:'Sushi',japanese:'Giapponese',chinese:'Cinese',asian:'Asiatica',indian:'Indiana',thai:'Thailandese',vietnamese:'Vietnamita',korean:'Coreana',
+ mexican:'Messicana',tex_mex:'Tex-mex',american:'Americana',burger:'Hamburger',steak_house:'Carne',steak:'Carne',meat:'Carne',grill:'Griglia',
+ barbecue:'Barbecue',greek:'Greca',turkish:'Turca',kebab:'Kebab',lebanese:'Libanese',arab:'Araba',moroccan:'Marocchina',spanish:'Spagnola',
+ french:'Francese',german:'Tedesca',brazilian:'Brasiliana',argentinian:'Argentina',peruvian:'Peruviana',mediterranean:'Mediterranea',
+ international:'Internazionale',fusion:'Fusion',vegetarian:'Vegetariana',vegan:'Vegana',pasta:'Pasta',sandwich:'Panini',african:'Africana',
+ ethiopian:'Etiope',eritrean:'Eritrea',ramen:'Ramen',noodle:'Noodles',fried_food:'Fritti',chicken:'Pollo',sicilian:'Siciliana',
+ neapolitan:'Napoletana',sardinian:'Sarda',tuscan:'Toscana',umbrian:'Umbra',lazio:'Laziale',salad:'Insalate',breakfast:'Colazione',
+ coffee_shop:'Caffetteria',ice_cream:'Gelato',tapas:'Tapas',pakistani:'Pakistana',filipino:'Filippina',european:'Europea',buffet:'Buffet',kosher:'Kosher'};
+const cuisines=v=>[...new Set((v||'').split(/[;,]/).map(x=>x.trim().toLowerCase().replace(/[\s-]+/g,'_')).filter(Boolean)
+  .map(x=>CU[x]||(x[0].toUpperCase()+x.slice(1).replace(/_/g,' '))))];
+
+/* ---------- fonte 1: OpenStreetMap ---------- */
+const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+let ohLib;
+const loadOH=()=>ohLib??=new Promise((ok,no)=>{const s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/opening_hours@3.16.0/build/opening_hours.js';
+  s.onload=ok;s.onerror=()=>{ohLib=null;no(new Error('libreria orari non caricata'))};document.head.append(s)});
+async function fromOSM(o,rad){
+  const q=`[out:json][timeout:40];nwr["amenity"="restaurant"]["name"](around:${Math.round(rad*1000)},${o.lat},${o.lon});out center tags;`;
+  const lib=loadOH();lib.catch(()=>{});
+  let data,last;
+  for(const u of OVERPASS){try{data=await get(u,{method:'POST',body:new URLSearchParams({data:q})},45000);
+    if(data.remark&&!data.elements?.length)throw new Error(data.remark);last=null;break}catch(e){last=e}}
+  if(last)throw last;
+  await lib;
+  return data.elements.map(e=>{const t=e.tags,lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;let oh=null;
+    if(t.opening_hours)try{oh=new opening_hours(t.opening_hours,{lat,lon,address:{country_code:o.cc||'it',state:o.state||''}},{locale:'it'})}catch{}
+    const web=url(t.website||t['contact:website']||t.url),soc=url(/facebook\.|instagram\./.test(t['contact:facebook']||t['contact:instagram']||'')?(t['contact:facebook']||t['contact:instagram']):null);
+    return {id:e.type+e.id,name:t.name,lat,lon,cu:cuisines(t.cuisine),web:web||soc,webLabel:web?'Sito web':'Pagina social',
+      tel:(t.phone||t['contact:phone']||t['contact:mobile']||'').split(';')[0].trim(),
+      addr:[[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),t['addr:city']].filter(Boolean).join(', '),
+      hours:d=>osmHours(oh,d)}}).filter(r=>r.lat!=null)}
+function osmHours(oh,d){ // intervalli in minuti dalla mezzanotte del giorno d; null = sconosciuto
+  if(!oh)return null;const D=midnight(d),out=[];
+  try{for(const [a,b,unk] of oh.getOpenIntervals(new Date(+D-12*36e5),new Date(+midnight(d,1)+8*36e5))){
+    if(unk)return null;out.push([Math.round((a-D)/6e4),Math.round((b-D)/6e4)])}}catch{return null}
+  return out.filter(([a,b])=>b>0&&a<1440)}
+
+/* ---------- fonte 2: Google Places ---------- */
+const LEVEL={PRICE_LEVEL_FREE:0,PRICE_LEVEL_INEXPENSIVE:1,PRICE_LEVEL_MODERATE:2,PRICE_LEVEL_EXPENSIVE:3,PRICE_LEVEL_VERY_EXPENSIVE:4};
+const FIELDS='nextPageToken,places.'+['id','displayName','location','shortFormattedAddress','primaryType','primaryTypeDisplayName','rating','userRatingCount',
+  'priceLevel','priceRange','websiteUri','nationalPhoneNumber','googleMapsUri','businessStatus','currentOpeningHours.periods','regularOpeningHours.periods'].join(',places.');
+const month=()=>iso(new Date()).slice(0,7);
+const calls=()=>{const c=store.get('calls',{});return c.m===month()?c.n:0};
+async function gRect(o,box){const out=[];let token,n=0;
+  do{const body={textQuery:'ristorante',includedType:'restaurant',strictTypeFiltering:true,languageCode:'it',pageSize:20,
+      rankPreference:'DISTANCE',locationRestriction:{rectangle:box}};
+    if(token)body.pageToken=token;
+    store.set('calls',{m:month(),n:calls()+1});
+    const r=await get('https://places.googleapis.com/v1/places:searchText',{method:'POST',body:JSON.stringify(body),
+      headers:{'Content-Type':'application/json','X-Goog-Api-Key':S.key,'X-Goog-FieldMask':FIELDS}});
+    out.push(...(r.places||[]));token=r.nextPageToken;
+  }while(token&&++n<3);
+  return out}
+async function fromGoogle(o,rad,wide){
+  const dy=rad/111.2,dx=dy/Math.cos(o.lat*Math.PI/180),B=(s,w,n,e)=>({low:{latitude:s,longitude:w},high:{latitude:n,longitude:e}});
+  const boxes=wide?[B(o.lat-dy,o.lon-dx,o.lat,o.lon),B(o.lat-dy,o.lon,o.lat,o.lon+dx),B(o.lat,o.lon-dx,o.lat+dy,o.lon),B(o.lat,o.lon,o.lat+dy,o.lon+dx)]
+    :[B(o.lat-dy,o.lon-dx,o.lat+dy,o.lon+dx)];
+  const parts=await Promise.all(boxes.map(b=>gRect(o,b)));
+  const seen=new Map(),places=parts.flat();
+  for(const p of places)if(p.location&&!/^CLOSED/.test(p.businessStatus||''))seen.set(p.id,p);
+  const list=[...seen.values()].map(p=>{
+    let c=(p.primaryTypeDisplayName?.text||'').replace(/^ristorante\s*(di|con|a)?\s*/i,'').trim();
+    if(c)c=c[0].toUpperCase()+c.slice(1);
+    const lo=+p.priceRange?.startPrice?.units||0,hi=+p.priceRange?.endPrice?.units||0,mid=p.priceRange?(hi?(lo+hi)/2:lo):null;
+    const lvl=LEVEL[p.priceLevel]??(mid==null?null:mid<=15?1:mid<=30?2:mid<=60?3:4);
+    const eur=(p.priceRange?.startPrice||p.priceRange?.endPrice)?.currencyCode;
+    return {id:p.id,name:p.displayName?.text||'Senza nome',lat:p.location.latitude,lon:p.location.longitude,cu:c?[c]:[],
+      web:url(p.websiteUri),webLabel:'Sito web',tel:p.nationalPhoneNumber||'',addr:p.shortFormattedAddress||'',maps:url(p.googleMapsUri),
+      rating:p.rating??null,n:p.userRatingCount||0,lvl,mid,
+      priceTxt:p.priceRange?(hi?`${lo}–${hi}`:`oltre ${lo}`)+' '+(eur==='EUR'?'€':eur||'')+' a persona':'',
+      hours:d=>gHours(p,d)}});
+  return {list,truncated:parts.some(x=>x.length>=60)}}
+function gHours(p,d){
+  const D=midnight(d),ahead=Math.round((D-midnight(new Date()))/864e5);
+  const cur=ahead<7&&p.currentOpeningHours?.periods,per=cur||p.regularOpeningHours?.periods;
+  if(!per)return p.currentOpeningHours||p.regularOpeningHours?[]:null;
+  const out=[];
+  for(const x of per){
+    if(!x.close&&!x.open?.date)return [[0,1440]]; // sempre aperto
+    const m=q=>q.hour*60+(q.minute||0);
+    if(cur&&x.open.date){const at=q=>Math.round((new Date(q.date.year,q.date.month-1,q.date.day)-D)/864e5)*1440+m(q);
+      out.push([at(x.open),x.close?at(x.close):at(x.open)+1440])}
+    else{const len=(((x.close.day-x.open.day+7)%7)*1440+m(x.close)-m(x.open)+10080)%10080||10080;
+      for(const w of [-7,0,7]){const a=(x.open.day-D.getDay()+w)*1440+m(x.open);out.push([a,a+len])}}}
+  return out.filter(([a,b])=>b>0&&a<1440).sort((a,b)=>a[0]-b[0])}
+
+/* ---------- filtro: è aperto quando serve? ---------- */
+function state(r){
+  const h=r.hours(S.day);if(h===null)return {k:'unk'};
+  const n=nowMin(),today=isToday();
+  // la coda della sera prima (es. fino alle 01:00) non conta come apertura del giorno, salvo che sia in corso
+  const own=h.filter(([a,b])=>a>=0||b>720||(today&&b>n));
+  if(!own.length)return {k:'closed'};
+  const left=today?own.filter(([,b])=>b>n):own,now=today&&left.find(([a,b])=>a<=n&&b>n);
+  const W=MEALS[S.meal];
+  const ok=S.meal==='now'?!!now:W?left.some(([a,b])=>Math.min(b,W[1])-Math.max(a,W[0])>=30):left.length>0;
+  if(!ok)return {k:left.length?'other':'closed'};
+  const slots=own.map(([a,b])=>b-a>=1440?'tutto il giorno':`${hm(a)}–${hm(b)}`).join(', ');
+  const lead=!today?'Aperto':now?(now[1]-now[0]>=1440?'Aperto ora':`Aperto ora, fino alle ${hm(now[1])}`):`Apre alle ${hm(left[0][0])}`;
+  return {k:'open',lead,slots}}
+const score=r=>r.rating==null?-1:(r.rating*r.n+4*50)/(r.n+50); // giudizio pesato sul numero di recensioni
+function ordered(a){const s=S.sort,d=S.dir;
+  const v=r=>s==='price'?(r.lvl==null?null:r.lvl*1000+(r.mid??0)):s==='rating'?(r.rating==null?null:-score(r)):r.d;
+  return a.sort((x,y)=>{const p=v(x),q=v(y);if(p==null||q==null)return (p==null)-(q==null)||x.d-y.d;return (p-q)*d||x.d-y.d})}
+
+/* ---------- disegno ---------- */
+function card(r){
+  const st=r.st,g=S.src==='google',q=encodeURIComponent(r.name+' '+(r.addr||S.origin.short||''));
+  const maps=r.maps||`https://www.google.com/maps/search/?api=1&query=${q}`;
+  const nav=`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
+  return `<li class="r"><div class="top"><h2>${esc(r.name)}</h2><div class="dist">${km(r.d)}</div></div>
+  <div class="cuis">${r.cu.length?r.cu.map(c=>`<span>${esc(c)}</span>`).join(''):'<span class="no">Cucina non indicata</span>'}</div>
+  ${st.k==='open'?`<div class="hours"><b>${st.lead}</b> · ${st.slots}</div>`:'<div class="hours un">Orario non pubblicato: telefona prima</div>'}
+  ${g?`<div class="facts">${r.rating!=null?`<span><span class="star">★ ${r.rating.toFixed(1).replace('.',',')}</span> (${r.n.toLocaleString('it-IT')})</span>`:'<span>Nessun giudizio</span>'}
+  <span>${r.lvl==null?'Prezzo non indicato':`<b>${'€'.repeat(r.lvl)||'Gratis'}</b> ${esc(r.priceTxt)}`}</span></div>`:''}
+  ${r.addr?`<div class="addr">${esc(r.addr)}</div>`:''}
+  <div class="acts">${r.web?`<a class="site" href="${esc(r.web)}" target="_blank" rel="noopener">${r.webLabel}</a>`
+    :`<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Cerca il sito</a>`}
+  ${r.tel?`<a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}">Chiama</a>`:''}
+  <a href="${nav}" target="_blank" rel="noopener">Indicazioni</a>
+  <a href="${esc(maps)}" target="_blank" rel="noopener">${g?'Recensioni':'Google Maps'}</a></div></li>`}
+const press=(box,attr,val)=>document.querySelectorAll(`#${box} .chip`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));
+function controls(){
+  press('days','d',S.mode);press('meals','m',S.meal);press('sorts','s',S.sort);
+  $('meals').querySelector('[data-m=now]').hidden=!isToday();
+  $('date').value=iso(S.day);$('date').min=iso(new Date());
+  $('rad').value=RADII.indexOf(S.rad);$('radv').textContent=String(S.rad).replace('.',',')+' km';
+  $('rad').setAttribute('aria-valuetext',S.rad+' km');
+  const p=$('sorts').querySelector('[data-s=price]');
+  p.textContent='Prezzo'+(S.sort==='price'?(S.dir>0?' ↑':' ↓'):'');
+  $('kstate').textContent=S.key?`Chiave attiva. Chiamate fatte da questo dispositivo nel mese: ${calls()}.`:'Nessuna chiave salvata.';
+  $('kdel').hidden=!S.key;$('host').textContent=location.origin+'/*';
+  $('foot').innerHTML=S.src==='google'?'Dati dei locali: Google Maps. Ricerca indirizzi: © OpenStreetMap contributors.'
+    :'Dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.'}
+function draw(){
+  controls();
+  const ready=S.src!==null;
+  $('count').hidden=!ready;$('notes').innerHTML='';
+  if(!ready){$('list').innerHTML='';for(const i of ['more','unk','widen','cwrap'])$(i).hidden=true;return}
+  for(const r of S.all)r.st=state(r);
+  const open=S.all.filter(r=>r.st.k==='open'),unk=S.all.filter(r=>r.st.k==='unk'),pool=S.unk?[...open,...unk]:open;
+  const freq=new Map();pool.forEach(r=>r.cu.forEach(c=>freq.set(c,(freq.get(c)||0)+1)));
+  if(S.cuisine&&!freq.has(S.cuisine))S.cuisine=null;
+  $('cwrap').hidden=!freq.size;
+  const pos=$('cuisines').scrollLeft;
+  $('cuisines').innerHTML=[['',pool.length],...[...freq].sort((a,b)=>b[1]-a[1])].map(([c,n])=>
+    `<button class="chip" data-c="${esc(c)}" aria-pressed="${(S.cuisine||'')===c}">${esc(c)||'Tutte'} ${n}</button>`).join('');
+  $('cuisines').scrollLeft=pos;
+  const hit=r=>!S.cuisine||r.cu.includes(S.cuisine);
+  const A=ordered(open.filter(hit)),U=S.unk?ordered(unk.filter(hit)):[],L=[...A,...U];
+  const when=S.mode==='0'?'oggi':S.mode==='1'?'domani':S.day.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
+  const what=S.meal==='now'?'ora':when+({lunch:' a pranzo',dinner:' a cena'}[S.meal]||'');
+  $('count').textContent=`${A.length} ${A.length===1?'aperto':'aperti'} ${what} entro ${String(S.rad).replace('.',',')} km`;
+  const notes=[],hol=holiday(S.day),ahead=Math.round((S.day-midnight(new Date()))/864e5);
+  if(hol)notes.push(`È ${hol}: gli orari possono cambiare, conferma per telefono.`);
+  else if(S.src==='google'&&ahead>=7)notes.push('Data oltre 7 giorni: vale l’orario abituale, senza eventuali chiusure straordinarie.');
+  if(S.truncated)notes.push(S.widened?'Zona molto densa: Google limita i risultati, qualcuno può mancare. Riduci il raggio per vederli tutti.':'Google mostra i 60 locali più vicini: prezzo e giudizi ordinano solo questi.');
+  if(!L.length)notes.push(unk.length&&!S.unk?'Nessun orario confermato con questi filtri. Guarda anche i locali senza orario.':'Prova ad allargare il raggio o a cambiare fascia oraria.');
+  $('notes').innerHTML=notes.map(t=>`<p class="note">${esc(t)}</p>`).join('');
+  $('list').innerHTML=L.slice(0,S.shown).map(card).join('');
+  $('more').hidden=L.length<=S.shown;$('more').textContent=`Mostra altri (${L.length-S.shown})`;
+  $('unk').hidden=!unk.length;$('unk').textContent=S.unk?'Nascondi i locali senza orario':`Mostra anche ${unk.length} senza orario pubblicato`;
+  $('widen').hidden=!(S.truncated&&!S.widened)}
+
+/* ---------- ricerca ---------- */
+async function search(wide=false){
+  if(!S.origin)return;
+  const id=++run,o=S.origin,rad=S.rad;
+  if(!wide){S.src=null;S.all=[];S.shown=PAGE;draw()}
+  msg('Cerco i ristoranti…');$('widen').disabled=true;
+  try{
+    let list,tr=false,src;
+    if(S.key){({list,truncated:tr}=await fromGoogle(o,rad,wide));src='google'}
+    else{list=await fromOSM(o,rad);src='osm'}
+    if(id!==run)return;
+    if(src==='osm'&&S.sort!=='dist')S.sort='dist',S.dir=1;
+    list.forEach(r=>r.d=dist(o,r));
+    Object.assign(S,{all:list.filter(r=>r.d<=rad),src,truncated:tr,widened:wide});
+    msg('');draw();
+  }catch(e){if(id!==run)return;console.error(e);
+    msg(S.key?`Google non ha risposto: ${e.message}. Controlla la chiave in fondo alla pagina.`
+      :'Il servizio OpenStreetMap non risponde o è sovraccarico. Riprova tra un minuto o riduci il raggio.',true);controls()}
+  finally{$('widen').disabled=false}}
+function setOrigin(o){S.origin=o;$('alts').innerHTML='';$('origin').innerHTML=`Parto da: <b>${esc(o.label)}</b>`;search()}
+const NOM='https://nominatim.openstreetmap.org/';
+const place=x=>{const a=x.address||{},town=a.city||a.town||a.village||a.municipality||'';
+  return {lat:+x.lat,lon:+x.lon,label:x.display_name.split(', ').slice(0,3).join(', '),short:town,cc:a.country_code,state:a.state}};
+function locate(){
+  if(!navigator.geolocation)return msg('Questo browser non offre la posizione: scrivi una città.',true);
+  msg('Cerco la tua posizione…');
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const o={lat:p.coords.latitude,lon:p.coords.longitude,label:'la mia posizione'};
+    try{const a=place(await get(`${NOM}reverse?format=jsonv2&addressdetails=1&accept-language=it&zoom=16&lat=${o.lat.toFixed(4)}&lon=${o.lon.toFixed(4)}`,{},6000));
+      o.label=`la mia posizione (${a.short||a.label})`;o.short=a.short;o.cc=a.cc;o.state=a.state}catch{}
+    store.set('last',null);setOrigin(o);
+  },e=>msg(e.code===1?'Permesso di posizione negato: attivalo nelle impostazioni del browser o scrivi una città.':'Posizione non trovata: riprova o scrivi una città.',true),
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
+
+/* ---------- comandi ---------- */
+$('gps').onclick=locate;
+$('where').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').blur();msg('Cerco l’indirizzo…');
+  try{const r=(await get(`${NOM}search?format=jsonv2&addressdetails=1&accept-language=it&limit=4&q=${encodeURIComponent(q)}`,{},12000)).map(place);
+    if(!r.length)return msg('Luogo non trovato: prova ad aggiungere la provincia.',true);
+    const pick=o=>{store.set('last',o);setOrigin(o);
+      const seen=new Set([o.label]),rest=r.filter(x=>!seen.has(x.label)&&seen.add(x.label));
+      if(rest.length){$('alts').innerHTML='<span style="align-self:center;color:var(--muted)">Intendevi:</span>';
+        rest.forEach(x=>{const b=document.createElement('button');b.className='chip';b.style.whiteSpace='normal';b.textContent=x.label;b.onclick=()=>pick(x);$('alts').append(b)})}};
+    pick(r[0]);
+  }catch{msg('La ricerca indirizzi non risponde: riprova.',true)}};
+$('rad').oninput=()=>{S.rad=RADII[$('rad').value];$('radv').textContent=String(S.rad).replace('.',',')+' km'};
+$('rad').onchange=()=>{store.set('rad',S.rad);search()};
+const setDay=(d,m)=>{S.day=midnight(d);S.mode=m;if(m!=='0'&&S.meal==='now')S.meal='all';S.shown=PAGE;draw()};
+$('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b)setDay(midnight(new Date(),+b.dataset.d),b.dataset.d)};
+$('date').onchange=e=>{const v=e.target.value;if(!v)return controls();const [y,m,g]=v.split('-').map(Number),d=new Date(y,m-1,g);
+  if(d<midnight(new Date()))return controls();
+  setDay(d,iso(d)===iso(new Date())?'0':iso(d)===iso(midnight(new Date(),1))?'1':'x')};
+$('meals').onclick=e=>{const b=e.target.closest('[data-m]');if(b){S.meal=b.dataset.m;S.shown=PAGE;draw()}};
+$('sorts').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
+  if(s!=='dist'&&!S.key){$('cfg').open=true;$('cfg').scrollIntoView({block:'start'});return}
+  S.dir=s==='price'&&S.sort==='price'?-S.dir:1;S.sort=s;S.shown=PAGE;draw()};
+$('cuisines').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.cuisine=b.dataset.c||null;S.shown=PAGE;draw()}};
+$('more').onclick=()=>{S.shown+=PAGE;draw()};
+$('unk').onclick=()=>{S.unk=!S.unk;draw()};
+$('widen').onclick=()=>search(true);
+$('kform').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;S.key=k;store.set('key',k);$('key').value='';$('cfg').open=false;controls();search();scrollTo(0,0)};
+$('kdel').onclick=()=>{S.key='';store.set('key','');S.sort='dist';S.dir=1;controls();search()};
+
+/* ---------- avvio ---------- */
+if(!RADII.includes(S.rad))S.rad=5;
+setDay(new Date(),'0');
+const last=store.get('last',null);
+if(last)setOrigin(last);
+else navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!S.origin)locate()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
