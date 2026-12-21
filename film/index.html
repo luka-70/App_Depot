@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Film da vedere</title>
+<title>Film e serie</title>
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#5a6878;--line:#d8dfe7;--acc:#123f73;--accink:#fff;--gold:#f2c230;--goldink:#2b2100}
 @media(prefers-color-scheme:dark){:root{--bg:#0e151d;--card:#18222d;--ink:#e9eef4;--mut:#9aa9b9;--line:#2b3947;--acc:#8fbcf0;--accink:#0b1a2b}}
@@ -25,6 +25,9 @@ button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);fon
 .ctl label{font-size:.8rem;color:var(--mut)}
 .ctl select,#q{width:100%;display:block;font-size:1rem;color:var(--ink)}
 @media(min-width:700px){.ctl{grid-template-columns:repeat(3,1fr)}}
+.tipo{display:grid;grid-template-columns:1fr 1fr;margin:4px 0 10px}
+.tipo button{font-weight:600;border-radius:10px 0 0 10px}.tipo button+button{border-radius:0 10px 10px 0;border-left:0}
+.tipo button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
 #srv{padding-bottom:0}
 #stato{color:var(--mut);font-size:.88rem;margin:12px 0}
 .err{color:#b3261e}@media(prefers-color-scheme:dark){.err{color:#ff9d94}}
@@ -48,7 +51,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 </style>
 </head>
 <body>
-<header><div><h1>Film da vedere</h1><button id="cfg">Chiave</button></div></header>
+<header><div><h1>Film e serie</h1><button id="cfg">Chiave</button></div></header>
 <main>
 <form id="setup" hidden>
   <h2>Collega i dati</h2>
@@ -56,9 +59,10 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
   <label for="kt">Chiave TMDB</label>
   <input id="kt" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <p class="meta">Si ottiene da <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org, Impostazioni, API</a>.</p>
-  <button class="pri">Salva e carica i film</button>
+  <button class="pri">Salva e carica il catalogo</button>
 </form>
 <section id="app" hidden>
+  <div class="tipo" id="tipo" role="group" aria-label="Cosa cerchi"><button data-t="movie">Film</button><button data-t="tv">Serie TV</button></div>
   <input id="q" type="search" placeholder="Cerca un titolo" aria-label="Cerca un titolo">
   <div class="chips" id="srv" role="group" aria-label="Piattaforme"></div>
   <div class="chips" id="gen" role="group" aria-label="Generi"></div>
@@ -74,7 +78,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
   </div>
   <p id="stato" role="status"></p>
   <ol id="lista"></ol>
-  <button id="altri" hidden>Mostra altri film</button>
+  <button id="altri" hidden>Mostra altri titoli</button>
   <button id="agg">Aggiorna catalogo</button>
 </section>
 <footer>Disponibilità in Italia: dati JustWatch tramite TMDB; può differire da quella mostrata dalle piattaforme. Voti: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
@@ -93,6 +97,8 @@ const SERVIZI=[
   {k:"r",nome:"RaiPlay",re:/^rai\s*play$/i,sito:"raiplay.it"},
   {k:"p",nome:"Prime Video",re:/^(amazon )?prime video( with ads)?$/i,sito:"primevideo.com"},
   {k:"d",nome:"Disney+",re:/^disney\s*(plus|\+)$/i,sito:"disneyplus.com"}];
+let tipo=get("tipo")==="tv"?"tv":"movie";
+const cat=()=>tipo==="tv"?"cat2tv":"cat2", nome=()=>tipo==="tv"?"serie":"film";
 let srv=new Set(get("srv")||[]), film=[], generi=[], sel=new Set(), mostra=40, giro=0, avviso="", carico="";
 
 async function tmdb(p,par={},tent=0){
@@ -108,28 +114,29 @@ async function tmdb(p,par={},tent=0){
 async function pool(n,fn){await Promise.all(Array.from({length:n},fn))}
 
 async function carica(forza){
-  const io=++giro; avviso="";
-  const c=get("cat2");
+  const io=++giro, tp=tipo; avviso=""; carico="";
+  const c=get(cat());
   if(c&&!forza&&Date.now()-c.t<G){film=c.film;generi=c.generi;return prepara()}
   carico="Carico il catalogo…"; stato();
   try{
-    const [pr,ge]=await Promise.all([tmdb("/watch/providers/movie",{watch_region:"IT",language:"it-IT"}),tmdb("/genre/movie/list",{language:"it-IT"})]);
+    const [pr,ge]=await Promise.all([tmdb("/watch/providers/"+tp,{watch_region:"IT",language:"it-IT"}),tmdb(`/genre/${tp}/list`,{language:"it-IT"})]);
     const m=new Map(), manca=[]; let coda=[];
     const add=(k,r)=>r.results.forEach(x=>{
-      const f=m.get(x.id)||{id:x.id,t:x.title,o:x.original_title===x.title?"":x.original_title,y:+(x.release_date||"").slice(0,4)||0,g:x.genre_ids||[],p:x.poster_path,v:x.vote_average||0,n:x.vote_count||0,s:""};
+      const f=m.get(x.id)||{id:x.id,t:x.title||x.name,o:(x.original_title||x.original_name)===(x.title||x.name)?"":x.original_title||x.original_name,y:+(x.release_date||x.first_air_date||"").slice(0,4)||0,g:x.genre_ids||[],p:x.poster_path,v:x.vote_average||0,n:x.vote_count||0,s:""};
       if(!f.s.includes(k))f.s+=k; m.set(x.id,f)});
     await Promise.all(SERVIZI.map(async z=>{
       const ids=pr.results.filter(x=>z.re.test(x.provider_name.trim())).map(x=>x.provider_id);
       if(!ids.length)return manca.push(z.nome);
       const par={watch_region:"IT",with_watch_providers:ids.join("|"),language:"it-IT",sort_by:"vote_count.desc",include_adult:"false"};
-      const uno=await tmdb("/discover/movie",{...par,page:1}); add(z.k,uno);
+      const uno=await tmdb("/discover/"+tp,{...par,page:1}); add(z.k,uno);
       for(let q=2;q<=Math.min(uno.total_pages,500);q++)coda.push([z.k,{...par,page:q}]);
     }));
     if(manca.length===SERVIZI.length)throw Error("Le piattaforme non compaiono più nell’elenco di TMDB.");
-    if(manca.length)avviso="Non trovo su TMDB: "+manca.join(", ")+".";
-    await pool(8,async()=>{let x;while(io===giro&&(x=coda.shift())){add(x[0],await tmdb("/discover/movie",x[1]));carico=`Carico il catalogo… ${num(m.size)} film`;stato()}});
     if(io!==giro)return;
-    film=[...m.values()]; generi=ge.genres; try{localStorage.removeItem("frp_cat")}catch(e){} put("cat2",{t:Date.now(),film,generi});
+    if(manca.length)avviso="Non trovo su TMDB: "+manca.join(", ")+".";
+    await pool(8,async()=>{let x;while(io===giro&&(x=coda.shift())){const d=await tmdb("/discover/"+tp,x[1]);if(io!==giro)return;add(x[0],d);carico=`Carico il catalogo… ${num(m.size)} ${nome()}`;stato()}});
+    if(io!==giro)return;
+    film=[...m.values()]; generi=ge.genres; try{localStorage.removeItem("frp_cat")}catch(e){} put(cat(),{t:Date.now(),film,generi});
   }catch(e){
     if(io!==giro)return;
     avviso=e instanceof TypeError?"Connessione assente o servizio bloccato. Riprova.":e.message;
@@ -166,22 +173,25 @@ let ultimi=0;
 function stato(){
   const s=$("stato");
   s.className=avviso?"err":"";
-  s.textContent=[carico||(film.length?`${num(ultimi)} film su ${num(film.length)}`:""),avviso].filter(Boolean).join(" · ");
+  s.textContent=[carico||(film.length?`${num(ultimi)} ${nome()} su ${num(film.length)}`:""),avviso].filter(Boolean).join(" · ");
 }
 function disegna(){
   const l=elenco(), nomi=Object.fromEntries(generi.map(g=>[g.id,g.name])); ultimi=l.length;
   $("lista").innerHTML=l.slice(0,mostra).map(f=>{
     const b=f.n?`<span class="voto"><b>${dec(f.v)}</b> su 10, ${num(f.n)} voti</span>`:`<span class="voto">Senza voti</span>`;
-    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}<details data-id="${+f.id}"><summary>Trama</summary><p>Carico la trama…</p></details><div class="link">${SERVIZI.filter(z=>f.s.includes(z.k)).map(z=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:"+z.sito+" film "+f.t)}">Trova su ${z.nome}</a>`).join("")}<a target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun film con questi filtri. Prova ad abbassare i voti minimi o a togliere una piattaforma o un genere.</li>":"");
+    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}<details data-id="${+f.id}"><summary>Trama</summary><p>Carico la trama…</p></details><div class="link">${SERVIZI.filter(z=>f.s.includes(z.k)).map(z=>`<a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:"+z.sito+" "+f.t)}">Trova su ${z.nome}</a>`).join("")}<a target="_blank" rel="noopener" href="https://www.themoviedb.org/${tipo}/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun titolo con questi filtri. Prova ad abbassare i voti minimi o a togliere una piattaforma o un genere.</li>":"");
   $("altri").hidden=l.length<=mostra; stato();
 }
 $("lista").addEventListener("toggle",async e=>{
   const d=e.target; if(!d.open||d.dataset.ok)return; d.dataset.ok=1;
   const p=d.querySelector("p");
-  try{p.textContent=(await tmdb("/movie/"+d.dataset.id,{language:"it-IT"})).overview||"Trama in italiano non disponibile."}
+  try{p.textContent=(await tmdb(`/${tipo}/${d.dataset.id}`,{language:"it-IT"})).overview||"Trama in italiano non disponibile."}
   catch(x){p.textContent="Non riesco a caricare la trama. Chiudi e riapri per riprovare.";delete d.dataset.ok}
 },true);
 const daCapo=()=>{mostra=40;disegna()};
+const tipi=()=>document.querySelectorAll("#tipo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tipo));
+$("tipo").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.t===tipo)return;tipo=b.dataset.t;put("tipo",tipo);tipi();sel.clear();mostra=40;film=[];$("dec").value="";$("lista").innerHTML="";$("altri").hidden=true;carica(false)};
+tipi();
 $("srv").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.k;if(!k)srv.clear();else srv.has(k)?srv.delete(k):srv.add(k);put("srv",[...srv]);chips();daCapo()};
 $("gen").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=+b.dataset.g;if(!g)sel.clear();else sel.has(g)?sel.delete(g):sel.add(g);chips();daCapo()};
 ["ord","min","dec"].forEach(i=>$(i).onchange=daCapo); $("q").oninput=daCapo;
