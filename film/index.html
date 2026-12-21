@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Film su RaiPlay</title>
+<title>Film da vedere</title>
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#14202e;--mut:#5a6878;--line:#d8dfe7;--acc:#123f73;--accink:#fff;--gold:#f2c230;--goldink:#2b2100}
 @media(prefers-color-scheme:dark){:root{--bg:#0e151d;--card:#18222d;--ink:#e9eef4;--mut:#9aa9b9;--line:#2b3947;--acc:#8fbcf0;--accink:#0b1a2b}}
@@ -34,12 +34,10 @@ li img,.nop{width:84px;height:126px;border-radius:7px;background:var(--line);obj
 h2{font-size:1.05rem;line-height:1.25;margin:0 0 2px;overflow-wrap:anywhere}
 .meta{color:var(--mut);font-size:.85rem}
 .voto{display:inline-block;margin:7px 0;padding:2px 9px;border-radius:7px;font-size:.9rem;background:var(--gold);color:var(--goldink)}
-.voto.t{background:none;color:var(--mut);border:1px dashed var(--mut)}
 details{font-size:.9rem}summary{cursor:pointer;padding:6px 0;color:var(--mut)}details p{margin:2px 0 6px}
 .link{display:flex;gap:18px;flex-wrap:wrap}
 .link a{color:var(--acc);font-weight:600;font-size:.9rem;padding:9px 0}
 #altri{width:100%;margin:14px 0}
-#riord{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);box-shadow:0 4px 16px #0005;white-space:nowrap}
 #setup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:8px 0 14px}
 #setup h2{font-size:1.15rem}
 #setup input{width:100%;margin:4px 0 14px;background:var(--bg)}
@@ -49,17 +47,14 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 </style>
 </head>
 <body>
-<header><div><h1>Film su RaiPlay</h1><button id="cfg">Chiavi</button></div></header>
+<header><div><h1>Film da vedere</h1><button id="cfg">Chiave</button></div></header>
 <main>
 <form id="setup" hidden>
   <h2>Collega i dati</h2>
-  <p>Servono due chiavi gratuite. Restano solo in questo browser.</p>
-  <label for="kt">Chiave TMDB (elenco dei film)</label>
+  <p>Serve una chiave gratuita. Resta solo in questo browser.</p>
+  <label for="kt">Chiave TMDB</label>
   <input id="kt" autocomplete="off" autocapitalize="off" spellcheck="false" required>
   <p class="meta">Si ottiene da <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">themoviedb.org, Impostazioni, API</a>.</p>
-  <label for="ko">Chiave OMDb (voti IMDb)</label>
-  <input id="ko" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <p class="meta">Arriva via email da <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a>. Senza, vedi i voti TMDB.</p>
   <button class="pri">Salva e carica i film</button>
 </form>
 <section id="app" hidden>
@@ -71,7 +66,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
       <option value="new">Anno, dal più recente</option><option value="old">Anno, dal più vecchio</option><option value="az">Titolo, A-Z</option>
     </select></label>
     <label>Voti minimi<select id="min">
-      <option value="0">Qualsiasi</option><option value="100">100</option><option value="1000" selected>1.000</option><option value="10000">10.000</option><option value="50000">50.000</option>
+      <option value="0">Qualsiasi</option><option value="100" selected>100</option><option value="500">500</option><option value="1000">1.000</option><option value="5000">5.000</option>
     </select></label>
     <label>Periodo<select id="dec"><option value="">Tutti gli anni</option></select></label>
   </div>
@@ -80,8 +75,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
   <button id="altri" hidden>Mostra altri film</button>
   <button id="agg">Aggiorna catalogo</button>
 </section>
-<button id="riord" class="pri" hidden>Nuovi voti: riordina</button>
-<footer>Disponibilità su RaiPlay: dati JustWatch tramite TMDB; può differire dal sito RaiPlay. Voti IMDb tramite <a href="https://www.omdbapi.com/">OMDb API</a> (CC BY-NC 4.0). This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
+<footer>Disponibilità su RaiPlay: dati JustWatch tramite TMDB; può differire dal sito RaiPlay. Voti: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</footer>
 </main>
 <script>
 "use strict";
@@ -93,7 +87,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const attesa=ms=>new Promise(r=>setTimeout(r,ms));
 const num=n=>n.toLocaleString("it-IT"), dec=n=>n.toLocaleString("it-IT",{minimumFractionDigits:1,maximumFractionDigits:1});
 
-let film=[], generi=[], voti=get("voti")||{}, sel=new Set(), mostra=40, giro=0, avviso="", carico="";
+let film=[], generi=[], sel=new Set(), mostra=40, giro=0, avviso="", carico="";
 
 async function tmdb(p,par={},tent=0){
   const k=get("kt"), u=new URL(T+p), h={};
@@ -101,7 +95,7 @@ async function tmdb(p,par={},tent=0){
   if(k.includes("."))h.Authorization="Bearer "+k; else u.searchParams.set("api_key",k);
   const r=await fetch(u,{headers:h});
   if(r.status===429&&tent<4){await attesa(1500*(tent+1));return tmdb(p,par,tent+1)}
-  if(r.status===401)throw Error("La chiave TMDB non è valida. Controllala in “Chiavi”.");
+  if(r.status===401)throw Error("La chiave TMDB non è valida. Controllala in “Chiave”.");
   if(!r.ok)throw Error("TMDB non risponde (errore "+r.status+"). Riprova tra poco.");
   return r.json();
 }
@@ -110,7 +104,7 @@ async function pool(n,fn){await Promise.all(Array.from({length:n},fn))}
 async function carica(forza){
   const io=++giro; avviso="";
   const c=get("cat");
-  if(c&&!forza&&Date.now()-c.t<G){film=c.film;generi=c.generi;prepara();return cercaVoti(io)}
+  if(c&&!forza&&Date.now()-c.t<G){film=c.film;generi=c.generi;return prepara()}
   carico="Carico il catalogo…"; stato();
   try{
     const [pr,ge]=await Promise.all([tmdb("/watch/providers/movie",{watch_region:"IT",language:"it-IT"}),tmdb("/genre/movie/list",{language:"it-IT"})]);
@@ -128,41 +122,8 @@ async function carica(forza){
     avviso=e instanceof TypeError?"Connessione assente o servizio bloccato. Riprova.":e.message;
     if(c){film=c.film;generi=c.generi;avviso+=" Mostro l’ultimo elenco salvato."}
   }
-  carico=""; prepara(); if(film.length)cercaVoti(io);
+  carico=""; prepara();
 }
-
-const fresco=f=>{const r=voti[f.id];return r&&Date.now()-r.t<30*G};
-const imdb=f=>voti[f.id]?.v?voti[f.id]:null;
-
-async function cercaVoti(io){
-  const k=get("ko"); if(!k)return;
-  const presi=new Set(); let stop=false, falliti=0, nuovi=0;
-  const prossimo=()=>{const libero=f=>!presi.has(f.id)&&!fresco(f);return film.filter(passa).find(libero)||film.find(libero)};
-  film.sort((a,b)=>b.n*b.v-a.n*a.v);
-  await pool(4,async()=>{
-    let f; while(!stop&&io===giro&&(f=prossimo())){
-      presi.add(f.id);
-      try{
-        const id=voti[f.id]?.i||(await tmdb(`/movie/${f.id}/external_ids`)).imdb_id;
-        let rec={t:Date.now(),i:id||null};
-        if(id){
-          const j=await (await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(id)}&apikey=${encodeURIComponent(k)}`)).json();
-          if(j.Response==="False"){
-            if(/limit/i.test(j.Error)){avviso="Raggiunto il limite OMDb di oggi: i voti mancanti arrivano riaprendo l’app domani.";stop=true;break}
-            if(/api key/i.test(j.Error)){avviso="La chiave OMDb non è valida o non è ancora attivata (apri il link nell’email).";stop=true;break}
-          }
-          rec.v=parseFloat(j.imdbRating)||0; rec.n=parseInt(String(j.imdbVotes).replace(/\D/g,""))||0;
-        }
-        if(io!==giro)return;
-        voti[f.id]=rec; falliti=0;
-        if(++nuovi%20===0){put("voti",voti);arrivati()}
-      }catch(e){if(++falliti>6){avviso="Non riesco a leggere altri voti IMDb adesso.";stop=true}}
-    }
-  });
-  if(io!==giro)return;
-  put("voti",voti); arrivati();
-}
-function arrivati(){ if(scrollY<250){disegna()}else{$("riord").hidden=false;stato()} }
 
 function passa(f){
   const q=$("q").value.trim().toLowerCase(), d=+$("dec").value;
@@ -172,11 +133,8 @@ function passa(f){
 }
 function elenco(){
   const min=+$("min").value,o=$("ord").value;
-  const n=f=>imdb(f)?.n??f.n, v=f=>imdb(f)?.v??f.v;
-  // senza voto IMDb: in coda, ordinati per TMDB
-  const l=film.filter(f=>passa(f)&&(!imdb(f)||imdb(f).n>=min));
-  const c={voto:(a,b)=>!!imdb(b)-!!imdb(a)||(!imdb(a)&&(b.n>=50)-(a.n>=50))||v(b)-v(a)||n(b)-n(a),
-    voti:(a,b)=>!!imdb(b)-!!imdb(a)||n(b)-n(a),new:(a,b)=>b.y-a.y||v(b)-v(a),old:(a,b)=>(a.y||9999)-(b.y||9999)||v(b)-v(a),az:(a,b)=>a.t.localeCompare(b.t,"it")};
+  const l=film.filter(f=>passa(f)&&f.n>=min);
+  const c={voto:(a,b)=>b.v-a.v||b.n-a.n,voti:(a,b)=>b.n-a.n,new:(a,b)=>b.y-a.y||b.v-a.v,old:(a,b)=>(a.y||9999)-(b.y||9999)||b.v-a.v,az:(a,b)=>a.t.localeCompare(b.t,"it")};
   return l.sort(c[o]);
 }
 function prepara(){
@@ -190,27 +148,24 @@ function prepara(){
 function chips(){document.querySelectorAll("#gen button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g?sel.has(+b.dataset.g):!sel.size))}
 let ultimi=0;
 function stato(){
-  const s=$("stato"), con=film.filter(imdb).length;
+  const s=$("stato");
   s.className=avviso?"err":"";
-  s.textContent=[carico||(film.length?`${num(ultimi)} film su ${num(film.length)}`:""),!carico&&film.length&&get("ko")?`voto IMDb per ${num(con)}`:"",avviso].filter(Boolean).join(" · ");
+  s.textContent=[carico||(film.length?`${num(ultimi)} film su ${num(film.length)}`:""),avviso].filter(Boolean).join(" · ");
 }
 function disegna(){
-  $("riord").hidden=true;
   const l=elenco(), nomi=Object.fromEntries(generi.map(g=>[g.id,g.name])); ultimi=l.length;
   $("lista").innerHTML=l.slice(0,mostra).map(f=>{
-    const r=imdb(f), id=voti[f.id]?.i;
-    const b=r?`<span class="voto"><b>${dec(r.v)}</b> IMDb, ${num(r.n)} voti</span>`:f.n?`<span class="voto t">${dec(f.v)} TMDB, ${num(f.n)} voti</span>`:`<span class="voto t">Senza voti</span>`;
-    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}${f.d?`<details><summary>Trama</summary><p>${esc(f.d)}</p></details>`:""}<div class="link"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:raiplay.it film "+f.t)}">Trova su RaiPlay</a>${id?`<a target="_blank" rel="noopener" href="https://www.imdb.com/title/${encodeURIComponent(id)}/">IMDb</a>`:""}</div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun film con questi filtri. Prova ad abbassare i voti minimi o a togliere una categoria.</li>":"");
+    const b=f.n?`<span class="voto"><b>${dec(f.v)}</b> su 10, ${num(f.n)} voti</span>`:`<span class="voto">Senza voti</span>`;
+    return `<li>${f.p?`<img loading="lazy" alt="" src="https://image.tmdb.org/t/p/w185${esc(f.p)}">`:'<span class="nop"></span>'}<div><h2>${esc(f.t)}</h2><div class="meta">${[f.y||"",...f.g.map(x=>nomi[x]).filter(Boolean)].filter(Boolean).map(esc).join(" · ")}</div>${b}${f.d?`<details><summary>Trama</summary><p>${esc(f.d)}</p></details>`:""}<div class="link"><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent("site:raiplay.it film "+f.t)}">Trova su RaiPlay</a><a target="_blank" rel="noopener" href="https://www.themoviedb.org/movie/${+f.id}?language=it-IT">Scheda TMDB</a></div></div></li>`}).join("")||(film.length&&!carico?"<li style='display:block'>Nessun film con questi filtri. Prova ad abbassare i voti minimi o a togliere una categoria.</li>":"");
   $("altri").hidden=l.length<=mostra; stato();
 }
 const daCapo=()=>{mostra=40;disegna()};
 $("gen").onclick=e=>{const b=e.target.closest("button");if(!b)return;const g=+b.dataset.g;if(!g)sel.clear();else sel.has(g)?sel.delete(g):sel.add(g);chips();daCapo()};
 ["ord","min","dec"].forEach(i=>$(i).onchange=daCapo); $("q").oninput=daCapo;
 $("altri").onclick=()=>{mostra+=40;disegna()};
-$("riord").onclick=()=>{disegna();scrollTo(0,0)};
 $("agg").onclick=()=>{scrollTo(0,0);carica(true)};
-$("cfg").onclick=()=>{$("setup").hidden=!$("setup").hidden;$("kt").value=get("kt")||"";$("ko").value=get("ko")||""};
-$("setup").onsubmit=e=>{e.preventDefault();put("kt",$("kt").value.trim());put("ko",$("ko").value.trim());$("setup").hidden=true;$("app").hidden=false;carica(false)};
+$("cfg").onclick=()=>{$("setup").hidden=!$("setup").hidden;$("kt").value=get("kt")||""};
+$("setup").onsubmit=e=>{e.preventDefault();put("kt",$("kt").value.trim());$("setup").hidden=true;$("app").hidden=false;carica(false)};
 if(get("kt")){$("app").hidden=false;carica(false)}else $("setup").hidden=false;
 </script>
 </body>
