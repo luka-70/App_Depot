@@ -36,7 +36,7 @@ h2{font-size:1.05rem;line-height:1.25;margin:0 0 2px;overflow-wrap:anywhere}
 .meta{color:var(--mut);font-size:.85rem}
 .voto{display:inline-block;margin:7px 0;padding:2px 9px;border-radius:7px;font-size:.9rem;background:var(--gold);color:var(--goldink)}
 details{font-size:.9rem}summary{cursor:pointer;padding:6px 0;color:var(--mut)}details p{margin:2px 0 6px}
-.link{display:flex;gap:18px;flex-wrap:wrap}
+.link{display:flex;gap:0 18px;flex-wrap:wrap}
 .link a{color:var(--acc);font-weight:600;font-size:.9rem;padding:9px 0}
 #altri{width:100%;margin:14px 0}
 #setup{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:8px 0 14px}
@@ -153,14 +153,14 @@ function elenco(){
 }
 function prepara(){
   const usati=new Set(film.flatMap(f=>f.g));
-  $("gen").innerHTML=`<button data-g="" aria-pressed="true">Tutti i generi</button>`+generi.filter(g=>usati.has(g.id)).sort((a,b)=>a.name.localeCompare(b.name,"it")).map(g=>`<button data-g="${+g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("");
+  $("gen").innerHTML=`<button data-g="" aria-pressed="true">Tutti</button>`+generi.filter(g=>usati.has(g.id)).sort((a,b)=>a.name.localeCompare(b.name,"it")).map(g=>`<button data-g="${+g.id}" aria-pressed="false">${esc(g.name)}</button>`).join("");
   chips();
   const ds=[...new Set(film.filter(f=>f.y).map(f=>Math.floor(f.y/10)*10))].sort((a,b)=>b-a), prima=$("dec").value;
   $("dec").innerHTML='<option value="">Tutti gli anni</option>'+ds.map(d=>`<option value="${d}">${d}-${d+9}</option>`).join("");
   $("dec").value=prima; disegna();
 }
 function chips(){
-  $("srv").innerHTML=[{k:"",nome:"Tutte le piattaforme"},...SERVIZI].map(z=>`<button data-k="${z.k}" aria-pressed="${z.k?srv.has(z.k):!srv.size}">${z.nome}</button>`).join("");
+  $("srv").innerHTML=[{k:"",nome:"Tutte"},...SERVIZI].map(z=>`<button data-k="${z.k}" aria-pressed="${z.k?srv.has(z.k):!srv.size}">${z.nome}</button>`).join("");
   document.querySelectorAll("#gen button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.g?sel.has(+b.dataset.g):!sel.size))}
 let ultimi=0;
 function stato(){
