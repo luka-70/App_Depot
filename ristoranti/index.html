@@ -381,6 +381,17 @@ function setOrigin(o){S.origin=o;$('alts').innerHTML='';$('origin').innerHTML=`P
 const NOM='https://nominatim.openstreetmap.org/';
 const place=x=>{const a=x.address||{},town=a.city||a.town||a.village||a.municipality||'';
   return {lat:+x.lat,lon:+x.lon,label:x.display_name.split(', ').slice(0,3).join(', '),short:town,cc:a.country_code,state:a.state}};
+// ricerca indirizzi: se un servizio non risponde si passa al successivo
+const GEO=[
+  async q=>(await get(`${NOM}search?format=jsonv2&addressdetails=1&accept-language=it&limit=4&q=${q}`,{},8000)).map(place),
+  async q=>(await get(`https://photon.komoot.io/api/?limit=4&q=${q}`,{},8000)).features.map(f=>{const a=f.properties;
+    return {lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],label:[...new Set([a.name||[a.street,a.housenumber].filter(Boolean).join(' '),a.city,a.state,a.country].filter(Boolean))].join(', '),
+      short:a.city||a.name||'',cc:a.countrycode?.toLowerCase(),state:a.state}}),
+  async q=>((await get(`https://geocoding-api.open-meteo.com/v1/search?count=4&language=it&name=${q}`,{},8000)).results||[]).map(a=>(
+    {lat:a.latitude,lon:a.longitude,label:[...new Set([a.name,a.admin1,a.country].filter(Boolean))].join(', '),short:a.name,cc:a.country_code?.toLowerCase(),state:a.admin1}))];
+async function geocode(q){let err,ok=false;
+  for(const g of GEO)try{const r=await g(encodeURIComponent(q));ok=true;if(r.length)return r}catch(e){err=e}
+  if(!ok)throw err;return []}
 function locate(){
   if(!navigator.geolocation)return msg('Questo browser non offre la posizione: scrivi una città.',true);
   msg('Cerco la tua posizione…');
@@ -395,7 +406,7 @@ function locate(){
 /* ---------- comandi ---------- */
 $('gps').onclick=locate;
 $('where').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').blur();msg('Cerco l’indirizzo…');
-  try{const r=(await get(`${NOM}search?format=jsonv2&addressdetails=1&accept-language=it&limit=4&q=${encodeURIComponent(q)}`,{},12000)).map(place);
+  try{const r=await geocode(q);
     if(!r.length)return msg('Luogo non trovato: prova ad aggiungere la provincia.',true);
     const pick=o=>{store.set('last',o);setOrigin(o);
       const seen=new Set([o.label]),rest=r.filter(x=>!seen.has(x.label)&&seen.add(x.label));
