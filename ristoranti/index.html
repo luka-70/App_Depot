@@ -10,13 +10,13 @@
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --c:#2a7a3e; --on:#ffffff; --c-soft:#e0f0e3; --star:#9a6200; --warn:#9a5b00; --err:#b3261e;
+  --c:#1f4fd1; --on:#ffffff; --c-soft:#e4ebfb; --radius:#0060ff; --star:#9a6200; --warn:#9a5b00; --err:#b3261e;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#2b3947;
-  --c:#6fcf87; --on:#0c1a10; --c-soft:#1b3524; --star:#f2b33a; --warn:#f2b33a; --err:#ff8a80;
+  --c:#7d9cff; --on:#0b1220; --c-soft:#1c2a4a; --radius:#4d94ff; --star:#f2b33a; --warn:#f2b33a; --err:#ff8a80;
 }}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 [hidden]{display:none!important}
@@ -68,10 +68,14 @@ input[type=range]{width:100%;height:32px;accent-color:var(--c)}
 .acts a.site{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
 #bar{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;margin-top:18px}
 #views{flex:none;flex-wrap:nowrap}
-#map{height:min(68vh,620px);min-height:340px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--line);isolation:isolate;overflow:hidden}
-.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a7a3e;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px #0008;font:600 12px var(--body)}
-.pin.un{background:#6b7682}
-.me{width:18px;height:18px;border-radius:50%;background:#1f4fd1;border:3px solid #fff;box-shadow:0 0 0 2px #1f4fd1}
+#map,#gmap{height:46vh;min-height:320px;border:1px solid var(--line);border-radius:10px;background:var(--line);isolation:isolate;overflow:hidden}
+#gmap{height:68vh;margin-top:10px}
+.radius-row{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#radv{flex:none;min-width:64px;text-align:right}
+.hint{color:var(--muted);font-size:.9rem;margin-top:6px}
+.pin{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f2b33a;color:#16212c;border:1.5px solid #16212c;font:600 12px var(--body)}
+.pin.un{background:#c3ccd4}
+.me{width:24px;height:24px;border-radius:50%;background:var(--radius);border:3px solid #fff;box-shadow:0 0 0 2px var(--radius),0 2px 8px #0006}
 .leaflet-div-icon{background:none;border:0}
 .leaflet-container{font:inherit!important}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface)!important;color:var(--fg)!important}
@@ -105,8 +109,13 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
   </section>
 
   <section class="ctl">
-    <div class="lbl"><label for="rad">Raggio</label><b id="radv"></b></div>
-    <input type="range" id="rad" min="0" max="11" step="1">
+    <div class="lbl"><label for="rad">Raggio</label></div>
+    <div class="radius-row"><input type="range" id="rad" min="0.5" max="30" step="0.5"><b id="radv"></b></div>
+    <div id="map" role="application" aria-label="Mappa con il raggio di ricerca"></div>
+    <p class="hint" id="hint">Tocca la mappa o trascina il punto blu per spostare il centro.</p>
+    <p class="note" id="areanote" hidden></p>
+    <button class="btn wide" id="go" hidden></button>
+    <button class="btn alt wide" id="pick" hidden>Cambia zona sulla mappa</button>
   </section>
 
   <section class="ctl">
@@ -138,7 +147,7 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
     <div class="row scroll" id="cuisines"></div>
   </section>
 
-  <div id="msg" role="status">Scegli da dove partire: con il GPS o scrivendo una città.</div>
+  <div id="msg" role="status"></div>
   <div id="bar" hidden>
     <div id="count"></div>
     <div class="row" id="views">
@@ -147,7 +156,7 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
     </div>
   </div>
   <div id="notes"></div>
-  <div id="map" hidden></div>
+  <div id="gmap" hidden></div>
   <p class="note" id="mapnote" hidden></p>
   <ul id="list"></ul>
   <button class="btn alt wide" id="more" hidden>Mostra altri</button>
@@ -180,11 +189,10 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
 const $=i=>document.getElementById(i);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ristoranti.'+k))??d}catch{return d}},
   set(k,v){try{localStorage.setItem('ristoranti.'+k,JSON.stringify(v))}catch{}}};
-const RADII=[.5,1,2,3,4,5,7,10,15,20,25,30];
 const MEALS={lunch:[12*60+30,14*60],dinner:[19*60+30,21*60+30]};
 const PAGE=30;
 const S={origin:null,rad:store.get('rad',5),day:new Date(),mode:'0',meal:'all',sort:'dist',dir:1,cuisine:null,
-  unk:false,view:'list',L:[],shown:PAGE,all:[],src:null,truncated:false,widened:false,key:store.get('key','')};
+  unk:false,view:'list',L:[],frad:0,picking:false,dirty:false,shown:PAGE,all:[],src:null,truncated:false,widened:false,key:store.get('key','')};
 let run=0;
 
 /* ---------- utilità ---------- */
@@ -338,13 +346,19 @@ function card(r,i){
   ${r.tel?`<a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}">Chiama</a>`:''}
   <a href="${nav}" target="_blank" rel="noopener">Indicazioni</a>
   <a href="${esc(maps)}" target="_blank" rel="noopener">${g?'Recensioni':'Google Maps'}</a></div></li>`}
+const kmTxt=()=>String(S.rad).replace('.',',')+' km';
 const press=(box,attr,val)=>document.querySelectorAll(`#${box} .chip`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));
 function controls(){
   press('days','d',S.mode);press('meals','m',S.meal);press('sorts','s',S.sort);
   $('meals').querySelector('[data-m=now]').hidden=!isToday();
   $('date').value=iso(S.day);$('date').min=iso(new Date());
-  $('rad').value=RADII.indexOf(S.rad);$('radv').textContent=String(S.rad).replace('.',',')+' km';
-  $('rad').setAttribute('aria-valuetext',S.rad+' km');
+  $('rad').value=S.rad;$('radv').textContent=kmTxt();$('rad').setAttribute('aria-valuetext',kmTxt());
+  // con i dati Google zona e risultati si alternano: le condizioni SEE non ammettono schede Places accanto a una mappa
+  const zone=S.src!=='google'||S.picking;
+  for(const i of ['map','hint'])$(i).hidden=!zone;
+  $('pick').hidden=zone;
+  $('go').hidden=!(S.key&&S.picking);$('go').textContent=S.dirty?'Cerca in questa zona':'Torna ai risultati';
+  $('views').hidden=S.src!=='google';
   const p=$('sorts').querySelector('[data-s=price]');
   p.textContent='Prezzo'+(S.sort==='price'?(S.dir>0?' ↑':' ↓'):'');
   $('kstate').textContent=S.key?`Chiave attiva. Chiamate fatte da questo dispositivo nel mese: ${calls()}.`:'Nessuna chiave salvata.';
@@ -353,11 +367,11 @@ function controls(){
     :'Dati: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.'}
 function draw(){
   controls();
-  const ready=S.src!==null;
+  const ready=S.src!==null&&!(S.src==='google'&&S.picking);
   $('bar').hidden=!ready;$('notes').innerHTML='';
-  if(!ready){$('list').innerHTML='';for(const i of ['more','unk','widen','cwrap','map','mapnote'])$(i).hidden=true;return}
-  for(const r of S.all)r.st=state(r);
-  const open=S.all.filter(r=>r.st.k==='open'),unk=S.all.filter(r=>r.st.k==='unk'),pool=S.unk?[...open,...unk]:open;
+  if(!ready){$('list').innerHTML='';for(const i of ['more','unk','widen','cwrap','gmap','mapnote'])$(i).hidden=true;if(leafMap)drawPins([]);return}
+  const near=S.all.filter(r=>r.d<=S.rad);for(const r of near)r.st=state(r);
+  const open=near.filter(r=>r.st.k==='open'),unk=near.filter(r=>r.st.k==='unk'),pool=S.unk?[...open,...unk]:open;
   const freq=new Map();pool.forEach(r=>r.cu.forEach(c=>freq.set(c,(freq.get(c)||0)+1)));
   if(S.cuisine&&!freq.has(S.cuisine))S.cuisine=null;
   $('cwrap').hidden=!freq.size;
@@ -369,7 +383,7 @@ function draw(){
   const A=ordered(open.filter(hit)),U=S.unk?ordered(unk.filter(hit)):[],L=[...A,...U];
   const when=S.mode==='0'?'oggi':S.mode==='1'?'domani':S.day.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'});
   const what=S.meal==='now'?'ora':when+({lunch:' a pranzo',dinner:' a cena'}[S.meal]||'');
-  $('count').textContent=`${A.length} ${A.length===1?'aperto':'aperti'} ${what} entro ${String(S.rad).replace('.',',')} km`;
+  $('count').textContent=`${A.length} ${A.length===1?'aperto':'aperti'} ${what} entro ${kmTxt()}`;
   const notes=[],hol=holiday(S.day),ahead=Math.round((S.day-midnight(new Date()))/864e5);
   if(hol)notes.push(`È ${hol}: gli orari possono cambiare, conferma per telefono.`);
   else if(S.src==='google'&&ahead>=7)notes.push('Data oltre 7 giorni: vale l’orario abituale, senza eventuali chiusure straordinarie.');
@@ -377,77 +391,80 @@ function draw(){
   if(!L.length)notes.push(unk.length&&!S.unk?'Nessun orario confermato con questi filtri. Guarda anche i locali senza orario.':'Prova ad allargare il raggio o a cambiare fascia oraria.');
   $('notes').innerHTML=notes.map(t=>`<p class="note">${esc(t)}</p>`).join('');
   S.L=L;press('views','v',S.view);
-  const m=S.view==='map';$('list').hidden=m;$('map').hidden=!m;$('mapnote').hidden=true;
+  const m=S.src==='google'&&S.view==='map';$('list').hidden=m;$('gmap').hidden=!m;$('mapnote').hidden=true;
   $('list').innerHTML=L.slice(0,S.shown).map(card).join('');
-  if(m)drawMap();
+  if(m)drawGoogle();else if(S.src==='osm')drawPins(L);
   $('more').hidden=m||L.length<=S.shown;$('more').textContent=`Mostra altri (${L.length-S.shown})`;
   $('unk').hidden=!unk.length;$('unk').textContent=S.unk?'Nascondi i locali senza orario':`Mostra anche ${unk.length} senza orario pubblicato`;
   $('widen').hidden=!(S.truncated&&!S.widened)}
 
-/* ---------- mappa ---------- */
-// OpenStreetMap: mappa Leaflet con scheda del locale.
-// Google: le condizioni d'uso SEE vietano di mostrare nomi, prezzi o giudizi di Places insieme a una mappa.
-// Sulla mappa Google vanno quindi solo i numeri; il tocco riporta alla scheda nella lista.
+/* ---------- mappa della zona (Leaflet): raggio, centro e, con OpenStreetMap, i locali ---------- */
 const MAXPIN=300;
 const js=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('mappa non caricata'));document.head.append(e)});
-let leaf,gmap,M=null,focus=null,mapRun=0;
-const loadLeaflet=()=>leaf??=(()=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
-  const css=new Promise(ok=>{c.onload=c.onerror=ok});document.head.append(c);
-  return Promise.all([js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'),css]).catch(e=>{leaf=null;throw e})})();
-const loadGoogle=()=>gmap??=new Promise((ok,no)=>{window.ristoMapReady=ok;
-  window.gm_authFailure=()=>{noteMap('Google non autorizza la mappa: abilita «Maps JavaScript API» per la tua chiave. La lista funziona comunque.')};
-  js(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(S.key)}&v=weekly&language=it&loading=async&callback=ristoMapReady`).catch(e=>{gmap=null;no(e)})});
-function noteMap(t){$('mapnote').textContent=t;$('mapnote').hidden=!t}
-function toCard(i){S.view='list';S.shown=Math.max(S.shown,i+1);draw();const e=$('r'+i);if(!e)return;e.classList.add('hit');e.scrollIntoView({block:'center'});setTimeout(()=>e.classList.remove('hit'),2500)}
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let leafMap,circle,center,pins,pinOf=new Map(),popupShut=0;
+async function startMap(){
+  const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+  const ready=new Promise(ok=>{c.onload=c.onerror=ok});document.head.append(c);
+  try{await Promise.all([js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'),ready])}
+  catch{$('areanote').textContent='La mappa non si carica: controlla la connessione e ricarica la pagina.';$('areanote').hidden=false;return}
+  const L=window.L,o=S.origin,E='https://server.arcgisonline.com/ArcGIS/rest/services/';
+  const t=(n,x)=>L.tileLayer(`${E}${n}/MapServer/tile/{z}/{y}/{x}`,{maxZoom:19,attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap',...x}).addTo(m);
+  const m=L.map('map',{zoomSnap:.5}).setView([o.lat,o.lon],12);
+  if(matchMedia('(prefers-color-scheme:dark)').matches){t('Canvas/World_Dark_Gray_Base',{maxNativeZoom:16});t('Canvas/World_Dark_Gray_Reference',{maxNativeZoom:16,attribution:''})}
+  else t('World_Street_Map');
+  circle=L.circle([o.lat,o.lon],{radius:S.rad*1000,color:css('--radius'),weight:4,opacity:.95,dashArray:'10 6',fillColor:css('--radius'),fillOpacity:.1,interactive:false}).addTo(m);
+  center=L.marker([o.lat,o.lon],{draggable:true,title:'Centro della ricerca',zIndexOffset:1000,icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[24,24]})}).addTo(m);
+  pins=L.layerGroup().addTo(m);
+  center.on('drag',()=>circle.setLatLng(center.getLatLng()));
+  center.on('dragend',()=>movePoint(center.getLatLng()));
+  m.on('popupclose',()=>popupShut=Date.now());
+  m.on('click',e=>{if(Date.now()-popupShut>400)movePoint(e.latlng)}); // il tocco che chiude una scheda non sposta il centro
+  leafMap=m;fit();if(S.src==='osm')drawPins(S.L)}
+function fit(){if(leafMap&&!$('map').hidden){leafMap.invalidateSize();leafMap.fitBounds(circle.getBounds(),{padding:[12,12]})}}
+function drawArea(){if(!leafMap)return;const c=[S.origin.lat,S.origin.lon];circle.setLatLng(c).setRadius(S.rad*1000);center.setLatLng(c)}
+function drawPins(list){
+  if(!leafMap)return;const L=window.L;pins.clearLayers();pinOf=new Map();
+  list.slice(0,MAXPIN).forEach((r,i)=>pinOf.set(i,L.marker([r.lat,r.lon],{title:r.name,alt:r.name,zIndexOffset:-i,
+    icon:L.divIcon({className:'',html:`<div class="pin${r.st.k==='open'?'':' un'}">${i+1}</div>`,iconSize:[28,28]})}).bindPopup(()=>popup(r,i),{maxWidth:270}).addTo(pins)));
+  $('areanote').hidden=list.length<=MAXPIN;$('areanote').textContent=`Sulla mappa ci sono i primi ${MAXPIN} locali: riduci il raggio per vedere gli altri.`}
 function popup(r,i){const st=r.st;
   return `<h3>${i+1}. ${esc(r.name)}</h3><div class="cuis">${r.cu.map(c=>`<span>${esc(c)}</span>`).join('')||'<span class="no">Cucina non indicata</span>'}</div>
   <div>${st.k==='open'?`<b>${st.lead}</b> · ${st.slots}`:'Orario non pubblicato'}</div><div>${km(r.d)} dalla partenza</div>
   <div class="acts">${r.web?`<a class="site" href="${esc(r.web)}" target="_blank" rel="noopener">${r.webLabel}</a>`:''}
   <a href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}" target="_blank" rel="noopener">Indicazioni</a><a href="#r${i}" data-card="${i}">Scheda</a></div>`}
-function newMap(kind){if(M?.kind===kind)return M;if(M?.kind==='osm')M.map.remove();
-  $('map').replaceChildren();const el=document.createElement('div');el.style.height='100%';$('map').append(el);
-  const c=[S.origin.lat,S.origin.lon];M={kind,pins:[]};
-  if(kind==='osm'){
-    const L=window.L,E='https://server.arcgisonline.com/ArcGIS/rest/services/',t=(n,o)=>L.tileLayer(`${E}${n}/MapServer/tile/{z}/{y}/{x}`,{maxZoom:19,attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap',...o});
-    M.map=L.map(el).setView(c,13);
-    if(matchMedia('(prefers-color-scheme:dark)').matches){t('Canvas/World_Dark_Gray_Base',{maxNativeZoom:16}).addTo(M.map);t('Canvas/World_Dark_Gray_Reference',{maxNativeZoom:16,attribution:''}).addTo(M.map)}
-    else t('World_Street_Map').addTo(M.map);
-    M.layer=L.layerGroup().addTo(M.map);
-  }else M.map=new google.maps.Map(el,{center:{lat:c[0],lng:c[1]},zoom:13,streetViewControl:false,mapTypeControl:false,gestureHandling:'greedy',clickableIcons:false});
-  return M}
-async function drawMap(){
-  const id=++mapRun,kind=S.src,all=S.L,o=S.origin,f=focus;focus=null;
-  try{await(kind==='google'?loadGoogle():loadLeaflet())}catch{if(id===mapRun)noteMap('La mappa non si carica: controlla la connessione e riprova.');return}
-  if(id!==mapRun||S.view!=='map'||S.src!==kind)return;
-  const m=newMap(kind),key=[o.lat,o.lon,S.rad].join();
-  const list=all.map((r,i)=>[r,i]).filter(([,i])=>i<MAXPIN||i===f);
-  if(kind==='osm'){
-    const L=window.L;m.map.invalidateSize();m.layer.clearLayers();
-    const area=L.circle([o.lat,o.lon],{radius:S.rad*1000,color:'#2a7a3e',weight:2,fillOpacity:.05,interactive:false}).addTo(m.layer);
-    L.marker([o.lat,o.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),title:'Partenza',interactive:false}).addTo(m.layer);
-    let hit;
-    for(const [r,i] of list){const k=L.marker([r.lat,r.lon],{title:r.name,alt:r.name,zIndexOffset:-i,
-        icon:L.divIcon({className:'',html:`<div class="pin${r.st.k==='open'?'':' un'}">${i+1}</div>`,iconSize:[30,30]})}).bindPopup(()=>popup(r,i),{maxWidth:270}).addTo(m.layer);if(i===f)hit=k}
-    if(hit){m.map.setView(hit.getLatLng(),16,{animate:false});hit.openPopup();m.key=key}
-    else if(m.key!==key){m.map.fitBounds(area.getBounds(),{animate:false});m.key=key}
-  }else{
-    const G=google.maps;m.pins.forEach(p=>p.setMap(null));
-    const area=new G.Circle({map:m.map,center:{lat:o.lat,lng:o.lon},radius:S.rad*1000,strokeColor:'#2a7a3e',strokeWeight:2,fillOpacity:.04,clickable:false});
-    const dot=c=>({path:G.SymbolPath.CIRCLE,scale:c==='#1f4fd1'?8:14,fillColor:c,fillOpacity:1,strokeColor:'#fff',strokeWeight:2});
-    m.pins=[area,new G.Marker({map:m.map,position:{lat:o.lat,lng:o.lon},icon:dot('#1f4fd1'),title:'Partenza',clickable:false})];
-    for(const [r,i] of list){const k=new G.Marker({map:m.map,position:{lat:r.lat,lng:r.lon},icon:dot(i===f?'#d4141c':r.st.k==='open'?'#2a7a3e':'#6b7682'),
-      label:{text:String(i+1),color:'#fff',fontSize:'12px',fontWeight:'600'},title:'Locale '+(i+1),zIndex:i===f?9999:MAXPIN-i});
-      k.addListener('click',()=>toCard(i));m.pins.push(k)}
-    if(f!=null&&all[f]){m.map.setCenter({lat:all[f].lat,lng:all[f].lon});m.map.setZoom(16);m.key=key}
-    else if(m.key!==key){m.map.fitBounds(area.getBounds());m.key=key}
-  }
-  noteMap([kind==='google'?'Tocca un numero per aprire la scheda: Google non consente di mostrare nomi e giudizi sulla mappa.':'',
-    all.length>MAXPIN?`Sulla mappa ci sono i primi ${MAXPIN} locali: riduci il raggio per vedere gli altri.`:''].filter(Boolean).join(' '))}
+function toCard(i){S.view='list';S.shown=Math.max(S.shown,i+1);draw();const e=$('r'+i);if(!e)return;e.classList.add('hit');e.scrollIntoView({block:'center'});setTimeout(()=>e.classList.remove('hit'),2500)}
+
+/* ---------- mappa dei risultati Google ---------- */
+// Le condizioni SEE vietano di mostrare nomi, prezzi o giudizi di Places con una mappa: qui solo numeri, il tocco apre la scheda nella lista.
+let gmap,G1=null,focus=null,mapRun=0;
+const loadGoogle=()=>gmap??=new Promise((ok,no)=>{window.ristoMapReady=ok;
+  window.gm_authFailure=()=>{noteMap('Google non autorizza la mappa: abilita «Maps JavaScript API» per la tua chiave. La lista funziona comunque.')};
+  js(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(S.key)}&v=weekly&language=it&loading=async&callback=ristoMapReady`).catch(e=>{gmap=null;no(e)})});
+function noteMap(t){$('mapnote').textContent=t;$('mapnote').hidden=!t}
+async function drawGoogle(){
+  const id=++mapRun,all=S.L,o=S.origin,f=focus;focus=null;
+  try{await loadGoogle()}catch{if(id===mapRun)noteMap('La mappa non si carica: controlla la connessione e riprova.');return}
+  if(id!==mapRun||S.view!=='map'||S.src!=='google'||S.picking)return;
+  const G=google.maps,key=[o.lat,o.lon,S.rad].join(),blue='#0060ff';
+  G1??={pins:[],map:new G.Map($('gmap'),{center:{lat:o.lat,lng:o.lon},zoom:13,streetViewControl:false,mapTypeControl:false,gestureHandling:'greedy',clickableIcons:false})};
+  G1.pins.forEach(p=>p.setMap(null));
+  const area=new G.Circle({map:G1.map,center:{lat:o.lat,lng:o.lon},radius:S.rad*1000,strokeColor:blue,strokeWeight:3,fillColor:blue,fillOpacity:.08,clickable:false});
+  const dot=(c,n)=>({path:G.SymbolPath.CIRCLE,scale:n,fillColor:c,fillOpacity:1,strokeColor:c===blue?'#fff':'#16212c',strokeWeight:2});
+  G1.pins=[area,new G.Marker({map:G1.map,position:{lat:o.lat,lng:o.lon},icon:dot(blue,9),title:'Partenza',clickable:false})];
+  all.forEach((r,i)=>{if(i>=MAXPIN&&i!==f)return;
+    const k=new G.Marker({map:G1.map,position:{lat:r.lat,lng:r.lon},icon:dot(i===f?'#ff7d5c':r.st.k==='open'?'#f2b33a':'#c3ccd4',14),
+      label:{text:String(i+1),color:'#16212c',fontSize:'12px',fontWeight:'600'},title:'Locale '+(i+1),zIndex:i===f?9999:MAXPIN-i});
+    k.addListener('click',()=>toCard(i));G1.pins.push(k)});
+  if(f!=null&&all[f]){G1.map.setCenter({lat:all[f].lat,lng:all[f].lon});G1.map.setZoom(16);G1.key=key}
+  else if(G1.key!==key){G1.map.fitBounds(area.getBounds());G1.key=key}
+  noteMap('Tocca un numero per aprire la scheda: Google non consente di mostrare nomi e giudizi sulla mappa.')}
 
 /* ---------- ricerca ---------- */
 async function search(wide=false){
   if(!S.origin)return;
   const id=++run,o=S.origin,rad=S.rad;
+  clearTimeout(timer);S.dirty=false;S.picking=false;
   if(!wide){S.src=null;S.all=[];S.shown=PAGE;draw()}
   msg('Cerco i ristoranti…');$('widen').disabled=true;
   try{
@@ -457,34 +474,46 @@ async function search(wide=false){
     if(id!==run)return;
     if(src==='osm'&&S.sort!=='dist')S.sort='dist',S.dir=1;
     list.forEach(r=>r.d=dist(o,r));
-    Object.assign(S,{all:list.filter(r=>r.d<=rad),src,truncated:tr,widened:wide});
+    Object.assign(S,{all:list.filter(r=>r.d<=rad),frad:rad,src,truncated:tr,widened:wide});
     msg('');draw();
   }catch(e){if(id!==run)return;console.error(e);
     msg(S.key?`Google non ha risposto: ${e.message}. Controlla la chiave in fondo alla pagina.`
       :'Il servizio OpenStreetMap non risponde o è sovraccarico. Riprova tra un minuto o riduci il raggio.',true);controls()}
   finally{$('widen').disabled=false}}
-function setOrigin(o){S.origin=o;$('alts').innerHTML='';$('origin').innerHTML=`Parto da: <b>${esc(o.label)}</b>`;search()}
+let timer;
+const label=()=>{$('origin').innerHTML=`Parto da: <b>${esc(S.origin.label)}</b>`};
+// zona cambiata sulla mappa: OpenStreetMap cerca da solo, con Google si conferma col pulsante per non sprecare chiamate
+function later(){clearTimeout(timer);run++;S.src=null;S.all=[];S.dirty=true;
+  if(S.key){S.picking=true;msg('');draw()}else{msg('Cerco i ristoranti…');draw();timer=setTimeout(search,700)}}
+function setOrigin(o,go=true){S.origin=o;$('alts').innerHTML='';label();drawArea();fit();if(go)search()}
+async function movePoint(p){
+  const o={lat:+p.lat.toFixed(5),lon:+p.lng.toFixed(5),label:'punto scelto sulla mappa',cc:S.origin.cc,state:S.origin.state};
+  setOrigin(o,false);later();store.set('last',o);
+  const a=await reverse(o);if(a&&S.origin===o){o.label='vicino a '+(a.short||a.label);o.short=a.short;o.cc=a.cc;o.state=a.state;label();store.set('last',o)}}
 const NOM='https://nominatim.openstreetmap.org/';
 const place=x=>{const a=x.address||{},town=a.city||a.town||a.village||a.municipality||'';
   return {lat:+x.lat,lon:+x.lon,label:x.display_name.split(', ').slice(0,3).join(', '),short:town,cc:a.country_code,state:a.state}};
 // ricerca indirizzi: se un servizio non risponde si passa al successivo
 const GEO=[
   async q=>(await get(`${NOM}search?format=jsonv2&addressdetails=1&accept-language=it&limit=4&q=${q}`,{},8000)).map(place),
-  async q=>(await get(`https://photon.komoot.io/api/?limit=4&q=${q}`,{},8000)).features.map(f=>{const a=f.properties;
-    return {lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],label:[...new Set([a.name||[a.street,a.housenumber].filter(Boolean).join(' '),a.city,a.state,a.country].filter(Boolean))].join(', '),
-      short:a.city||a.name||'',cc:a.countrycode?.toLowerCase(),state:a.state}}),
+  async q=>(await get(`https://photon.komoot.io/api/?limit=4&q=${q}`,{},8000)).features.map(photon),
   async q=>((await get(`https://geocoding-api.open-meteo.com/v1/search?count=4&language=it&name=${q}`,{},8000)).results||[]).map(a=>(
     {lat:a.latitude,lon:a.longitude,label:[...new Set([a.name,a.admin1,a.country].filter(Boolean))].join(', '),short:a.name,cc:a.country_code?.toLowerCase(),state:a.admin1}))];
 async function geocode(q){let err,ok=false;
   for(const g of GEO)try{const r=await g(encodeURIComponent(q));ok=true;if(r.length)return r}catch(e){err=e}
   if(!ok)throw err;return []}
+const photon=f=>{const a=f.properties;
+  return {lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],label:[...new Set([a.name||[a.street,a.housenumber].filter(Boolean).join(' '),a.city,a.state,a.country].filter(Boolean))].join(', '),
+    short:a.city||a.name||'',cc:a.countrycode?.toLowerCase(),state:a.state}};
+async function reverse(o){const la=o.lat.toFixed(4),lo=o.lon.toFixed(4);
+  try{return place(await get(`${NOM}reverse?format=jsonv2&addressdetails=1&accept-language=it&zoom=16&lat=${la}&lon=${lo}`,{},6000))}catch{}
+  try{const f=(await get(`https://photon.komoot.io/reverse?lat=${la}&lon=${lo}`,{},6000)).features[0];return f?photon(f):null}catch{return null}}
 function locate(){
   if(!navigator.geolocation)return msg('Questo browser non offre la posizione: scrivi una città.',true);
   msg('Cerco la tua posizione…');
   navigator.geolocation.getCurrentPosition(async p=>{
     const o={lat:p.coords.latitude,lon:p.coords.longitude,label:'la mia posizione'};
-    try{const a=place(await get(`${NOM}reverse?format=jsonv2&addressdetails=1&accept-language=it&zoom=16&lat=${o.lat.toFixed(4)}&lon=${o.lon.toFixed(4)}`,{},6000));
-      o.label=`la mia posizione (${a.short||a.label})`;o.short=a.short;o.cc=a.cc;o.state=a.state}catch{}
+    const a=await reverse(o);if(a){o.label=`la mia posizione (${a.short||a.label})`;o.short=a.short;o.cc=a.cc;o.state=a.state}
     store.set('last',null);setOrigin(o);
   },e=>msg(e.code===1?'Permesso di posizione negato: attivalo nelle impostazioni del browser o scrivi una città.':'Posizione non trovata: riprova o scrivi una città.',true),
   {enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
@@ -500,8 +529,13 @@ $('where').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(
         rest.forEach(x=>{const b=document.createElement('button');b.className='chip';b.style.whiteSpace='normal';b.textContent=x.label;b.onclick=()=>pick(x);$('alts').append(b)})}};
     pick(r[0]);
   }catch{msg('La ricerca indirizzi non risponde: riprova.',true)}};
-$('rad').oninput=()=>{S.rad=RADII[$('rad').value];$('radv').textContent=String(S.rad).replace('.',',')+' km'};
-$('rad').onchange=()=>{store.set('rad',S.rad);search()};
+$('rad').oninput=()=>{S.rad=+$('rad').value;$('radv').textContent=kmTxt();
+  if(S.src==='google'&&!S.picking){S.picking=true;draw();fit()}
+  circle?.setRadius(S.rad*1000)};
+$('rad').onchange=()=>{store.set('rad',S.rad);fit();
+  if(S.src&&S.rad<=S.frad){S.shown=PAGE;draw()}else later()}; // raggio più piccolo: i dati ci sono già
+$('pick').onclick=()=>{S.picking=true;draw();drawArea();fit()};
+$('go').onclick=()=>{if(S.dirty||!S.src)search();else{S.picking=false;draw()}};
 const setDay=(d,m)=>{S.day=midnight(d);S.mode=m;if(m!=='0'&&S.meal==='now')S.meal='all';S.shown=PAGE;draw()};
 $('days').onclick=e=>{const b=e.target.closest('[data-d]');if(b)setDay(midnight(new Date(),+b.dataset.d),b.dataset.d)};
 $('date').onchange=e=>{const v=e.target.value;if(!v)return controls();const [y,m,g]=v.split('-').map(Number),d=new Date(y,m-1,g);
@@ -513,20 +547,25 @@ $('sorts').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s
   S.dir=s==='price'&&S.sort==='price'?-S.dir:1;S.sort=s;S.shown=PAGE;draw()};
 $('cuisines').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.cuisine=b.dataset.c||null;S.shown=PAGE;draw()}};
 $('views').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.view=b.dataset.v;draw()}};
-$('list').onclick=e=>{const a=e.target.closest('[data-map]');if(!a)return;e.preventDefault();focus=+a.dataset.map;S.view='map';draw();$('bar').scrollIntoView({block:'start'})};
+$('list').onclick=e=>{const a=e.target.closest('[data-map]');if(!a)return;e.preventDefault();const i=+a.dataset.map;
+  if(S.src==='google'){focus=i;S.view='map';draw();$('bar').scrollIntoView({block:'start'});return}
+  $('map').scrollIntoView({block:'center'});const k=pinOf.get(i);if(k&&leafMap){leafMap.setView(k.getLatLng(),16,{animate:false});k.openPopup()}};
 $('map').onclick=e=>{const a=e.target.closest('[data-card]');if(a){e.preventDefault();toCard(+a.dataset.card)}};
 $('more').onclick=()=>{S.shown+=PAGE;draw()};
 $('unk').onclick=()=>{S.unk=!S.unk;draw()};
 $('widen').onclick=()=>search(true);
 $('kform').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;S.key=k;store.set('key',k);$('key').value='';$('cfg').open=false;if(gmap)return location.reload();controls();search();scrollTo(0,0)};
-$('kdel').onclick=()=>{S.key='';store.set('key','');S.sort='dist';S.dir=1;controls();search()};
+$('kdel').onclick=()=>{S.key='';S.picking=false;store.set('key','');S.sort='dist';S.dir=1;controls();search()};
 
 /* ---------- avvio ---------- */
-if(!RADII.includes(S.rad))S.rad=5;
-setDay(new Date(),'0');
+if(!(S.rad>=.5&&S.rad<=30))S.rad=5;
 const last=store.get('last',null);
-if(last)setOrigin(last);
-else navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!S.origin)locate()}).catch(()=>{});
+S.origin=last||{lat:41.9632,lon:12.7964,label:'Tivoli, Lazio, Italia',short:'Tivoli',cc:'it',state:'Lazio'};
+label();setDay(new Date(),'0');startMap();
+if(S.key)later();
+else{const go=()=>{if(!run)search()};
+  if(last||!navigator.permissions)go();
+  else navigator.permissions.query({name:'geolocation'}).then(p=>p.state==='granted'?locate():go()).catch(go)}
 }
 </script>
 </body>
