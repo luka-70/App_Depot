@@ -777,13 +777,16 @@ input[type=range]{flex:1;accent-color:var(--accent)}
   .legend{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.home-app{display:flex;width:fit-content;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 14px;margin:0 0 12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:10px;color:inherit;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none}
+.home-app:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 </style>
 
 <div class="app">
   <aside class="side">
     <div class="controls">
       <div>
-        <h1>Sagre nel Raggio</h1>
+        <a class="home-app" href="../">← Le app di Luca</a>
+<h1>Sagre nel Raggio</h1>
         <p class="sub">Sagre, feste e fiere di paese intorno al punto che scegli.</p>
       </div>
       <div class="field">

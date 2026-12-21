@@ -87,12 +87,15 @@ footer a{color:inherit}
   .next{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:no-preference){.pill.live{animation:p 1.6s ease-in-out infinite}@keyframes p{50%{opacity:.6}}}
+.home-app{display:flex;width:fit-content;align-items:center;min-height:44px;box-sizing:border-box;padding:8px 14px;margin:0 0 12px;border:1px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:10px;color:inherit;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none}
+.home-app:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Weekend in pista</h1>
+    <a class="home-app" href="../">← Le app di Luca</a>
+<h1>Weekend in pista</h1>
     <div class="nav">
       <button id="prev" aria-label="Weekend precedente">&#8592;</button>
       <button id="today" class="today">Questo weekend</button>
