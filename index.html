@@ -31,6 +31,12 @@ header p{color:var(--muted);max-width:560px}
 .stripe{display:flex;gap:6px;margin-top:8px}
 .stripe span{height:6px;width:40px;border-radius:2px}
 
+.rapide{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.rapide a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;background:var(--surface);border:2px solid var(--c);border-radius:999px;color:var(--fg);font-weight:600;text-decoration:none}
+.rapide a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.rapide a:hover{background:color-mix(in srgb,var(--c) 15%,var(--surface))}
+.rapide a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease}
 .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.10);outline:none}
@@ -54,6 +60,16 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <p>Strumenti fatti su misura per scegliere dove andare, quando partire e quali gare guardare.</p>
     <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span><span style="background:var(--film)"></span></div>
   </header>
+
+  <nav class="rapide" aria-label="Apertura rapida delle app">
+    <a href="sagre/" style="--c:var(--sagre)">Sagre</a>
+    <a href="percorso-meteo/" style="--c:var(--meteo)">Meteo</a>
+    <a href="orari-gare/" style="--c:var(--gare)">Gare</a>
+    <a href="sci/" style="--c:var(--sci)">Sci</a>
+    <a href="cinema/" style="--c:var(--cinema)">Cinema</a>
+    <a href="ristoranti/" style="--c:var(--risto)">Ristoranti</a>
+    <a href="film/" style="--c:var(--film)">Film</a>
+  </nav>
 
   <main class="grid">
     <!-- SAGRE -->
