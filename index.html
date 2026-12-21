@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le app di Luca</title>
-<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini, ristoranti aperti.">
+<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini, ristoranti aperti, film in streaming gratuito.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --snow:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --snow:#ffffff;
   --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --snow:#dfe8f0;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --snow:#dfe8f0;
   --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -52,7 +52,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <div class="kicker">Raccolta di app</div>
     <h1>Le app di Luca</h1>
     <p>Strumenti fatti su misura per scegliere dove andare, quando partire e quali gare guardare.</p>
-    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span></div>
+    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span><span style="background:var(--film)"></span></div>
   </header>
 
   <main class="grid">
@@ -228,6 +228,30 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
         <div class="tag">Ristoranti · Orari</div>
         <h2>Ristoranti aperti</h2>
         <p>Chi è aperto oggi, domani o in un altro giorno, nel raggio che scegli: cucina, distanza, orari e sito web.</p>
+        <span class="go">Apri l'app →</span>
+      </div>
+    </a>
+
+    <!-- FILM -->
+    <a class="card" href="film/" style="--c:var(--film)">
+      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Televisore in salotto con un film e una fila di stelle">
+        <rect width="320" height="180" fill="var(--film)" opacity=".2"/>
+        <rect y="156" width="320" height="24" fill="var(--road)"/>
+        <rect x="82" y="16" width="156" height="94" rx="7" fill="var(--fg)"/>
+        <rect x="89" y="23" width="142" height="80" rx="3" fill="var(--film)"/>
+        <circle cx="160" cy="63" r="22" fill="var(--surface)"/>
+        <path d="M153 51v24l20-12z" fill="var(--film)"/>
+        <g fill="var(--sagre)"><path transform="translate(116 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(138 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(160 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(182 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(204 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z" opacity=".3"/></g>
+        <rect x="70" y="144" width="180" height="14" rx="3" fill="var(--fg)" opacity=".8"/>
+        <path d="M280 72v86M266 158h28" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
+        <path d="M266 44h28l10 30h-48z" fill="var(--sagre)"/>
+        <path d="M28 158v-26h24v26z" fill="var(--film)"/>
+        <path d="M40 132c-2-22-12-32-22-36 0 18 8 32 22 36zM40 132c2-28 12-42 24-48 2 22-8 40-24 48z" fill="var(--risto)"/>
+      </svg>
+      <div class="body">
+        <div class="tag">Film · Streaming</div>
+        <h2>Film da vedere</h2>
+        <p>I film da guardare gratis in streaming, a partire dai voti più alti: filtri per categoria e periodo, con trama e voto.</p>
         <span class="go">Apri l'app →</span>
       </div>
     </a>
