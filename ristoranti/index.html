@@ -49,7 +49,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--c)}
 #msg{margin:14px 0;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 #msg.err{border-color:var(--err);color:var(--err)}
 .note{color:var(--warn);font-size:.9rem;margin:8px 0}
-#count{font:700 1.35rem var(--display);margin-top:18px}
+#count{font:700 1.35rem var(--display)}
 #list{list-style:none;display:grid;gap:10px;margin-top:10px}
 .r{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -66,6 +66,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--c)}
 .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
 .acts a{display:inline-flex;align-items:center;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:500;font-size:.92rem}
 .acts a.site{background:var(--c);border-color:var(--c);color:var(--on);font-weight:600}
+#bar{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;margin-top:18px}
+#views{flex:none;flex-wrap:nowrap}
+#map{height:min(68vh,620px);min-height:340px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--line);isolation:isolate;overflow:hidden}
+.pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2a7a3e;color:#fff;border:2px solid #fff;box-shadow:0 1px 5px #0008;font:600 12px var(--body)}
+.pin.un{background:#6b7682}
+.me{width:18px;height:18px;border-radius:50%;background:#1f4fd1;border:3px solid #fff;box-shadow:0 0 0 2px #1f4fd1}
+.leaflet-div-icon{background:none;border:0}
+.leaflet-container{font:inherit!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface)!important;color:var(--fg)!important}
+.leaflet-popup-content{margin:12px 14px!important;width:240px!important}
+.leaflet-popup-content h3{font:700 1.3rem/1.1 var(--display);padding-right:14px;overflow-wrap:anywhere}
+.leaflet-container .acts a{color:var(--fg)}.leaflet-container .acts a.site{color:var(--on)}
+.num{color:var(--muted)}
+.r.hit{outline:3px solid var(--c)}
 details{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
 summary{cursor:pointer;font-weight:600;min-height:28px}
 details p,details ol{margin:10px 0;font-size:.93rem}
@@ -125,8 +139,16 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
   </section>
 
   <div id="msg" role="status">Scegli da dove partire: con il GPS o scrivendo una città.</div>
-  <div id="count" hidden></div>
+  <div id="bar" hidden>
+    <div id="count"></div>
+    <div class="row" id="views">
+      <button class="chip" data-v="list">Lista</button>
+      <button class="chip" data-v="map">Mappa</button>
+    </div>
+  </div>
   <div id="notes"></div>
+  <div id="map" hidden></div>
+  <p class="note" id="mapnote" hidden></p>
   <ul id="list"></ul>
   <button class="btn alt wide" id="more" hidden>Mostra altri</button>
   <button class="btn alt wide" id="unk" hidden></button>
@@ -138,8 +160,8 @@ footer{color:var(--muted);font-size:.87rem;margin-top:18px}
     <p>Senza chiave l'app usa OpenStreetMap, gratuito ma privo di prezzi e giudizi, e con orari spesso mancanti. Con una tua chiave Google usa gli orari, i prezzi e le recensioni di Google Maps.</p>
     <ol>
       <li>Su <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> crea un progetto e attiva la fatturazione.</li>
-      <li>Abilita «Places API (New)».</li>
-      <li>In Credenziali crea una chiave API. Limitala al sito <b id="host"></b> e alla sola Places API (New).</li>
+      <li>Abilita «Places API (New)» e, per la mappa, «Maps JavaScript API».</li>
+      <li>In Credenziali crea una chiave API. Limitala al sito <b id="host"></b> e a queste due API.</li>
       <li>In Quote abbassa il limite giornaliero di richieste, così non superi la soglia gratuita.</li>
     </ol>
     <form class="where" id="kform">
@@ -162,7 +184,7 @@ const RADII=[.5,1,2,3,4,5,7,10,15,20,25,30];
 const MEALS={lunch:[12*60+30,14*60],dinner:[19*60+30,21*60+30]};
 const PAGE=30;
 const S={origin:null,rad:store.get('rad',5),day:new Date(),mode:'0',meal:'all',sort:'dist',dir:1,cuisine:null,
-  unk:false,shown:PAGE,all:[],src:null,truncated:false,widened:false,key:store.get('key','')};
+  unk:false,view:'list',L:[],shown:PAGE,all:[],src:null,truncated:false,widened:false,key:store.get('key','')};
 let run=0;
 
 /* ---------- utilità ---------- */
@@ -300,11 +322,11 @@ function ordered(a){const s=S.sort,d=S.dir;
   return a.sort((x,y)=>{const p=v(x),q=v(y);if(p==null||q==null)return (p==null)-(q==null)||x.d-y.d;return (p-q)*d||x.d-y.d})}
 
 /* ---------- disegno ---------- */
-function card(r){
+function card(r,i){
   const st=r.st,g=S.src==='google',q=encodeURIComponent(r.name+' '+(r.addr||S.origin.short||''));
   const maps=r.maps||`https://www.google.com/maps/search/?api=1&query=${q}`;
   const nav=`https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}`;
-  return `<li class="r"><div class="top"><h2>${esc(r.name)}</h2><div class="dist">${km(r.d)}</div></div>
+  return `<li class="r" id="r${i}"><div class="top"><h2><span class="num">${i+1}.</span> ${esc(r.name)}</h2><div class="dist">${km(r.d)}</div></div>
   <div class="cuis">${r.cu.length?r.cu.map(c=>`<span>${esc(c)}</span>`).join(''):'<span class="no">Cucina non indicata</span>'}</div>
   ${st.k==='open'?`<div class="hours"><b>${st.lead}</b> · ${st.slots}</div>`:'<div class="hours un">Orario non pubblicato: telefona prima</div>'}
   ${g?`<div class="facts">${r.rating!=null?`<span><span class="star">★ ${r.rating.toFixed(1).replace('.',',')}</span> (${r.n.toLocaleString('it-IT')})</span>`:'<span>Nessun giudizio</span>'}
@@ -312,6 +334,7 @@ function card(r){
   ${r.addr?`<div class="addr">${esc(r.addr)}</div>`:''}
   <div class="acts">${r.web?`<a class="site" href="${esc(r.web)}" target="_blank" rel="noopener">${r.webLabel}</a>`
     :`<a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Cerca il sito</a>`}
+  <a href="#map" data-map="${i}">Mappa</a>
   ${r.tel?`<a href="tel:${esc(r.tel.replace(/[^\d+]/g,''))}">Chiama</a>`:''}
   <a href="${nav}" target="_blank" rel="noopener">Indicazioni</a>
   <a href="${esc(maps)}" target="_blank" rel="noopener">${g?'Recensioni':'Google Maps'}</a></div></li>`}
@@ -331,8 +354,8 @@ function controls(){
 function draw(){
   controls();
   const ready=S.src!==null;
-  $('count').hidden=!ready;$('notes').innerHTML='';
-  if(!ready){$('list').innerHTML='';for(const i of ['more','unk','widen','cwrap'])$(i).hidden=true;return}
+  $('bar').hidden=!ready;$('notes').innerHTML='';
+  if(!ready){$('list').innerHTML='';for(const i of ['more','unk','widen','cwrap','map','mapnote'])$(i).hidden=true;return}
   for(const r of S.all)r.st=state(r);
   const open=S.all.filter(r=>r.st.k==='open'),unk=S.all.filter(r=>r.st.k==='unk'),pool=S.unk?[...open,...unk]:open;
   const freq=new Map();pool.forEach(r=>r.cu.forEach(c=>freq.set(c,(freq.get(c)||0)+1)));
@@ -353,10 +376,73 @@ function draw(){
   if(S.truncated)notes.push(S.widened?'Zona molto densa: Google limita i risultati, qualcuno può mancare. Riduci il raggio per vederli tutti.':'Google mostra i 60 locali più vicini: prezzo e giudizi ordinano solo questi.');
   if(!L.length)notes.push(unk.length&&!S.unk?'Nessun orario confermato con questi filtri. Guarda anche i locali senza orario.':'Prova ad allargare il raggio o a cambiare fascia oraria.');
   $('notes').innerHTML=notes.map(t=>`<p class="note">${esc(t)}</p>`).join('');
+  S.L=L;press('views','v',S.view);
+  const m=S.view==='map';$('list').hidden=m;$('map').hidden=!m;$('mapnote').hidden=true;
   $('list').innerHTML=L.slice(0,S.shown).map(card).join('');
-  $('more').hidden=L.length<=S.shown;$('more').textContent=`Mostra altri (${L.length-S.shown})`;
+  if(m)drawMap();
+  $('more').hidden=m||L.length<=S.shown;$('more').textContent=`Mostra altri (${L.length-S.shown})`;
   $('unk').hidden=!unk.length;$('unk').textContent=S.unk?'Nascondi i locali senza orario':`Mostra anche ${unk.length} senza orario pubblicato`;
   $('widen').hidden=!(S.truncated&&!S.widened)}
+
+/* ---------- mappa ---------- */
+// OpenStreetMap: mappa Leaflet con scheda del locale.
+// Google: le condizioni d'uso SEE vietano di mostrare nomi, prezzi o giudizi di Places insieme a una mappa.
+// Sulla mappa Google vanno quindi solo i numeri; il tocco riporta alla scheda nella lista.
+const MAXPIN=300;
+const js=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(new Error('mappa non caricata'));document.head.append(e)});
+let leaf,gmap,M=null,focus=null,mapRun=0;
+const loadLeaflet=()=>leaf??=(()=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
+  const css=new Promise(ok=>{c.onload=c.onerror=ok});document.head.append(c);
+  return Promise.all([js('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'),css]).catch(e=>{leaf=null;throw e})})();
+const loadGoogle=()=>gmap??=new Promise((ok,no)=>{window.ristoMapReady=ok;
+  window.gm_authFailure=()=>{noteMap('Google non autorizza la mappa: abilita «Maps JavaScript API» per la tua chiave. La lista funziona comunque.')};
+  js(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(S.key)}&v=weekly&language=it&loading=async&callback=ristoMapReady`).catch(e=>{gmap=null;no(e)})});
+function noteMap(t){$('mapnote').textContent=t;$('mapnote').hidden=!t}
+function toCard(i){S.view='list';S.shown=Math.max(S.shown,i+1);draw();const e=$('r'+i);if(!e)return;e.classList.add('hit');e.scrollIntoView({block:'center'});setTimeout(()=>e.classList.remove('hit'),2500)}
+function popup(r,i){const st=r.st;
+  return `<h3>${i+1}. ${esc(r.name)}</h3><div class="cuis">${r.cu.map(c=>`<span>${esc(c)}</span>`).join('')||'<span class="no">Cucina non indicata</span>'}</div>
+  <div>${st.k==='open'?`<b>${st.lead}</b> · ${st.slots}`:'Orario non pubblicato'}</div><div>${km(r.d)} da te</div>
+  <div class="acts">${r.web?`<a class="site" href="${esc(r.web)}" target="_blank" rel="noopener">${r.webLabel}</a>`:''}
+  <a href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}" target="_blank" rel="noopener">Indicazioni</a><a href="#r${i}" data-card="${i}">Scheda</a></div>`}
+function newMap(kind){if(M?.kind===kind)return M;if(M?.kind==='osm')M.map.remove();
+  $('map').replaceChildren();const el=document.createElement('div');el.style.height='100%';$('map').append(el);
+  const c=[S.origin.lat,S.origin.lon];M={kind,pins:[]};
+  if(kind==='osm'){
+    const L=window.L,E='https://server.arcgisonline.com/ArcGIS/rest/services/',t=(n,o)=>L.tileLayer(`${E}${n}/MapServer/tile/{z}/{y}/{x}`,{maxZoom:19,attribution:'Tiles © Esri, HERE, Garmin, © OpenStreetMap',...o});
+    M.map=L.map(el).setView(c,13);
+    if(matchMedia('(prefers-color-scheme:dark)').matches){t('Canvas/World_Dark_Gray_Base',{maxNativeZoom:16}).addTo(M.map);t('Canvas/World_Dark_Gray_Reference',{maxNativeZoom:16,attribution:''}).addTo(M.map)}
+    else t('World_Street_Map').addTo(M.map);
+    M.layer=L.layerGroup().addTo(M.map);
+  }else M.map=new google.maps.Map(el,{center:{lat:c[0],lng:c[1]},zoom:13,streetViewControl:false,mapTypeControl:false,gestureHandling:'greedy',clickableIcons:false});
+  return M}
+async function drawMap(){
+  const id=++mapRun,kind=S.src,all=S.L,o=S.origin,f=focus;focus=null;
+  try{await(kind==='google'?loadGoogle():loadLeaflet())}catch{if(id===mapRun)noteMap('La mappa non si carica: controlla la connessione e riprova.');return}
+  if(id!==mapRun||S.view!=='map'||S.src!==kind)return;
+  const m=newMap(kind),key=[o.lat,o.lon,S.rad].join();
+  const list=all.map((r,i)=>[r,i]).filter(([,i])=>i<MAXPIN||i===f);
+  if(kind==='osm'){
+    const L=window.L;m.map.invalidateSize();m.layer.clearLayers();
+    const area=L.circle([o.lat,o.lon],{radius:S.rad*1000,color:'#2a7a3e',weight:2,fillOpacity:.05,interactive:false}).addTo(m.layer);
+    L.marker([o.lat,o.lon],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[18,18]}),title:'Partenza',interactive:false}).addTo(m.layer);
+    let hit;
+    for(const [r,i] of list){const k=L.marker([r.lat,r.lon],{title:r.name,alt:r.name,zIndexOffset:-i,
+        icon:L.divIcon({className:'',html:`<div class="pin${r.st.k==='open'?'':' un'}">${i+1}</div>`,iconSize:[30,30]})}).bindPopup(()=>popup(r,i),{maxWidth:270}).addTo(m.layer);if(i===f)hit=k}
+    if(hit){m.map.setView(hit.getLatLng(),16,{animate:false});hit.openPopup();m.key=key}
+    else if(m.key!==key){m.map.fitBounds(area.getBounds(),{animate:false});m.key=key}
+  }else{
+    const G=google.maps;m.pins.forEach(p=>p.setMap(null));
+    const area=new G.Circle({map:m.map,center:{lat:o.lat,lng:o.lon},radius:S.rad*1000,strokeColor:'#2a7a3e',strokeWeight:2,fillOpacity:.04,clickable:false});
+    const dot=c=>({path:G.SymbolPath.CIRCLE,scale:c==='#1f4fd1'?8:14,fillColor:c,fillOpacity:1,strokeColor:'#fff',strokeWeight:2});
+    m.pins=[area,new G.Marker({map:m.map,position:{lat:o.lat,lng:o.lon},icon:dot('#1f4fd1'),title:'Partenza',clickable:false})];
+    for(const [r,i] of list){const k=new G.Marker({map:m.map,position:{lat:r.lat,lng:r.lon},icon:dot(i===f?'#d4141c':r.st.k==='open'?'#2a7a3e':'#6b7682'),
+      label:{text:String(i+1),color:'#fff',fontSize:'12px',fontWeight:'600'},title:'Locale '+(i+1),zIndex:i===f?9999:MAXPIN-i});
+      k.addListener('click',()=>toCard(i));m.pins.push(k)}
+    if(f!=null&&all[f]){m.map.setCenter({lat:all[f].lat,lng:all[f].lon});m.map.setZoom(16);m.key=key}
+    else if(m.key!==key){m.map.fitBounds(area.getBounds());m.key=key}
+  }
+  noteMap([kind==='google'?'Tocca un numero per aprire la scheda: Google non consente di mostrare nomi e giudizi sulla mappa.':'',
+    all.length>MAXPIN?`Sulla mappa ci sono i primi ${MAXPIN} locali: riduci il raggio per vedere gli altri.`:''].filter(Boolean).join(' '))}
 
 /* ---------- ricerca ---------- */
 async function search(wide=false){
@@ -426,10 +512,13 @@ $('sorts').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s
   if(s!=='dist'&&!S.key){$('cfg').open=true;$('cfg').scrollIntoView({block:'start'});return}
   S.dir=s==='price'&&S.sort==='price'?-S.dir:1;S.sort=s;S.shown=PAGE;draw()};
 $('cuisines').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.cuisine=b.dataset.c||null;S.shown=PAGE;draw()}};
+$('views').onclick=e=>{const b=e.target.closest('[data-v]');if(b){S.view=b.dataset.v;draw()}};
+$('list').onclick=e=>{const a=e.target.closest('[data-map]');if(!a)return;e.preventDefault();focus=+a.dataset.map;S.view='map';draw();$('bar').scrollIntoView({block:'start'})};
+$('map').onclick=e=>{const a=e.target.closest('[data-card]');if(a){e.preventDefault();toCard(+a.dataset.card)}};
 $('more').onclick=()=>{S.shown+=PAGE;draw()};
 $('unk').onclick=()=>{S.unk=!S.unk;draw()};
 $('widen').onclick=()=>search(true);
-$('kform').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;S.key=k;store.set('key',k);$('key').value='';$('cfg').open=false;controls();search();scrollTo(0,0)};
+$('kform').onsubmit=e=>{e.preventDefault();const k=$('key').value.trim();if(!k)return;S.key=k;store.set('key',k);$('key').value='';$('cfg').open=false;if(gmap)return location.reload();controls();search();scrollTo(0,0)};
 $('kdel').onclick=()=>{S.key='';store.set('key','');S.sort='dist';S.dir=1;controls();search()};
 
 /* ---------- avvio ---------- */
