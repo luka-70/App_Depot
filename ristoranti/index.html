@@ -401,7 +401,7 @@ function noteMap(t){$('mapnote').textContent=t;$('mapnote').hidden=!t}
 function toCard(i){S.view='list';S.shown=Math.max(S.shown,i+1);draw();const e=$('r'+i);if(!e)return;e.classList.add('hit');e.scrollIntoView({block:'center'});setTimeout(()=>e.classList.remove('hit'),2500)}
 function popup(r,i){const st=r.st;
   return `<h3>${i+1}. ${esc(r.name)}</h3><div class="cuis">${r.cu.map(c=>`<span>${esc(c)}</span>`).join('')||'<span class="no">Cucina non indicata</span>'}</div>
-  <div>${st.k==='open'?`<b>${st.lead}</b> · ${st.slots}`:'Orario non pubblicato'}</div><div>${km(r.d)} da te</div>
+  <div>${st.k==='open'?`<b>${st.lead}</b> · ${st.slots}`:'Orario non pubblicato'}</div><div>${km(r.d)} dalla partenza</div>
   <div class="acts">${r.web?`<a class="site" href="${esc(r.web)}" target="_blank" rel="noopener">${r.webLabel}</a>`:''}
   <a href="https://www.google.com/maps/dir/?api=1&destination=${r.lat},${r.lon}" target="_blank" rel="noopener">Indicazioni</a><a href="#r${i}" data-card="${i}">Scheda</a></div>`}
 function newMap(kind){if(M?.kind===kind)return M;if(M?.kind==='osm')M.map.remove();
