@@ -11,6 +11,8 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif}
 main,header>div{max-width:900px;margin:auto;padding:0 14px}
 header{padding:16px 0 8px}
+.home{display:flex;width:fit-content;align-items:center;min-height:44px;padding:8px 14px;margin:0 14px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--acc);font-weight:600;text-decoration:none}
+@media(min-width:900px){.home{margin-left:calc(50% - 436px)}}
 header>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
 h1{font-size:1.45rem;margin:0;letter-spacing:-.01em}
 button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}
@@ -51,7 +53,7 @@ footer{color:var(--mut);font-size:.78rem;padding:20px 0 70px}
 </style>
 </head>
 <body>
-<header><div><h1>Film e serie</h1><button id="cfg">Chiave</button></div></header>
+<header><a class="home" href="../">← Le app di Luca</a><div><h1>Film e serie</h1><button id="cfg">Chiave</button></div></header>
 <main>
 <form id="setup" hidden>
   <h2>Collega i dati</h2>
