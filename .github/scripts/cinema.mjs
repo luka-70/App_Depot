@@ -14,9 +14,9 @@ const OUT = "cinema/cinema.json";
 
 // Per aggiungere un cinema basta copiare l'indirizzo della sua pagina su comingsoon.it
 const CINEMA = [
-  { id: "giuseppetti", nome: "Cinema Giuseppetti", luogo: "Tivoli", indirizzo: "Vicolo Inversata 5, Tivoli", tel: "0774 335087", path: "/cinema/roma/giuseppetti-tivoli/567/" },
-  { id: "space-guidonia", nome: "The Space Guidonia", luogo: "Guidonia", indirizzo: "Via Antonio De Curtis, Guidonia Montecelio", tel: "", path: "/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/" },
-  { id: "uci-roma-est", nome: "UCI Roma Est", luogo: "Roma Est (Lunghezza)", indirizzo: "Via Collatina 858, Roma – C.C. Roma Est", tel: "", path: "/cinema/roma/uci-cinemas-roma-est/4916/" },
+  { id: "giuseppetti", nome: "Cinema Giuseppetti", luogo: "Tivoli", indirizzo: "Vicolo Inversata 5, Tivoli", tel: "0774 335087", sito: "https://www.teatrogiuseppetti.it/", path: "/cinema/roma/giuseppetti-tivoli/567/" },
+  { id: "space-guidonia", nome: "The Space Guidonia", luogo: "Guidonia", indirizzo: "Via Antonio De Curtis, Guidonia Montecelio", tel: "", sito: "https://www.thespacecinema.it/cinema/guidonia/al-cinema", path: "/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/" },
+  { id: "uci-roma-est", nome: "UCI Roma Est", luogo: "Roma Est (Lunghezza)", indirizzo: "Via Collatina 858, Roma – C.C. Roma Est", tel: "", sito: "https://www.ucicinemas.it/cinema/lazio/roma/uci-cinemas-romaest-roma/", path: "/cinema/roma/uci-cinemas-roma-est/4916/" },
 ];
 
 // Durate da inserire a mano quando comingsoon.it non le riporta (titolo in minuscolo -> minuti)
