@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-22T19:30:32.485Z",
+ "aggiornato": "2026-12-22T19:37:37.297Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -11,6 +11,7 @@
    "sito": "https://www.teatrogiuseppetti.it/",
    "path": "/cinema/roma/giuseppetti-tivoli/567/",
    "url": "https://www.comingsoon.it/cinema/roma/giuseppetti-tivoli/567/",
+   "fonte": "comingsoon.it",
    "film": [
     {
      "id": "22534",
@@ -48,8 +49,10 @@
    "indirizzo": "Via Antonio De Curtis, Guidonia Montecelio",
    "tel": "",
    "sito": "https://www.thespacecinema.it/cinema/guidonia/al-cinema",
+   "theSpaceId": "1007",
    "path": "/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/",
    "url": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/",
+   "fonte": "comingsoon.it",
    "film": [
     {
      "id": "22699",
@@ -428,6 +431,7 @@
    "sito": "https://www.ucicinemas.it/cinema/lazio/roma/uci-cinemas-romaest-roma/",
    "path": "/cinema/roma/uci-cinemas-roma-est/4916/",
    "url": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/",
+   "fonte": "comingsoon.it",
    "film": [
     {
      "id": "22699",
