@@ -122,7 +122,7 @@ header p{color:var(--muted);font-size:.88rem;margin-top:4px}
 
   <div class="note">
     <p id="agg"></p>
-    <p>Dati da comingsoon.it e, per The Space, dal sito ufficiale del cinema; aggiornati in automatico tre volte al giorno. L'orario di fine è calcolato dalla durata del film (pubblicità e trailer esclusi). Tocca uno spettacolo per aprire la pagina dei biglietti. Prima di partire conviene sempre una verifica con il cinema.</p>
+    <p>Dati da comingsoon.it, aggiornati in automatico tre volte al giorno. L'orario di fine è calcolato dalla durata del film (pubblicità e trailer esclusi). Tocca uno spettacolo per aprire la pagina dei biglietti. Prima di partire conviene sempre una verifica con il cinema.</p>
   </div>
 </div>
 
@@ -266,11 +266,11 @@ function vistaCinema(L) {
   }).join("");
 }
 
-// cinema che pubblicano solo gli orari del giorno (niente vendita online)
+// cinema di cui comingsoon.it pubblica solo gli orari del giorno
 function avvisoSoloOggi() {
   if (st.giorno === oggiISO()) return "";
-  const nomi = DATA.cinema.filter((c) => (!st.cinema.size || st.cinema.has(c.id)) && c.film.length && c.film.every((f) => f.soloOggi)).map((c) => c.nome);
-  return nomi.length ? `<div class="count warn">${esc(nomi.join(", "))}: il sito pubblica solo gli orari del giorno, controlla domani o telefona al cinema.</div>` : "";
+  const C = DATA.cinema.filter((c) => (!st.cinema.size || st.cinema.has(c.id)) && c.film.length && c.film.every((f) => f.soloOggi));
+  return C.length ? `<div class="count warn">Per ${C.map((c) => c.sito ? `<a href="${esc(c.sito)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : esc(c.nome)).join(", ")} sono disponibili solo gli orari di oggi: per gli altri giorni apri il sito del cinema.</div>` : "";
 }
 
 function elenco() {
