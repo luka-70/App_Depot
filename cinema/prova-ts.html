@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><pre id="o">...</pre><script>
+fetch("https://www.thespacecinema.it/api/microservice/showings/cinemas/1007/films?showingDate=2026-12-23T00:00:00&minEmbargoLevel=3&includesSession=true&includeSessionAttributes=true")
+.then(r=>r.text().then(t=>document.getElementById("o").textContent="OK "+r.status+" "+t.slice(0,200)))
+.catch(e=>document.getElementById("o").textContent="ERRORE "+e);
+</script>
