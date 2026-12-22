@@ -15,7 +15,7 @@ const OUT = "cinema/cinema.json";
 // Per aggiungere un cinema basta copiare l'indirizzo della sua pagina su comingsoon.it
 const CINEMA = [
   { id: "giuseppetti", nome: "Cinema Giuseppetti", luogo: "Tivoli", indirizzo: "Vicolo Inversata 5, Tivoli", tel: "0774 335087", sito: "https://www.teatrogiuseppetti.it/", path: "/cinema/roma/giuseppetti-tivoli/567/" },
-  { id: "space-guidonia", nome: "The Space Guidonia", luogo: "Guidonia", indirizzo: "Via Antonio De Curtis, Guidonia Montecelio", tel: "", sito: "https://www.thespacecinema.it/cinema/guidonia/al-cinema", path: "/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/" },
+  { id: "space-guidonia", nome: "The Space Guidonia", luogo: "Guidonia", indirizzo: "Via Antonio De Curtis, Guidonia Montecelio", tel: "", sito: "https://www.thespacecinema.it/cinema/guidonia/al-cinema", theSpaceId: "1007", path: "/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/" },
   { id: "uci-roma-est", nome: "UCI Roma Est", luogo: "Roma Est (Lunghezza)", indirizzo: "Via Collatina 858, Roma – C.C. Roma Est", tel: "", sito: "https://www.ucicinemas.it/cinema/lazio/roma/uci-cinemas-romaest-roma/", path: "/cinema/roma/uci-cinemas-roma-est/4916/" },
 ];
 
@@ -183,6 +183,53 @@ async function durataDaScheda(url) {
   return null;
 }
 
+// The Space: il sito ufficiale ha un'API JSON completa (comingsoon ne riporta solo una parte)
+const TS = "https://www.thespacecinema.it";
+const titolo = (t) => t.toLowerCase().replace(/(^|[:\-–.!?]\s+|^\s*)(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace(/^./, (c) => c.toUpperCase());
+function piuGiorni(iso, n) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+async function theSpace(c) {
+  const film = new Map();
+  for (let i = 0; i < 14; i++) {
+    const data = piuGiorni(oggi, i);
+    let j;
+    try {
+      const r = await fetch(`${TS}/api/microservice/showings/cinemas/${c.theSpaceId}/films?showingDate=${data}T00:00:00&minEmbargoLevel=3&includesSession=true&includeSessionAttributes=true`,
+        { headers: { "user-agent": UA, accept: "application/json", "accept-language": "it-IT" } });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      j = await r.json();
+    } catch (e) { console.warn(`${c.nome} ${data}: ${e.message}`); if (i === 0) throw e; continue; }
+    for (const f of j.result || []) {
+      if (!film.has(f.filmId)) film.set(f.filmId, {
+        id: f.filmId,
+        titolo: titolo(f.filmTitle || ""),
+        originale: f.originalTitle || "",
+        genere: (f.genres || []).map((g) => g[0].toUpperCase() + g.slice(1)).join(", "),
+        durata: f.isDurationUnknown ? null : (f.runningTime || null),
+        uscita: (f.releaseDate || "").slice(0, 10).split("-").reverse().join("/"),
+        scheda: f.filmUrl || "",
+        ticket: f.filmUrl || c.sito,
+        soloOggi: false,
+        spettacoli: [],
+      });
+      const F = film.get(f.filmId);
+      for (const g of f.showingGroups || []) for (const x of g.sessions || []) {
+        const [d, t] = (x.startTime || "").split("T");
+        if (!d || !t) continue;
+        const attr = (x.attributes || []).map((a) => a.value || a.name || "").join(" ");
+        F.spettacoli.push({
+          data: d, ora: t.slice(0, 5),
+          sala: (x.screenName || "").replace(/^Sala\s*/i, ""),
+          tags: tagDa(attr),
+          prezzo: parseFloat((x.formattedPrice || "").replace(",", ".")) || undefined,
+          ...(x.bookingUrl ? { link: TS + x.bookingUrl } : {}),
+        });
+      }
+    }
+    await sleep(300);
+  }
+  return [...film.values()].filter((f) => f.spettacoli.length);
+}
+
 let old = null;
 try { old = JSON.parse(await readFile(OUT, "utf8")); } catch {}
 
@@ -190,13 +237,17 @@ const risultato = [];
 for (const c of CINEMA) {
   const url = BASE + c.path;
   let film = [];
-  try {
+  let ufficiale = false;
+  if (c.theSpaceId) {
+    try { film = await theSpace(c); ufficiale = film.length > 0; } catch (e) { console.warn(`${c.nome} (sito ufficiale): ${e.message}`); }
+  }
+  if (!ufficiale) try {
     film = parseCinema(await get(url));
   } catch (e) {
     console.warn(`${c.nome}: ${e.message}`);
   }
 
-  for (const f of film) {
+  for (const f of ufficiale ? [] : film) {
     await sleep(400);
     let giorni = [];
     // alcuni cinema (es. il Giuseppetti) non vendono online: niente pagina ticket, solo gli orari di oggi
@@ -233,8 +284,8 @@ for (const c of CINEMA) {
       if (film.length) console.warn(`${c.nome}: uso i dati precedenti`);
     }
   }
-  console.log(`${c.nome}: ${film.length} film, ${film.reduce((n, f) => n + f.spettacoli.length, 0)} spettacoli`);
-  risultato.push({ ...c, url, film });
+  console.log(`${c.nome}${ufficiale ? " (sito ufficiale)" : ""}: ${film.length} film, ${film.reduce((n, f) => n + f.spettacoli.length, 0)} spettacoli`);
+  risultato.push({ ...c, url: ufficiale ? c.sito : url, fonte: ufficiale ? "sito ufficiale" : "comingsoon.it", film });
 }
 
 if (!risultato.some((c) => c.film.length)) throw new Error("Nessuna programmazione ricevuta: file non aggiornato");

@@ -122,7 +122,7 @@ header p{color:var(--muted);font-size:.88rem;margin-top:4px}
 
   <div class="note">
     <p id="agg"></p>
-    <p>Dati da comingsoon.it, aggiornati in automatico tre volte al giorno. L'orario di fine è calcolato dalla durata del film (pubblicità e trailer esclusi). Tocca uno spettacolo per aprire la pagina dei biglietti. Prima di partire conviene sempre una verifica con il cinema.</p>
+    <p>Dati da comingsoon.it e, per The Space, dal sito ufficiale del cinema; aggiornati in automatico tre volte al giorno. L'orario di fine è calcolato dalla durata del film (pubblicità e trailer esclusi). Tocca uno spettacolo per aprire la pagina dei biglietti. Prima di partire conviene sempre una verifica con il cinema.</p>
   </div>
 </div>
 
@@ -157,6 +157,8 @@ const oraOra = () => { const p = new Intl.DateTimeFormat("it-IT", { timeZone: "E
 // minuti dall'inizio della giornata; gli spettacoli dopo mezzanotte (00:10) contano come fine serata
 const min = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return (h < 5 ? h + 24 : h) * 60 + m; };
 const fmt = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+// stesso film con titoli scritti in modo diverso (es. "Dune - Parte Tre" / "Dune: parte tre")
+const chiave = (t) => t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 const durTxt = (d) => d ? `${Math.floor(d / 60)}h ${String(d % 60).padStart(2, "0")}′` : "durata n.d.";
 function etichettaGiorno(iso) {
   const oggi = oggiISO();
@@ -212,7 +214,7 @@ const finTxt = (r) => r.fine ? `fine ${fmt(r.fine)}` : "fine n.d.";
 
 function vistaOrario(L) {
   return L.map((r) => `
-    <a class="show${r.passato ? " past" : ""}" href="${esc(r.f.ticket)}" target="_blank" rel="noopener">
+    <a class="show${r.passato ? " past" : ""}" href="${esc(r.s.link || r.f.ticket)}" target="_blank" rel="noopener">
       <div class="t"><b>${r.s.ora}</b><span>${finTxt(r)}</span></div>
       <div class="info">
         <div class="ti">${esc(r.f.titolo)}</div>
@@ -224,14 +226,14 @@ function vistaOrario(L) {
 
 function pill(r) {
   const x = (r.s.tags || []).join(" ");
-  return `<a class="pill${r.passato ? " past" : ""}" href="${esc(r.f.ticket)}" target="_blank" rel="noopener" title="${r.s.sala ? "Sala " + esc(r.s.sala) : ""}">
+  return `<a class="pill${r.passato ? " past" : ""}" href="${esc(r.s.link || r.f.ticket)}" target="_blank" rel="noopener" title="${r.s.sala ? "Sala " + esc(r.s.sala) : ""}">
     <b>${r.s.ora}</b><span>→ ${r.fine ? fmt(r.fine) : "?"}</span>${x ? `<span class="x">${esc(x)}</span>` : ""}</a>`;
 }
 
 function vistaFilm(L) {
   const perFilm = new Map();
   for (const r of L) {
-    const k = r.f.titolo.toLowerCase();
+    const k = chiave(r.f.titolo);
     if (!perFilm.has(k)) perFilm.set(k, { f: r.f, primo: r.inizio, cin: new Map() });
     const g = perFilm.get(k);
     g.primo = Math.min(g.primo, r.inizio);
@@ -284,7 +286,7 @@ function render() {
   elenco();
   const L = filtrate();
   const avviso = avvisoSoloOggi();
-  const film = new Set(L.map((r) => r.f.titolo.toLowerCase())).size;
+  const film = new Set(L.map((r) => chiave(r.f.titolo))).size;
   if (!L.length) {
     $("#out").innerHTML = avviso + `<div class="empty">Nessuno spettacolo con questi filtri.<br>Prova un'altra fascia oraria o “Tutto il giorno”.</div>`;
     return;
