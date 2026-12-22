@@ -81,6 +81,9 @@ header p{color:var(--muted);font-size:.88rem;margin-top:4px}
 .elenco .c span{font-size:.84rem;color:var(--muted)}
 .elenco .c a.go{flex:none;font:600 .82rem var(--body);background:var(--c);color:#fff;text-decoration:none;padding:6px 11px;border-radius:999px}
 .warn{color:var(--warn)}
+.avviso{font-size:.84rem;color:var(--fg);background:var(--c-soft);border-left:4px solid var(--warn);border-radius:8px;padding:9px 12px;margin:12px 0 4px}
+.avviso ul{margin:4px 0 4px 18px}
+.avviso a{color:var(--c);font-weight:600}
 </style>
 </head>
 <body>
@@ -266,11 +269,19 @@ function vistaCinema(L) {
   }).join("");
 }
 
-// cinema di cui comingsoon.it pubblica solo gli orari del giorno
+// film di cui comingsoon.it pubblica solo gli orari del giorno (prevendita non disponibile)
 function avvisoSoloOggi() {
   if (st.giorno === oggiISO()) return "";
-  const C = DATA.cinema.filter((c) => (!st.cinema.size || st.cinema.has(c.id)) && c.film.length && c.film.every((f) => f.soloOggi));
-  return C.length ? `<div class="count warn">Per ${C.map((c) => c.sito ? `<a href="${esc(c.sito)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : esc(c.nome)).join(", ")} sono disponibili solo gli orari di oggi: per gli altri giorni apri il sito del cinema.</div>` : "";
+  const righe = DATA.cinema
+    .filter((c) => !st.cinema.size || st.cinema.has(c.id))
+    .map((c) => ({ c, F: c.film.filter((f) => f.soloOggi) }))
+    .filter((x) => x.F.length)
+    .map(({ c, F }) => {
+      const nome = c.sito ? `<a href="${esc(c.sito)}" target="_blank" rel="noopener">${esc(c.nome)}</a>` : esc(c.nome);
+      const tutti = F.length === c.film.length;
+      return `<li>${nome}: ${tutti ? "tutta la programmazione" : F.map((f) => esc(f.titolo)).join(", ")}</li>`;
+    });
+  return righe.length ? `<div class="avviso"><b>Orari non ancora pubblicati per questo giorno</b> (sul sito di riferimento c'è solo oggi):<ul>${righe.join("")}</ul>Tocca il nome del cinema per vedere la sua programmazione completa.</div>` : "";
 }
 
 function elenco() {
