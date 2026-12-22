@@ -1,0 +1,22 @@
+name: Prova The Space
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/prova-ts.yml"]
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: curl semplice
+        run: curl -s -o /tmp/a -w "%{http_code}\n" "https://www.thespacecinema.it/api/microservice/showings/cinemas/1007/films?showingDate=2026-12-23T00:00:00&minEmbargoLevel=3&includesSession=true&includeSessionAttributes=true"; head -c 300 /tmp/a; echo
+      - name: curl come browser
+        run: |
+          curl -s -o /tmp/b -w "%{http_code}\n" --compressed \
+            -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+            -H "Accept: application/json, text/plain, */*" -H "Accept-Language: it-IT,it;q=0.9" \
+            -H "Referer: https://www.thespacecinema.it/cinema/guidonia/al-cinema" \
+            -H "Sec-Fetch-Site: same-origin" -H "Sec-Fetch-Mode: cors" -H "Sec-Fetch-Dest: empty" \
+            "https://www.thespacecinema.it/api/microservice/showings/cinemas/1007/films?showingDate=2026-12-23T00:00:00&minEmbargoLevel=3&includesSession=true&includeSessionAttributes=true"; head -c 300 /tmp/b; echo
+      - name: pagina html
+        run: curl -s -o /tmp/c -w "%{http_code}\n" -A "Mozilla/5.0" https://www.thespacecinema.it/cinema/guidonia/al-cinema; head -c 300 /tmp/c; echo
