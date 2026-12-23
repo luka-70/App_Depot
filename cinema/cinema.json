@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T11:39:46.930Z",
+ "aggiornato": "2026-12-23T21:24:58.983Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -269,34 +269,6 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "14:00",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "17:10",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "19:10",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "20:30",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
        "data": "2026-12-24",
        "ora": "11:00",
        "sala": "A5",
@@ -326,6 +298,10 @@
        "ora": "20:40"
       },
       {
+       "data": "2026-12-24",
+       "ora": "22:05"
+      },
+      {
        "data": "2026-12-25",
        "ora": "00:00"
       },
@@ -376,6 +352,51 @@
       },
       {
        "data": "2026-12-27",
+       "ora": "20:50"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "14:00",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 6
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "17:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "20:50"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "14:00",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 6
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "17:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "20:50"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "14:00",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 6
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "17:40"
+      },
+      {
+       "data": "2026-12-30",
        "ora": "20:50"
       }
      ],
@@ -416,6 +437,14 @@
       {
        "data": "2026-12-27",
        "ora": "15:00"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "12:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "12:20"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22389",
@@ -450,13 +479,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/la-notte-delle-fragole/68935/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "14:20",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 6
-      },
       {
        "data": "2026-12-23",
        "ora": "23:40",
@@ -707,48 +729,6 @@
       },
       {
        "data": "2026-12-23",
-       "ora": "13:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "14:00",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "16:30",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "17:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "20:20",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "22:10",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
        "ora": "23:40",
        "sala": "5",
        "tags": [],
@@ -979,27 +959,6 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "15:00",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "18:10",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "21:30",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2026-12-24",
        "ora": "10:10"
       },
@@ -1144,7 +1103,7 @@
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22389",
-     "soloOggi": false
+     "soloOggi": true
     },
     {
      "id": "22983",
@@ -1155,20 +1114,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "14:40",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "17:30",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-24",
        "ora": "10:30"
@@ -1295,7 +1240,7 @@
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22883",
-     "soloOggi": false
+     "soloOggi": true
     },
     {
      "id": "22780",
@@ -1306,20 +1251,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/scrooge-e-gli-spiriti-del-natale/68609/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "19:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "21:40",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-24",
        "ora": "18:10"
@@ -1367,13 +1298,6 @@
      "spettacoli": [
       {
        "data": "2026-12-23",
-       "ora": "13:10",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-23",
        "ora": "22:40",
        "sala": "8",
        "tags": [],
@@ -1404,20 +1328,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "13:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "16:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-24",
        "ora": "10:50",
