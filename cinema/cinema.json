@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-23T21:24:58.983Z",
+ "aggiornato": "2026-12-24T11:43:33.410Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -33,169 +33,556 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "20:40",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "11:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "14:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "18:20",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "22:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "14:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "17:50",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "21:30",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
        "ora": "13:40",
        "sala": "A9",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "17:20",
-       "sala": "A9",
+       "data": "2026-12-24",
+       "ora": "14:10",
+       "sala": "A5",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "21:00",
-       "sala": "A9",
+       "data": "2026-12-24",
+       "ora": "14:40",
+       "sala": "A3",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "12:20",
+       "data": "2026-12-24",
+       "ora": "15:10",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "15:35",
        "sala": "B2",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "15:45",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "22:15",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "12:40",
+       "data": "2026-12-24",
+       "ora": "16:30",
        "sala": "B4",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "16:20",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "20:00",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "23:40",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "11:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "15:20",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "19:00",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "22:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
        "ora": "16:45",
        "sala": "B8",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "17:50",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "18:30",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "19:00",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "20:00",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "20:30",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "22:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "11:10"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "11:50"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "15:20"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "18:50"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "23:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "10:10"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "10:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "11:50"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "15:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "18:50"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "23:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "10:15"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "11:50"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "15:20"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "18:50"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "11:50"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "15:20"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "18:50"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "11:30"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "18:20"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "22:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "12:50",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "13:50"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "14:50"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "16:30",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "17:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "18:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "20:10"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "21:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "21:50"
+      },
+      {
+       "data": "2026-12-31",
+       "ora": "18:00"
+      },
+      {
+       "data": "2026-12-31",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "18:00"
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "18:00"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "18:00"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "18:00"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "18:00"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "21:30",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22699",
-     "soloOggi": true
+     "soloOggi": false
     },
     {
      "id": "22440",
@@ -207,57 +594,170 @@
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "11:30",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "15:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "18:30",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "21:50",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
        "ora": "14:05",
        "sala": "B10",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
+       "ora": "15:00",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
        "ora": "17:30",
        "sala": "B10",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
+       "ora": "18:20",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
        "ora": "20:50",
        "sala": "B10",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "21:50",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "22:00"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "22:00"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "22:00"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "22:00"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "22:00"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:40"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "15:10"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "18:40"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "20:40"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "22:00"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22440",
-     "soloOggi": true
+     "soloOggi": false
     },
     {
      "id": "22534",
@@ -270,36 +770,38 @@
      "spettacoli": [
       {
        "data": "2026-12-24",
-       "ora": "11:00",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-24",
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-24",
        "ora": "17:10",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-24",
-       "ora": "19:00"
+       "ora": "19:00",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-24",
-       "ora": "20:40"
+       "ora": "20:40",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-24",
-       "ora": "22:05"
+       "ora": "22:05",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-25",
@@ -310,7 +812,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-25",
@@ -329,7 +831,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-26",
@@ -344,7 +846,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-27",
@@ -359,7 +861,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-28",
@@ -374,7 +876,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
@@ -389,7 +891,7 @@
        "ora": "14:00",
        "sala": "A1",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
@@ -404,6 +906,43 @@
      "soloOggi": false
     },
     {
+     "id": "22983",
+     "titolo": "Hexe: Il Regno delle Streghe",
+     "originale": "Hexed",
+     "genere": "",
+     "durata": 109,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
+     "spettacoli": [
+      {
+       "data": "2026-12-25",
+       "ora": "11:00"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "11:00"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "11:00"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "11:00"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "11:10"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:00"
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22983",
+     "soloOggi": false
+    },
+    {
      "id": "22389",
      "titolo": "Succederà Questa Notte",
      "originale": "",
@@ -412,20 +951,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "00:05",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 6
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "11:40",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 6
-      },
       {
        "data": "2026-12-25",
        "ora": "15:00"
@@ -451,26 +976,6 @@
      "soloOggi": false
     },
     {
-     "id": "22983",
-     "titolo": "Hexe: Il Regno delle Streghe",
-     "originale": "Hexed",
-     "genere": "",
-     "durata": 109,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "11:15",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 6
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22983",
-     "soloOggi": true
-    },
-    {
      "id": "22883",
      "titolo": "La Notte delle Fragole",
      "originale": "",
@@ -480,19 +985,18 @@
      "scheda": "https://www.comingsoon.it/film/la-notte-delle-fragole/68935/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "23:40",
+       "data": "2026-12-24",
+       "ora": "14:15",
        "sala": "B8",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-24",
-       "ora": "14:15"
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22883",
@@ -512,11 +1016,11 @@
        "ora": "11:10",
        "sala": "A9",
        "tags": [],
-       "prezzo": 6
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23010",
-     "soloOggi": false
+     "soloOggi": true
     }
    ]
   },
@@ -540,16 +1044,170 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "11:00",
-       "sala": "1",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 8.2
+       "data": "2026-12-24",
+       "ora": "16:10",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 12.7
       },
       {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
+       "ora": "19:50",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 12.7
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "20:50",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "09:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "09:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "09:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "09:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "09:40"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "13:30",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "17:20",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "21:20"
+      },
+      {
+       "data": "2026-12-24",
        "ora": "14:50",
        "sala": "1",
        "tags": [
@@ -558,156 +1216,248 @@
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-23",
-       "ora": "18:40",
-       "sala": "1",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 8.2
+       "data": "2026-12-26",
+       "ora": "10:30"
       },
       {
-       "data": "2026-12-23",
-       "ora": "21:50",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
+       "data": "2026-12-27",
+       "ora": "10:30"
       },
       {
-       "data": "2026-12-23",
-       "ora": "20:40",
-       "sala": "4",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
+       "data": "2026-12-28",
+       "ora": "10:30"
       },
       {
-       "data": "2026-12-23",
-       "ora": "12:20",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 12.7
+       "data": "2026-12-29",
+       "ora": "10:30"
       },
       {
-       "data": "2026-12-23",
-       "ora": "16:10",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 12.7
+       "data": "2026-12-30",
+       "ora": "10:30"
       },
       {
-       "data": "2026-12-23",
-       "ora": "20:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 12.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "23:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 12.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "09:40",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "13:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "17:20",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "21:20",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "11:40",
-       "sala": "9",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "15:30",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "19:20",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "23:10",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "15:10",
-       "sala": "6",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "10:40",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
        "ora": "14:30",
        "sala": "11",
        "tags": [],
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-23",
+       "data": "2026-12-24",
        "ora": "18:20",
        "sala": "11",
        "tags": [],
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-23",
-       "ora": "22:20",
-       "sala": "11",
+       "data": "2026-12-25",
+       "ora": "15:50"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "11:30"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "15:50"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "11:30"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "15:50"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "11:30"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "15:50"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:30"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "15:50"
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "20:30",
+       "sala": "7",
+       "tags": [
+        "V.O."
+       ],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "12:30"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "12:30"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "12:30"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "12:30"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "12:30"
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "15:30",
+       "sala": "9",
        "tags": [],
-       "prezzo": 11.7
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "16:50",
+       "sala": "7",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-24",
+       "ora": "19:10",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-25",
+       "ora": "23:00"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-26",
+       "ora": "23:00"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-27",
+       "ora": "23:00"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-28",
+       "ora": "23:00"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "23:00"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "14:40"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "19:30"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "20:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "22:20"
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "23:00"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22699",
-     "soloOggi": true
+     "soloOggi": false
     },
     {
      "id": "22440",
@@ -718,29 +1468,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-24",
-       "ora": "11:20",
-       "sala": "6",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "23:40",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "10:20",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
       {
        "data": "2026-12-24",
        "ora": "13:10",
@@ -771,15 +1498,24 @@
       },
       {
        "data": "2026-12-24",
-       "ora": "19:00"
+       "ora": "19:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-24",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-24",
-       "ora": "20:40"
+       "ora": "20:40",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-25",
@@ -960,19 +1696,24 @@
      "spettacoli": [
       {
        "data": "2026-12-24",
-       "ora": "10:10"
+       "ora": "14:40",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-24",
-       "ora": "14:40"
+       "ora": "17:50",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-24",
-       "ora": "17:50"
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "21:00"
+       "ora": "21:00",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-25",
@@ -1079,33 +1820,6 @@
      "soloOggi": false
     },
     {
-     "id": "22389",
-     "titolo": "Succederà Questa Notte",
-     "originale": "",
-     "genere": "",
-     "durata": 103,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "16:00",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-23",
-       "ora": "18:50",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22389",
-     "soloOggi": true
-    },
-    {
      "id": "22983",
      "titolo": "Hexe: Il Regno delle Streghe",
      "originale": "Hexed",
@@ -1116,15 +1830,17 @@
      "spettacoli": [
       {
        "data": "2026-12-24",
-       "ora": "10:30"
+       "ora": "14:10",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2026-12-24",
-       "ora": "14:10"
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-25",
@@ -1223,26 +1939,6 @@
      "soloOggi": false
     },
     {
-     "id": "22883",
-     "titolo": "La Notte delle Fragole",
-     "originale": "",
-     "genere": "",
-     "durata": 92,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/la-notte-delle-fragole/68935/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-23",
-       "ora": "19:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22883",
-     "soloOggi": true
-    },
-    {
      "id": "22780",
      "titolo": "Scrooge e gli Spiriti del Natale",
      "originale": "Ebenezer: A Christmas Carol",
@@ -1253,11 +1949,17 @@
      "spettacoli": [
       {
        "data": "2026-12-24",
-       "ora": "18:10"
+       "ora": "18:10",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-24",
-       "ora": "21:05"
+       "ora": "21:05",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-25",
@@ -1297,23 +1999,18 @@
      "scheda": "https://www.comingsoon.it/film/un-talento-per-il-crimine/69163/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-23",
-       "ora": "22:40",
-       "sala": "8",
+       "data": "2026-12-24",
+       "ora": "17:10",
+       "sala": "10",
        "tags": [],
-       "prezzo": 7.7
+       "prezzo": 9.7
       },
       {
        "data": "2026-12-24",
-       "ora": "10:00"
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "17:10"
-      },
-      {
-       "data": "2026-12-24",
-       "ora": "21:00"
+       "ora": "21:00",
+       "sala": "3",
+       "tags": [],
+       "prezzo": 9.7
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22585",
@@ -1330,15 +2027,8 @@
      "spettacoli": [
       {
        "data": "2026-12-24",
-       "ora": "10:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-24",
        "ora": "13:50",
-       "sala": "8",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
