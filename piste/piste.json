@@ -1,25 +1,25 @@
 {
- "aggiornato": "2026-12-25T16:55",
+ "aggiornato": "2026-12-25T16:57",
  "fonti": {
   "Abruzzo Parchi": {
    "ok": true,
-   "data": "2026-12-25T16:55"
+   "data": "2026-12-25T16:57"
   },
   "Skiinfo": {
    "ok": true,
-   "data": "2026-12-25T16:55"
+   "data": "2026-12-25T16:57"
   },
   "campofelice.it": {
    "ok": true,
-   "data": "2026-12-25T16:55"
+   "data": "2026-12-25T16:57"
   },
   "roccaraso.net": {
    "ok": true,
-   "data": "2026-12-25T16:55"
+   "data": "2026-12-25T16:57"
   },
   "ovindolimagnola.it": {
    "ok": true,
-   "data": "2026-12-25T16:55"
+   "data": "2026-12-25T16:57"
   }
  },
  "stazioni": [
@@ -31,600 +31,27 @@
    "sito": "https://roccaraso.net/impianti-e-piste/index.html",
    "webcam": "https://roccaraso.net/webcam-live/",
    "tel": "0864 62336",
-   "stato": "chiusa",
-   "testo": "Chiuso",
+   "stato": "sciabile",
+   "testo": "Aperto",
    "impianti": [
-    0,
+    15,
     23
    ],
    "piste": [
     13,
     80
    ],
-   "km": [
-    16,
-    86
-   ],
+   "km": null,
    "neve": [
     10,
     40
    ],
-   "neveFonte": "Abruzzo Parchi",
-   "avviso": "CABINOVIE TOPPE DEL TESORO E TAMES GRAVARE-TOPPE DEL TESORO APERTE ESCLUSIVAMENTE PER PEDONI",
+   "neveFonte": "",
+   "avviso": "",
    "apertura": null,
-   "elencoImpianti": [
-    {
-     "nome": "Valle Delle Gravare",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Gravare di Sotto",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Macchione",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Aremogna-T.del Tesoro",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:00",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Pallottieri",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Tappeto Aremogna",
-     "stato": "chiuso",
-     "tipo": "Tapis roulant",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Valle Verde 1",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:20",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Valle verde 2",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Aremogna-C.Rosse",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Crete Rosse 1",
-     "stato": "chiuso",
-     "tipo": "Skilift",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Vallone-Crete rosse",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "08:10-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Pratelletto",
-     "stato": "chiuso",
-     "tipo": "Skilift",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Vallone-M.Pratello",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Valloncello",
-     "stato": "chiuso",
-     "tipo": "Skilift",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Prato-Il Feudo",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Fontanile",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "orario": "08:10-16:45",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Tappeto MPratello",
-     "stato": "chiuso",
-     "tipo": "Tapis roulant",
-     "orario": "08:10-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Pratello-Crete rosse",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "08:15-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "T1 Gravare-T.del Tesoro",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:00",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "T2 Pizzalto-Gravare",
-     "stato": "chiuso",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Aremogna-Pizzalto",
-     "stato": "chiuso",
-     "tipo": "Seggiovia",
-     "orario": "07:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "Tappeto Pizzalto",
-     "stato": "chiuso",
-     "tipo": "Tapis roulant",
-     "orario": "07:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "Paradiso1 e Paradiso 2",
-     "stato": "chiuso",
-     "tipo": "Skilift",
-     "zona": "Pizzalto"
-    }
-   ],
-   "elencoPiste": [
-    {
-     "nome": "A5 Gravare Dx",
-     "stato": "preparazione",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A11 Macchione",
-     "stato": "preparazione",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A19 Pallottieri Dx",
-     "stato": "preparazione",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A20 Pallottieri Sx",
-     "stato": "preparazione",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A21 Campo Scuola",
-     "stato": "preparazione",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A22 V.Verde 1 Sx",
-     "stato": "preparazione",
-     "orario": "07:30-16:20",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B35 Racc. Crete Rosse",
-     "stato": "preparazione",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B40 Rossa",
-     "stato": "preparazione",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B54 Fontanile",
-     "stato": "preparazione",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B55 Campo scuola",
-     "stato": "preparazione",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A1 Vall. Gravare dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A2 Capriolo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A3 Vall. Gravare Sx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A4 Cardo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A6 Gravare Sx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A7 Variante Gravare",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A8 Lupo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A9 Variante Lupo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A10 Var. Macchione",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A12 Variante Azzurra",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A14 Nera",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A15 Azzurra",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A16 Azzurrina",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A18 Rossa",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A23 Coll. Pallottieri Sx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A24 Valle Verde 1 Dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A25 Ginepro",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A26 V.Verde 2 Dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A27 V.Verde 2 Sx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A28 Toppe del Tesoro",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A29 T.Tesoro - Giraffa",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A31 Rac.C.Rosse-V.Verde",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A32 Raccordo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A33 Raccordo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B36 Crete Rosse Dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B37 7 Bis",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B38 La Monica",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B39 Del Bosco",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B41 Pratelletto",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B42 Panoramica",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B43 Raccordo Panoramica",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B44 Racc. Pratellet. Esag.",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B45 Azzurra",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B46 Raccordo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B47 Direttissima",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B48 Valloncello Dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B49 Valloncello Sx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B50 Raccordo Valloncello",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B51 Variante Azzurra",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B52 Super Esse",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B53 Esse",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B56 Variante Bosco",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B57 Variante Crete Rosse",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B58 Racc. Pizzal. - Pratel.",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B59 Del Lago",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R1 Raccordo lupo-Gravare",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R2 Tunnel Lupo",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R3 Raccordo direzione Gravare",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R4 Raccordo curva A33",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R5 Variante V.Verde2dx",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R6 Variante Ginepro",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R7 Variante Super S alta",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "R8 Variante Super S bassa",
-     "stato": "chiuso",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "C64 Paradiso",
-     "stato": "preparazione",
-     "orario": "07:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C68 Racc. Pizzalto Aremogna",
-     "stato": "preparazione",
-     "orario": "07:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C69 Racc. Aremogna Pizzalto",
-     "stato": "preparazione",
-     "orario": "07:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C74 Baby Pizzalto Campo Scuola",
-     "stato": "preparazione",
-     "orario": "08:00-16:45",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C58 Racc. Pizzalto-Pratello",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C62 Orso sx",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C63 Direttissima",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C65 Gran Pista",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C66 Cucchiaino",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C67 Nordica",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C70 Canguro",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C71 Cielo Alto",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C72 Lago d'Avoli",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C73 Variante Lago d'Avoli",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C75 Variante Sx",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C76 Biancaneve",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    },
-    {
-     "nome": "C77 Paradiso Sx",
-     "stato": "chiuso",
-     "zona": "Pizzalto"
-    }
-   ],
-   "data": "2026-12-25T16:55",
-   "fonte": "roccaraso.net",
-   "url": "https://roccaraso.net/impianti-e-piste/index.html"
+   "data": "2026-12-25T09:54",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "campo-felice",
@@ -860,7 +287,7 @@
      "m": 680
     }
    ],
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "campofelice.it",
    "url": "https://www.campofelice.it/ita/impianti.php"
   },
@@ -1107,7 +534,7 @@
      "m": 307
     }
    ],
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "ovindolimagnola.it",
    "url": "https://ovindolimagnola.it/live/"
   },
@@ -1313,7 +740,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-monte-rotondo/bollettino-neve"
   },
@@ -1464,7 +891,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/terminillo/bollettino-neve"
   },
@@ -1485,7 +912,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-stella-leonessa/bollettino-neve"
   },
@@ -1506,7 +933,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campocatino/bollettino-neve"
   },
@@ -1527,7 +954,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-staffi/bollettino-neve"
   },
@@ -1548,7 +975,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-25T16:55",
+   "data": "2026-12-25T16:57",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/monte-livata/bollettino-neve"
   },
