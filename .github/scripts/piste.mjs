@@ -167,13 +167,16 @@ export function leggiOvindoli({ testo, impianti: ri, piste: rp }, ora) {
 
 /* ---------- unione ---------- */
 export function unisci(f, prima, ora) {
-  const oggi = ora.slice(0, 10);
+  const oggi = ora.slice(0, 10), h = +ora.slice(11, 13);
+  // Prima delle 9 e dopo le 16 "tutto fermo" vuol dire fuori orario, non stazione chiusa:
+  // si tiene l'ultimo dato della giornata, oppure il riepilogo.
+  if (h < 9 || h >= 16) for (const id in f.gestori) if (!f.gestori[id].impianti[0]) delete f.gestori[id];
   return STAZIONI.map(({ parchi, sk, ...st }) => {
     const vecchia = prima?.stazioni?.find((s) => s.id === st.id);
     let r = f.parchi?.[st.id]?.data ? f.parchi[st.id] : null;
     if (f.gestori?.[st.id]) r = f.gestori[st.id].neve ? f.gestori[st.id] : { ...f.gestori[st.id], neve: r?.neve, neveFonte: r?.neve?.some((x) => x != null) ? r.fonte : "" };
     // gestore irraggiungibile: se oggi l'avevamo già letto, vale ancora
-    else if (vecchia?.elencoImpianti && vecchia.data?.slice(0, 10) === oggi) r = vecchia;
+    else if (vecchia?.elencoImpianti && vecchia.impianti?.[0] && vecchia.data?.slice(0, 10) === oggi) r = vecchia;
     const sci = f.skAbruzzo?.[st.id] || f.skLazio?.[st.id] || {};
     if (!r && sci.impianti) r = { testo: "Aperto", impianti: sci.impianti, piste: sci.piste, data: ora, fonte: "Skiinfo", url: `https://www.skiinfo.it/${st.regione.toLowerCase()}/${sk}/bollettino-neve` };
     if (!r && sci.apertura) r = { testo: "Chiuso", data: ora, fonte: "Skiinfo", url: `https://www.skiinfo.it/${st.regione.toLowerCase()}/${sk}/bollettino-neve` };
