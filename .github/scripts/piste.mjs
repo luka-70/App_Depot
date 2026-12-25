@@ -5,8 +5,7 @@
 // Fonti, dalla più precisa alla più generica:
 //  1. siti dei gestori (Roccaraso, Ovindoli, Campo Felice): elenco di ogni impianto e pista
 //  2. abruzzoparchi.it: riepilogo di tutte le stazioni abruzzesi
-//  3. dovesciare.it: riepilogo di riserva, usato quando ha una data più recente
-//  4. skiinfo.it: stazioni del Lazio e date di apertura previste
+//  3. skiinfo.it: stazioni del Lazio e date di apertura previste
 // Se una fonte non risponde, per quella parte restano i dati precedenti con la loro data.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -16,8 +15,6 @@ const UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Geck
 
 export const URLS = {
   parchi: "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx",
-  dsAbruzzo: "https://www.dovesciare.it/bollettinoneve/regione/abruzzo",
-  dsLazio: "https://www.dovesciare.it/bollettinoneve/regione/lazio",
   skAbruzzo: "https://www.skiinfo.it/abruzzo/bollettino-neve",
   skLazio: "https://www.skiinfo.it/lazio/bollettino-neve",
   cfImpianti: "https://www.campofelice.it/ita/impianti.php",
@@ -26,31 +23,31 @@ export const URLS = {
   ovindoli: "https://ovindolimagnola.it/live/",
 };
 
-// parchi = come riconoscere la stazione su abruzzoparchi.it; ds / sk = nome nell'indirizzo di dovesciare.it / skiinfo.it
+// parchi = come riconoscere la stazione su abruzzoparchi.it; sk = nome nell'indirizzo di skiinfo.it
 export const STAZIONI = [
-  { id: "roccaraso", nome: "Roccaraso – Rivisondoli", luogo: "Aremogna, Monte Pratello, Pizzalto (AQ)", regione: "Abruzzo", parchi: /roccaraso/i, ds: "roccaraso", sk: "roccaraso-rivisondoli", sito: URLS.roccaraso, webcam: "https://roccaraso.net/webcam-live/", tel: "0864 62336" },
-  { id: "campo-felice", nome: "Campo Felice", luogo: "Rocca di Cambio (AQ)", regione: "Abruzzo", parchi: /campo felice/i, ds: "campo_felice", sk: "campo-felice", sito: URLS.cfImpianti, webcam: "https://campofelice.it/ita/webcam.html", tel: "0862 914507" },
-  { id: "ovindoli", nome: "Ovindoli Monte Magnola", luogo: "Ovindoli (AQ)", regione: "Abruzzo", parchi: /ovindoli/i, ds: "ovindoli", sk: "ovindoli", sito: URLS.ovindoli, webcam: "https://ovindolimagnola.it/live/#webcam", tel: "0863 705058" },
-  { id: "campo-imperatore", nome: "Campo Imperatore", luogo: "L'Aquila", regione: "Abruzzo", parchi: /campo imperatore/i, ds: "campo_imperatore", sk: "campo-imperatore", sito: "https://www.ilgransasso.it/piste-e-impianti/", tel: "0862 606143" },
-  { id: "pescasseroli", nome: "Pescasseroli", luogo: "Pescasseroli (AQ)", regione: "Abruzzo", parchi: /pescasseroli/i, ds: "pescasseroli", sk: "pescasseroli", sito: "https://www.sciareapescasseroli.it/impianti-piste.html", webcam: "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescasseroli.html", tel: "0863 910725" },
-  { id: "majelletta", nome: "Majelletta – Mammarosa", luogo: "Pretoro, Rapino (CH)", regione: "Abruzzo", parchi: /mammarosa/i, ds: "majelletta", sk: "passo-lanciano-majelletta", sito: "https://www.majellettawe.it/", tel: "0871 896160" },
+  { id: "roccaraso", nome: "Roccaraso – Rivisondoli", luogo: "Aremogna, Monte Pratello, Pizzalto (AQ)", regione: "Abruzzo", parchi: /roccaraso/i, sk: "roccaraso-rivisondoli", sito: URLS.roccaraso, webcam: "https://roccaraso.net/webcam-live/", tel: "0864 62336" },
+  { id: "campo-felice", nome: "Campo Felice", luogo: "Rocca di Cambio (AQ)", regione: "Abruzzo", parchi: /campo felice/i, sk: "campo-felice", sito: URLS.cfImpianti, webcam: "https://campofelice.it/ita/webcam.html", tel: "0862 914507" },
+  { id: "ovindoli", nome: "Ovindoli Monte Magnola", luogo: "Ovindoli (AQ)", regione: "Abruzzo", parchi: /ovindoli/i, sk: "ovindoli", sito: URLS.ovindoli, webcam: "https://ovindolimagnola.it/live/#webcam", tel: "0863 705058" },
+  { id: "campo-imperatore", nome: "Campo Imperatore", luogo: "L'Aquila", regione: "Abruzzo", parchi: /campo imperatore/i, sk: "campo-imperatore", sito: "https://www.ilgransasso.it/piste-e-impianti/", tel: "0862 606143" },
+  { id: "pescasseroli", nome: "Pescasseroli", luogo: "Pescasseroli (AQ)", regione: "Abruzzo", parchi: /pescasseroli/i, sk: "pescasseroli", sito: "https://www.sciareapescasseroli.it/impianti-piste.html", webcam: "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescasseroli.html", tel: "0863 910725" },
+  { id: "majelletta", nome: "Majelletta – Mammarosa", luogo: "Pretoro, Rapino (CH)", regione: "Abruzzo", parchi: /mammarosa/i, sk: "passo-lanciano-majelletta", sito: "https://www.majellettawe.it/", tel: "0871 896160" },
   { id: "passo-lanciano", nome: "Passo Lanciano", luogo: "Pretoro (CH)", regione: "Abruzzo", parchi: /marcantonio|passo lanciano/i, sito: "https://www.passolanciano.ski", webcam: "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/pescara/passalanciano.html", tel: "0871 896200" },
-  { id: "campo-di-giove", nome: "Campo di Giove", luogo: "Campo di Giove (AQ)", regione: "Abruzzo", parchi: /campo di giove/i, ds: "campo_di_giove", sk: "campo-di-giove-maiella", sito: "https://www.maiellaparkexperience.com", tel: "348 018 7350" },
-  { id: "pescocostanzo", nome: "Pescocostanzo – Vallefura", luogo: "Pescocostanzo (AQ)", regione: "Abruzzo", parchi: /vallefura/i, ds: "pescocostanzo", sk: "pescocostanzo", sito: "https://vallefura.it", tel: "351 810 0985" },
-  { id: "passo-godi", nome: "Scanno – Passo Godi", luogo: "Scanno (AQ)", regione: "Abruzzo", parchi: /passo godi/i, ds: "scanno", sk: "scanno-passo-godi" },
+  { id: "campo-di-giove", nome: "Campo di Giove", luogo: "Campo di Giove (AQ)", regione: "Abruzzo", parchi: /campo di giove/i, sk: "campo-di-giove-maiella", sito: "https://www.maiellaparkexperience.com", tel: "348 018 7350" },
+  { id: "pescocostanzo", nome: "Pescocostanzo – Vallefura", luogo: "Pescocostanzo (AQ)", regione: "Abruzzo", parchi: /vallefura/i, sk: "pescocostanzo", sito: "https://vallefura.it", tel: "351 810 0985" },
+  { id: "passo-godi", nome: "Scanno – Passo Godi", luogo: "Scanno (AQ)", regione: "Abruzzo", parchi: /passo godi/i, sk: "scanno-passo-godi" },
   { id: "monte-rotondo", nome: "Scanno – Monte Rotondo", luogo: "Scanno (AQ)", regione: "Abruzzo", sk: "scanno-monte-rotondo" },
-  { id: "camporotondo", nome: "Camporotondo", luogo: "Cappadocia (AQ)", regione: "Abruzzo", parchi: /camporotondo/i, ds: "campo_rotondo", sk: "cappadocia-campo-rotondo" },
+  { id: "camporotondo", nome: "Camporotondo", luogo: "Cappadocia (AQ)", regione: "Abruzzo", parchi: /camporotondo/i, sk: "cappadocia-campo-rotondo" },
   { id: "marsia", nome: "Marsia", luogo: "Tagliacozzo (AQ)", regione: "Abruzzo", parchi: /marsia/i },
-  { id: "prati-di-tivo", nome: "Prati di Tivo", luogo: "Pietracamela (TE)", regione: "Abruzzo", parchi: /prati di tivo/i, ds: "prati_tivo", sk: "prati-di-tivo", sito: "https://www.pratiditivo.it", tel: "0861 959605" },
-  { id: "prato-selva", nome: "Prato Selva", luogo: "Fano Adriano (TE)", regione: "Abruzzo", parchi: /prato selva/i, ds: "prato_selva" },
-  { id: "monte-piselli", nome: "Monte Piselli – San Giacomo", luogo: "Valle Castellana (TE)", regione: "Abruzzo", parchi: /monte piselli/i, ds: "monte_piselli" },
+  { id: "prati-di-tivo", nome: "Prati di Tivo", luogo: "Pietracamela (TE)", regione: "Abruzzo", parchi: /prati di tivo/i, sk: "prati-di-tivo", sito: "https://www.pratiditivo.it", tel: "0861 959605" },
+  { id: "prato-selva", nome: "Prato Selva", luogo: "Fano Adriano (TE)", regione: "Abruzzo", parchi: /prato selva/i, },
+  { id: "monte-piselli", nome: "Monte Piselli – San Giacomo", luogo: "Valle Castellana (TE)", regione: "Abruzzo", parchi: /monte piselli/i, },
   { id: "pizzoferrato", nome: "Pizzoferrato – Gamberale", luogo: "Pizzoferrato (CH)", regione: "Abruzzo", parchi: /pizzoferrato/i },
-  { id: "terminillo", nome: "Terminillo", luogo: "Pian de' Valli (RI)", regione: "Lazio", ds: "terminillo", sk: "terminillo", sito: "https://www.funiviaterminillo.it/", tel: "0746 261129" },
-  { id: "campo-stella", nome: "Campo Stella", luogo: "Leonessa (RI)", regione: "Lazio", ds: "leonessa", sk: "campo-stella-leonessa" },
-  { id: "campocatino", nome: "Campocatino", luogo: "Guarcino (FR)", regione: "Lazio", ds: "campocatino", sk: "campocatino" },
-  { id: "campo-staffi", nome: "Campo Staffi", luogo: "Filettino (FR)", regione: "Lazio", ds: "campo_staffi", sk: "campo-staffi" },
-  { id: "livata", nome: "Monte Livata", luogo: "Subiaco (RM)", regione: "Lazio", ds: "livata", sk: "monte-livata" },
-  { id: "selvarotonda", nome: "Selvarotonda", luogo: "Cittareale (RI)", regione: "Lazio", ds: "selvarotonda" },
+  { id: "terminillo", nome: "Terminillo", luogo: "Pian de' Valli (RI)", regione: "Lazio", sk: "terminillo", sito: "https://www.funiviaterminillo.it/", tel: "0746 261129" },
+  { id: "campo-stella", nome: "Campo Stella", luogo: "Leonessa (RI)", regione: "Lazio", sk: "campo-stella-leonessa" },
+  { id: "campocatino", nome: "Campocatino", luogo: "Guarcino (FR)", regione: "Lazio", sk: "campocatino" },
+  { id: "campo-staffi", nome: "Campo Staffi", luogo: "Filettino (FR)", regione: "Lazio", sk: "campo-staffi" },
+  { id: "livata", nome: "Monte Livata", luogo: "Subiaco (RM)", regione: "Lazio", sk: "monte-livata" },
+  { id: "selvarotonda", nome: "Selvarotonda", luogo: "Cittareale (RI)", regione: "Lazio", },
 ];
 
 /* ---------- testo ---------- */
@@ -99,19 +96,6 @@ export function leggiParchi(html) {
     };
   }
   if (Object.keys(out).length < 5) throw new Error("pagina cambiata: stazioni non riconosciute");
-  return out;
-}
-export function leggiDovesciare(html) {
-  const out = {};
-  for (const r of righeTab(html)) {
-    const slug = (r.html.match(/\/bollettinoneve\/([a-z_]+)["'?#]/) || [])[1];
-    const st = slug && STAZIONI.find((s) => s.ds === slug);
-    const data = dataIt(r.celle.join(" "));
-    if (!st || !data || out[st.id]) continue;
-    const su = r.celle.map((c) => coppia(c, /([\d.,]+)\s*su\s*([\d.,]+)/)).filter(Boolean);
-    const n = r.celle.slice(1, 3).map((c) => /^\d+$/.test(c) ? +c : null);
-    out[st.id] = { testo: su[0]?.[0] > 0 ? "Aperto" : "Chiuso", neve: n, impianti: su[0] || null, km: su[1] || null, piste: null, data, fonte: "Dove Sciare", url: `https://www.dovesciare.it/bollettinoneve/${slug}` };
-  }
   return out;
 }
 export function leggiSkiinfo(html, regione, oggi) {
@@ -175,7 +159,7 @@ export function leggiOvindoli({ testo, impianti: ri, piste: rp }, ora) {
   const impianti = coppia(t, /(\d+)\s*\/\s*(\d+)\s*Impianti aperti/i), piste = coppia(t, /(\d+)\s*\/\s*(\d+)\s*Piste aperte/i);
   if (!impianti || !piste) throw new Error("riepilogo non trovato");
   const el = (rr) => rr.map((r) => {
-    const stato = r.celle.find((c) => RX_STATO.test(c.trim())), l = r.celle.join(" ").match(/Lunghezza\s*([\d.]+)\s*m/i);
+    const stato = r.celle.find((c) => RX_STATO.test(c.trim())), l = r.celle.slice(1).map((c) => c.match(/^(?:Lunghezza)?\s*([\d.]+)\s*m$/i)).find(Boolean);
     return stato && r.nome ? { nome: [r.sigla, r.nome].filter(Boolean).join(" "), tipo: r.tipo, stato: fase(stato), ...(l ? { m: metri(l[1]) } : {}) } : null;
   }).filter(Boolean);
   return { testo: impianti[0] ? "Aperto" : "Chiuso", impianti, piste, neve: coppia(t, /(\d+)\s*[–-]\s*(\d+)\s*cm/) || [null, null], km: coppia(t, /([\d,]+)\s*\/\s*([\d,]+)\s*km/i), elencoImpianti: el(ri), elencoPiste: el(rp), data: ora, fonte: "ovindolimagnola.it", url: URLS.ovindoli };
@@ -184,13 +168,9 @@ export function leggiOvindoli({ testo, impianti: ri, piste: rp }, ora) {
 /* ---------- unione ---------- */
 export function unisci(f, prima, ora) {
   const oggi = ora.slice(0, 10);
-  return STAZIONI.map(({ parchi, ds, sk, ...st }) => {
+  return STAZIONI.map(({ parchi, sk, ...st }) => {
     const vecchia = prima?.stazioni?.find((s) => s.id === st.id);
-    const riepiloghi = [f.parchi?.[st.id], f.dsAbruzzo?.[st.id], f.dsLazio?.[st.id]].filter((x) => x?.data);
-    // a parità di giorno vince la prima fonte dell'elenco
-    let r = riepiloghi.reduce((a, b) => !a || b.data.slice(0, 10) > a.data.slice(0, 10) ? b : a, null);
-    // "chiuso per la stagione" resta valido finché un'altra fonte non segnala impianti aperti
-    if (/stagione/i.test(f.parchi?.[st.id]?.testo || "") && !r.impianti?.[0]) r = f.parchi[st.id];
+    let r = f.parchi?.[st.id]?.data ? f.parchi[st.id] : null;
     if (f.gestori?.[st.id]) r = f.gestori[st.id].neve ? f.gestori[st.id] : { ...f.gestori[st.id], neve: r?.neve, neveFonte: r?.neve?.some((x) => x != null) ? r.fonte : "" };
     // gestore irraggiungibile: se oggi l'avevamo già letto, vale ancora
     else if (vecchia?.elencoImpianti && vecchia.data?.slice(0, 10) === oggi) r = vecchia;
@@ -222,9 +202,12 @@ async function get(url, n = 3) {
   }
 }
 async function conBrowser(fn) {
+  try { return await apri(fn); } catch (e) { console.warn("riprovo:", e.message); await sleep(8000); return apri(fn); }
+}
+async function apri(fn) {
   const { default: pp } = await import("puppeteer-core");
   const b = await pp.launch({ channel: "chrome", headless: true, args: ["--no-sandbox"] });
-  try { const p = await b.newPage(); await p.setUserAgent(UA); await p.setViewport({ width: 1200, height: 900 }); return await fn(p); } finally { await b.close(); }
+  try { const p = await b.newPage(); await p.setViewport({ width: 1200, height: 900 }); return await fn(p); } finally { await b.close(); }
 }
 const clicca = (p, nome) => p.evaluate((n) => { const e = [...document.querySelectorAll("button,[role=tab]")].find((x) => x.textContent.trim().toLowerCase() === n); if (!e) throw new Error("scheda " + n + " non trovata"); e.click(); }, nome);
 export const paginaRoccaraso = (p) => (async () => {
@@ -253,7 +236,6 @@ export async function raccogli(rete, prima, ora = adesso()) {
     catch (e) { fonti[nome] = { ok: false, data: prima?.fonti?.[nome]?.data || null, errore: String(e.message).slice(0, 120) }; console.warn(`! ${nome}: ${e.message}`); }
   };
   await prova("Abruzzo Parchi", async () => { f.parchi = leggiParchi(await rete.get(URLS.parchi)); });
-  await prova("Dove Sciare", async () => { f.dsAbruzzo = leggiDovesciare(await rete.get(URLS.dsAbruzzo)); f.dsLazio = leggiDovesciare(await rete.get(URLS.dsLazio)); });
   await prova("Skiinfo", async () => {
     f.skLazio = leggiSkiinfo(await rete.get(URLS.skLazio), "lazio", oggi); f.skAbruzzo = leggiSkiinfo(await rete.get(URLS.skAbruzzo), "abruzzo", oggi);
     if (!Object.keys(f.skLazio).length) throw new Error("pagina cambiata: stazioni del Lazio non riconosciute");
