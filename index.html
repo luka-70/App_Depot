@@ -10,14 +10,14 @@
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --snow:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --piste:#1746d1; --snow:#ffffff;
   --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --snow:#dfe8f0;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --piste:#86a5ff; --snow:#dfe8f0;
   --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -66,6 +66,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <a href="percorso-meteo/" style="--c:var(--meteo)">Meteo</a>
     <a href="orari-gare/" style="--c:var(--gare)">Gare</a>
     <a href="sci/" style="--c:var(--sci)">Sci</a>
+    <a href="piste/" style="--c:var(--piste)">Piste</a>
     <a href="cinema/" style="--c:var(--cinema)">Cinema</a>
     <a href="ristoranti/" style="--c:var(--risto)">Ristoranti</a>
     <a href="film/" style="--c:var(--film)">Film e serie</a>
@@ -189,6 +190,22 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
         <div class="tag">Sci alpino · TV</div>
         <h2>Coppa del Mondo di sci</h2>
         <p>Tutte le gare della stagione 2026/27, uomini e donne, in ora italiana con il canale Rai. Si possono esportare nel calendario.</p>
+        <span class="go">Apri l'app →</span>
+      </div>
+    </a>
+    <!-- PISTE APERTE -->
+    <a class="card" href="piste/" style="--c:var(--piste)">
+      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Montagne innevate con una seggiovia">
+        <rect width="320" height="180" fill="var(--piste)"/>
+        <path d="M0 130 60 80l40 30L170 40l60 60 40-24 50 40v64H0Z" fill="#fff" opacity=".3"/>
+        <path d="M0 160 90 118l60 28 80-48 90 44v38H0Z" fill="#fff"/>
+        <path d="M0 96 320 30" stroke="#fff" stroke-width="3"/>
+        <g fill="#ff7a3d" stroke="#fff" stroke-width="2"><path d="M50 86v14M130 69v14M210 53v14M286 37v14"/><rect x="40" y="100" width="20" height="16" rx="3"/><rect x="120" y="83" width="20" height="16" rx="3"/><rect x="200" y="67" width="20" height="16" rx="3"/><rect x="276" y="51" width="20" height="16" rx="3"/></g>
+      </svg>
+      <div class="body">
+        <div class="tag">Neve · Impianti</div>
+        <h2>Piste aperte</h2>
+        <p>Impianti e piste aperte nelle stazioni sciistiche di Lazio e Abruzzo, con orari, neve e prossime aperture.</p>
         <span class="go">Apri l'app →</span>
       </div>
     </a>

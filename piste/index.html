@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piste aperte Lazio e Abruzzo</title>
+<meta name="claude:search" content="Bollettino degli impianti di risalita e delle piste da sci aperte nelle stazioni di Lazio e Abruzzo. Si filtra per regione, si vedono solo le stazioni aperte e si apre ogni stazione per l'elenco di seggiovie, cabinovie e piste con stato e orari. Fascia blu con montagne e seggiole arancioni sulla fune.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1026);--ink:light-dark(#101a3a,#eef2ff);--mut:light-dark(#525c7c,#a5b0d6);--line:light-dark(#d5d9e6,#29335c);--sky:light-dark(#1746d1,#15308f);--on:light-dark(#e0440a,#ff7a3d);--off:light-dark(#b9c0d6,#46527f);--h:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--h);line-height:1.05;margin:0}
+a{color:inherit;text-underline-offset:3px}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sky);color:#fff;position:relative;padding:18px 0 clamp(96px,17vw,170px);overflow:hidden}
+.home{display:none;min-height:44px;align-items:center;text-decoration:none;font-weight:600}
+.top h1{font-size:clamp(36px,8vw,60px);font-weight:800;max-width:15ch;margin:6px 0 10px}
+.top p{margin:0;max-width:52ch}
+.top svg{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(110px,19vw,200px);display:block}
+</style>
+<header class="top">
+  <div class="w">
+    <a class="home" id="home" href="../">← Le app di Luca</a>
+    <h1 id="titolo">Piste aperte in Lazio e Abruzzo</h1>
+    <p id="quando">Carico il bollettino…</p>
+  </div>
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 130 60l90 50L360 20l110 90 90-46 130 76L850 34l120 84 90-40 140 70v52H0Z" fill="#fff" opacity=".28"/>
+    <path d="M0 170 180 110l120 46L470 84l150 82 150-60 160 70 130-46 140 44v26H0Z" fill="var(--bg)"/>
+  </svg>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.bar button{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:6px;background:none;color:inherit;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.old{background:var(--on);color:light-dark(#fff,#1a0a02);padding:12px 14px;border-radius:6px;margin:16px 0 0;font-weight:500}
+h2{font-size:30px;font-weight:700;margin:34px 0 4px}
+h2+p{margin:0 0 6px;color:var(--mut)}
+.st{border-top:2px solid var(--ink);padding:18px 0 22px}
+.st .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.st h3{font-size:clamp(28px,6vw,38px);font-weight:800}
+.st .luogo,.nota{color:var(--mut);font-size:15px}
+.num{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin:14px 0 4px}
+.num b{display:block;font:800 44px/1 var(--h);font-variant-numeric:tabular-nums}
+.num b small{font-size:24px;font-weight:600;color:var(--mut)}
+.num .si b{color:var(--on)}
+.fune{display:flex;flex-wrap:wrap;gap:12px 0;margin:14px 0 6px;padding:0}
+.fune i{flex:0 0 22px;height:25px;border-top:3px solid var(--ink);position:relative}
+.fune i::before{content:"";position:absolute;left:10px;top:0;width:2px;height:9px;background:var(--ink)}
+.fune i::after{content:"";position:absolute;left:4px;top:8px;width:14px;height:14px;border-radius:3px;border:2px solid var(--off)}
+.fune i.on::after{background:var(--on);border-color:var(--on)}
+.avv{margin:12px 0;padding-left:0;font-weight:500}
+details{margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:9px;height:9px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(45deg)}
+ul{list-style:none;margin:0;padding:0}
+.lista{columns:2 300px;column-gap:36px}
+.lista li{break-inside:avoid;display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.lista li::before{content:"";width:12px;height:12px;border-radius:3px;border:2px solid var(--off)}
+.lista li.aperto::before{background:var(--on);border-color:var(--on)}
+.lista li.preparazione::before{border-color:var(--on)}
+.lista li:not(.aperto){color:var(--mut)}
+.lista small{color:var(--mut);font-size:14px;display:block}
+.lista span:last-child{font-size:15px;font-variant-numeric:tabular-nums}
+.link{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.link a,.link span{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+.riga{border-top:1px solid var(--line);padding:4px 0}
+.riga summary{padding:8px 0;align-items:baseline}
+.riga summary>span{flex:1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.riga strong{font:700 22px/1.2 var(--h)}
+.riga em{font-style:normal;font-weight:500;color:var(--mut)}
+.riga em.pr{color:var(--on)}
+.riga>div{padding:0 0 10px 19px}
+.riga>div p{margin:0 0 4px}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:18px 0 40px;font-size:15px}
+footer p{margin:0 0 10px;max-width:70ch}
+</style>
+<main class="w">
+  <div class="bar" role="group" aria-label="Filtri">
+    <button id="r-tutte" data-r="" aria-pressed="true">Tutte</button>
+    <button id="r-abruzzo" data-r="Abruzzo" aria-pressed="false">Abruzzo</button>
+    <button id="r-lazio" data-r="Lazio" aria-pressed="false">Lazio</button>
+    <button id="solo" aria-pressed="false">Solo aperte</button>
+  </div>
+  <div id="avviso"></div>
+  <div id="out" aria-live="polite"></div>
+  <footer>
+    <p>Vento e maltempo possono fermare gli impianti in pochi minuti: prima di partire controlla il sito della stazione o telefona.</p>
+    <p id="fonti"></p>
+  </footer>
+</main>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safe = (u) => /^https?:\/\//.test(u || "") ? esc(u) : "";
+if (/github\.io$/.test(location.hostname)) $("home").style.display = "inline-flex";
+
+let D = null, F = { r: "", solo: false };
+try { F = { ...F, ...JSON.parse(localStorage.getItem("piste-filtri") || "{}") }; } catch {}
+
+const oggi = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+const MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const giorno = (d) => { const [, m, g] = d.slice(0, 10).split("-").map(Number); return `${g === 1 ? "1º" : g} ${MESI[m - 1]}`; };
+const quando = (d) => (d.slice(0, 10) === oggi() ? "oggi" : `il ${giorno(d)}`) + (d[10] ? ` alle ${d.slice(11, 16)}` : "");
+const n1 = (x) => String(x).replace(".", ",");
+const quota = (v) => `${n1(v[0])}<small>/${n1(v[1])}</small>`;
+const neve = (n) => n[1] == null && n[0] == null ? "" : n[0] == null ? `max ${n[1]} cm` : n[1] == null ? `min ${n[0]} cm` : n[0] === n[1] ? `${n[0]} cm` : `${n[0]}–${n[1]} cm`;
+const mappa = (s) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(s.nome.replace(/–.*/, "") + " impianti sci " + s.luogo.replace(/\(.*/, ""))}`;
+const link = (s) => `<div class="link">${[[s.sito, "Sito stazione"], [s.webcam, "Webcam"], [mappa(s), "Indicazioni"]].filter((x) => safe(x[0])).map(([u, t]) => `<a href="${safe(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}${s.tel ? `<a href="tel:+39${esc(s.tel.replace(/\s/g, ""))}">Tel. ${esc(s.tel)}</a>` : ""}</div>`;
+const fonte = (s) => s.data ? `<p class="nota">Dato ${s.data.slice(0, 10) === oggi() ? "di" : "del"} ${s.data.slice(0, 10) === oggi() ? quando(s.data) : quando(s.data).slice(3)}, da <a href="${safe(s.url)}" target="_blank" rel="noopener">${esc(s.fonte)}</a></p>` : "";
+
+const ORD = { aperto: 0, preparazione: 1, chiuso: 2 };
+const elenco = (v, nome, chiave, aperto) => {
+  if (!v?.length) return "";
+  const a = v.filter((x) => x.stato === "aperto").length;
+  const li = [...v].sort((x, y) => ORD[x.stato] - ORD[y.stato]).map((x) => {
+    const sotto = [x.tipo, x.m && `${x.m.toLocaleString("it-IT")} m`].filter(Boolean).join(", ");
+    return `<li class="${esc(x.stato)}"><span>${esc(x.nome)}${sotto ? `<small>${esc(sotto)}</small>` : ""}</span><span>${x.stato === "aperto" ? esc(x.orario || "aperto") : x.stato === "preparazione" ? "in preparazione" : "chiuso"}</span></li>`;
+  }).join("");
+  return `<details data-k="${chiave}"${aperto.has(chiave) ? " open" : ""}><summary>${nome}: ${a} su ${v.length}</summary><ul class="lista">${li}</ul></details>`;
+};
+
+const grande = (s, ap) => {
+  const cella = (v, t, si) => v ? `<div${si ? ' class="si"' : ""}><b>${v}</b>${t}</div>` : "";
+  return `<article class="st"><div class="head"><h3>${esc(s.nome)}</h3><span class="luogo">${esc(s.luogo)}</span></div>
+  ${s.impianti && s.impianti[1] <= 40 ? `<div class="fune" role="img" aria-label="${s.impianti[0]} impianti aperti su ${s.impianti[1]}">${Array.from({ length: s.impianti[1] }, (_, i) => `<i${i < s.impianti[0] ? ' class="on"' : ""}></i>`).join("")}</div>` : ""}
+  <div class="num">${cella(s.impianti && quota(s.impianti), "impianti aperti", 1)}${cella(s.piste && quota(s.piste), "piste aperte", 1)}${cella(s.km && quota(s.km), "km di piste")}${cella(neve(s.neve).replace(" cm", "<small> cm</small>"), "neve al suolo" + (s.neveFonte ? `<br><span class="nota">da ${esc(s.neveFonte)}</span>` : ""))}</div>
+  ${s.avviso ? `<p class="avv">Avviso della stazione: ${esc(frase(s.avviso))}</p>` : ""}
+  ${elenco(s.elencoImpianti, "Impianti", s.id + "-i", ap)}${elenco(s.elencoPiste, "Piste", s.id + "-p", ap)}
+  ${link(s)}${fonte(s)}</article>`;
+};
+// gli avvisi arrivano spesso tutti in maiuscolo
+const frase = (t) => t.split(/(?<=\.) /).map((x) => x === x.toUpperCase() ? x[0] + x.slice(1).toLowerCase() : x).join(" ");
+
+const riga = (s, ap) => {
+  const et = s.apertura ? `<em class="pr">apertura prevista ${s.apertura === oggi() ? "oggi" : giorno(s.apertura)}</em>` : `<em>${s.stato === "stagione" ? "chiusa per la stagione" : s.stato === "nd" ? "nessun dato" : "chiusa"}</em>`;
+  const c = [s.impianti && `Impianti ${s.impianti[0]} su ${s.impianti[1]}`, s.piste && `piste ${s.piste[0]} su ${s.piste[1]}`, s.km && `km di piste ${n1(s.km[0])} su ${n1(s.km[1])}`].filter(Boolean).join(", ");
+  return `<details class="riga" data-k="${s.id}"${ap.has(s.id) ? " open" : ""}><summary><span><strong>${esc(s.nome)}</strong>${et}</span></summary><div><p>${esc(s.luogo)}</p>${c ? `<p>${c}</p>` : ""}${s.stato === "nd" ? "<p>Nessuna delle fonti pubblica un bollettino per questa stazione.</p>" : ""}${link(s)}${fonte(s)}</div></details>`;
+};
+
+function disegna() {
+  const ap = new Set([...document.querySelectorAll("details[open]")].map((d) => d.dataset.k));
+  document.querySelectorAll("[data-r]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === F.r));
+  $("solo").setAttribute("aria-pressed", F.solo);
+  const v = D.stazioni.filter((s) => !F.r || s.regione === F.r), di = (...st) => v.filter((s) => st.includes(s.stato));
+  const sc = di("sciabile").sort((a, b) => (b.piste?.[0] ?? 0) - (a.piste?.[0] ?? 0)), im = di("impianti");
+  const pr = di("chiusa", "nd").filter((s) => s.apertura).sort((a, b) => a.apertura.localeCompare(b.apertura) || a.nome.localeCompare(b.nome));
+  const ch = di("chiusa", "stagione", "nd").filter((s) => !s.apertura).sort((a, b) => ["chiusa", "stagione", "nd"].indexOf(a.stato) - ["chiusa", "stagione", "nd"].indexOf(b.stato));
+  const dove = F.r === "Lazio" ? "nel Lazio" : F.r === "Abruzzo" ? "in Abruzzo" : "tra Lazio e Abruzzo", tardi = D.aggiornato.slice(0, 10) !== oggi();
+  $("titolo").textContent = sc.length ? `${tardi ? "Piste aperte" : "Si scia"} in ${sc.length} ${sc.length > 1 ? "stazioni" : "stazione"} ${dove}` : `Nessuna pista aperta ${dove}`;
+  $("quando").textContent = `Bollettino raccolto ${quando(D.aggiornato)}. ${v.length} stazioni controllate.`;
+  $("avviso").innerHTML = tardi ? `<p class="old">Questi dati sono del ${giorno(D.aggiornato)}: la situazione di oggi può essere diversa.</p>` : "";
+  let h = "";
+  if (sc.length) h += `<h2>Dove si scia</h2>` + sc.map((s) => grande(s, ap)).join("");
+  if (im.length) h += `<h2>Impianti aperti, piste chiuse</h2><p>Gli impianti girano ma nessuna pista risulta aperta.</p>` + im.map((s) => grande(s, ap)).join("");
+  if (!F.solo && pr.length) h += `<h2>Prossime aperture</h2><p>Date indicate da Skiinfo: senza neve possono slittare.</p>` + pr.map((s) => riga(s, ap)).join("");
+  if (!F.solo && ch.length) h += `<h2>Chiuse, senza data di apertura</h2>` + ch.map((s) => riga(s, ap)).join("");
+  if (F.solo && !sc.length && !im.length) h = `<h2>Tutto chiuso ${dove}</h2><p>Togli il filtro “Solo aperte” per vedere le prossime aperture.</p>`;
+  $("out").innerHTML = h;
+  const giu = Object.entries(D.fonti).filter(([, f]) => !f.ok).map(([n]) => n);
+  $("fonti").textContent = `Fonti: ${Object.keys(D.fonti).join(", ")}.` + (giu.length ? ` All'ultimo controllo non hanno risposto: ${giu.join(", ")}.` : "");
+}
+const salva = () => { try { localStorage.setItem("piste-filtri", JSON.stringify(F)); } catch {} if (D) disegna(); };
+document.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { F.r = b.dataset.r; salva(); }));
+$("solo").addEventListener("click", () => { F.solo = !F.solo; salva(); });
+
+const carica = () => fetch("piste.json?t=" + Date.now(), { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw 0; return r.json(); })
+  .then((d) => { D = d; disegna(); })
+  .catch(() => { if (!D) { $("quando").textContent = "Il bollettino non si carica. Controlla la connessione e riapri la pagina."; } });
+carica();
+// quando si torna sulla pagina dopo un po', ricarica i dati
+let ult = Date.now();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - ult > 6e5) { ult = Date.now(); carica(); } });
+}
+</script>
+</body>
+</html>

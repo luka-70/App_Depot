@@ -1,0 +1,1605 @@
+{
+ "aggiornato": "2026-12-25T14:35",
+ "fonti": {
+  "Abruzzo Parchi": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  },
+  "Dove Sciare": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  },
+  "Skiinfo": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  },
+  "campofelice.it": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  },
+  "roccaraso.net": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  },
+  "ovindolimagnola.it": {
+   "ok": true,
+   "data": "2026-12-25T14:35"
+  }
+ },
+ "stazioni": [
+  {
+   "id": "roccaraso",
+   "nome": "Roccaraso – Rivisondoli",
+   "luogo": "Aremogna, Monte Pratello, Pizzalto (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://roccaraso.net/impianti-e-piste/index.html",
+   "webcam": "https://roccaraso.net/webcam-live/",
+   "tel": "0864 62336",
+   "stato": "sciabile",
+   "testo": "Aperto",
+   "impianti": [
+    15,
+    23
+   ],
+   "piste": [
+    13,
+    80
+   ],
+   "km": [
+    16,
+    86
+   ],
+   "neve": [
+    10,
+    40
+   ],
+   "neveFonte": "Abruzzo Parchi",
+   "avviso": "Neve tecnica in pista. CABINOVIE TOPPE DEL TESORO E TAMES GRAVARE-TOPPE DEL TESORO APERTE ESCLUSIVAMENTE PER PEDONI",
+   "apertura": null,
+   "elencoImpianti": [
+    {
+     "nome": "Gravare di Sotto",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Macchione",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Aremogna-T.del Tesoro",
+     "stato": "aperto",
+     "tipo": "Cabinovia",
+     "orario": "08:00-16:00",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pallottieri",
+     "stato": "aperto",
+     "tipo": "Cabinovia",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Tappeto Aremogna",
+     "stato": "aperto",
+     "tipo": "Tapis roulant",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Valle Verde 1",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "07:30-16:20",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Aremogna-C.Rosse",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Vallone-Crete rosse",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "08:10-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Fontanile",
+     "stato": "aperto",
+     "tipo": "Cabinovia",
+     "orario": "08:10-16:45",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Tappeto MPratello",
+     "stato": "aperto",
+     "tipo": "Tapis roulant",
+     "orario": "08:10-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pratello-Crete rosse",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "08:15-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "T1 Gravare-T.del Tesoro",
+     "stato": "aperto",
+     "tipo": "Cabinovia",
+     "orario": "08:00-16:00",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "T2 Pizzalto-Gravare",
+     "stato": "aperto",
+     "tipo": "Cabinovia",
+     "orario": "08:00-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Valle Delle Gravare",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Valle verde 2",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Crete Rosse 1",
+     "stato": "chiuso",
+     "tipo": "Skilift",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pratelletto",
+     "stato": "chiuso",
+     "tipo": "Skilift",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Vallone-M.Pratello",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Valloncello",
+     "stato": "chiuso",
+     "tipo": "Skilift",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Prato-Il Feudo",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Aremogna-Pizzalto",
+     "stato": "aperto",
+     "tipo": "Seggiovia",
+     "orario": "07:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "Tappeto Pizzalto",
+     "stato": "aperto",
+     "tipo": "Tapis roulant",
+     "orario": "07:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "Paradiso1 e Paradiso 2",
+     "stato": "chiuso",
+     "tipo": "Skilift",
+     "zona": "Pizzalto"
+    }
+   ],
+   "elencoPiste": [
+    {
+     "nome": "A5 Gravare Dx",
+     "stato": "aperto",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A11 Macchione",
+     "stato": "aperto",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A19 Pallottieri Dx",
+     "stato": "aperto",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A21 Campo Scuola",
+     "stato": "aperto",
+     "orario": "07:30-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A22 V.Verde 1 Sx",
+     "stato": "aperto",
+     "orario": "07:30-16:20",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B35 Racc. Crete Rosse",
+     "stato": "aperto",
+     "orario": "08:00-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B40 Rossa",
+     "stato": "aperto",
+     "orario": "08:00-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B54 Fontanile",
+     "stato": "aperto",
+     "orario": "08:00-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B55 Campo scuola",
+     "stato": "aperto",
+     "orario": "08:00-16:30",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A20 Pallottieri Sx",
+     "stato": "preparazione",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A1 Vall. Gravare dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A2 Capriolo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A3 Vall. Gravare Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A4 Cardo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A6 Gravare Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A7 Variante Gravare",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A8 Lupo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A9 Variante Lupo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A10 Var. Macchione",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A12 Variante Azzurra",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A14 Nera",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A15 Azzurra",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A16 Azzurrina",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A18 Rossa",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A23 Coll. Pallottieri Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A24 Valle Verde 1 Dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A25 Ginepro",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A26 V.Verde 2 Dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A27 V.Verde 2 Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A28 Toppe del Tesoro",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A29 T.Tesoro - Giraffa",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A31 Rac.C.Rosse-V.Verde",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A32 Raccordo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A33 Raccordo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B36 Crete Rosse Dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B37 7 Bis",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B38 La Monica",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B39 Del Bosco",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B41 Pratelletto",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B42 Panoramica",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B43 Raccordo Panoramica",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B44 Racc. Pratellet. Esag.",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B45 Azzurra",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B46 Raccordo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B47 Direttissima",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B48 Valloncello Dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B49 Valloncello Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B50 Raccordo Valloncello",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B51 Variante Azzurra",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B52 Super Esse",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B53 Esse",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B56 Variante Bosco",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B57 Variante Crete Rosse",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B58 Racc. Pizzal. - Pratel.",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B59 Del Lago",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R1 Raccordo lupo-Gravare",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R2 Tunnel Lupo",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R3 Raccordo direzione Gravare",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R4 Raccordo curva A33",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R5 Variante V.Verde2dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R6 Variante Ginepro",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R7 Variante Super S alta",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "R8 Variante Super S bassa",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "C64 Paradiso",
+     "stato": "aperto",
+     "orario": "07:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C68 Racc. Pizzalto Aremogna",
+     "stato": "aperto",
+     "orario": "07:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C69 Racc. Aremogna Pizzalto",
+     "stato": "aperto",
+     "orario": "07:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C74 Baby Pizzalto Campo Scuola",
+     "stato": "aperto",
+     "orario": "08:00-16:45",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C58 Racc. Pizzalto-Pratello",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C62 Orso sx",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C63 Direttissima",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C65 Gran Pista",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C66 Cucchiaino",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C67 Nordica",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C70 Canguro",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C71 Cielo Alto",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C72 Lago d'Avoli",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C73 Variante Lago d'Avoli",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C75 Variante Sx",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C76 Biancaneve",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    },
+    {
+     "nome": "C77 Paradiso Sx",
+     "stato": "chiuso",
+     "zona": "Pizzalto"
+    }
+   ],
+   "data": "2026-12-25T14:35",
+   "fonte": "roccaraso.net",
+   "url": "https://roccaraso.net/impianti-e-piste/index.html"
+  },
+  {
+   "id": "campo-felice",
+   "nome": "Campo Felice",
+   "luogo": "Rocca di Cambio (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://www.campofelice.it/ita/impianti.php",
+   "webcam": "https://campofelice.it/ita/webcam.html",
+   "tel": "0862 914507",
+   "stato": "sciabile",
+   "testo": "Aperto",
+   "impianti": [
+    6,
+    14
+   ],
+   "piste": [
+    6,
+    24
+   ],
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "elencoImpianti": [
+    {
+     "nome": "Brecciara",
+     "stato": "aperto",
+     "m": 948,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Monterotondo",
+     "stato": "chiuso",
+     "m": 847,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Campo Felice",
+     "stato": "aperto",
+     "m": 1266,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Cisterna",
+     "stato": "aperto",
+     "m": 1000,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Nibbio",
+     "stato": "chiuso",
+     "m": 1008,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Scuola",
+     "stato": "aperto",
+     "m": 482,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Cerchiare",
+     "stato": "chiuso",
+     "m": 761,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Pista Dick",
+     "stato": "aperto",
+     "m": 382,
+     "tipo": "Skilift"
+    },
+    {
+     "nome": "Colle Sinistro",
+     "stato": "chiuso",
+     "m": 450,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Colle Destro",
+     "stato": "chiuso",
+     "m": 639,
+     "tipo": "Seggiovia"
+    },
+    {
+     "nome": "Innamorati",
+     "stato": "chiuso",
+     "m": 65,
+     "tipo": "Tappeto"
+    },
+    {
+     "nome": "Snow Park",
+     "stato": "chiuso",
+     "m": 227,
+     "tipo": "Skilift"
+    },
+    {
+     "nome": "Snow Tubing",
+     "stato": "chiuso",
+     "m": 65,
+     "tipo": "Tappeto"
+    },
+    {
+     "nome": "Scuola Campo Felice",
+     "stato": "aperto",
+     "m": 120,
+     "tipo": "Tappeto"
+    }
+   ],
+   "elencoPiste": [
+    {
+     "nome": "Scorpione",
+     "stato": "aperto",
+     "m": 1700
+    },
+    {
+     "nome": "Gemelli",
+     "stato": "chiuso",
+     "m": 1700
+    },
+    {
+     "nome": "Vergine",
+     "stato": "chiuso",
+     "m": 1700
+    },
+    {
+     "nome": "Aquile",
+     "stato": "chiuso",
+     "m": 1250
+    },
+    {
+     "nome": "Aquile",
+     "stato": "chiuso",
+     "m": 1250
+    },
+    {
+     "nome": "Falco",
+     "stato": "chiuso",
+     "m": 2400
+    },
+    {
+     "nome": "Rondini",
+     "stato": "chiuso",
+     "m": 2000
+    },
+    {
+     "nome": "Capricorno",
+     "stato": "aperto",
+     "m": 1500
+    },
+    {
+     "nome": "Gigi Panei",
+     "stato": "chiuso",
+     "m": 1200
+    },
+    {
+     "nome": "Sagittario",
+     "stato": "chiuso",
+     "m": 1700
+    },
+    {
+     "nome": "Lupo",
+     "stato": "chiuso",
+     "m": 650
+    },
+    {
+     "nome": "Lupo",
+     "stato": "chiuso",
+     "m": 650
+    },
+    {
+     "nome": "Orso",
+     "stato": "chiuso",
+     "m": 1450
+    },
+    {
+     "nome": "Volpe",
+     "stato": "chiuso",
+     "m": 1600
+    },
+    {
+     "nome": "Leone",
+     "stato": "chiuso",
+     "m": 1000
+    },
+    {
+     "nome": "Leone",
+     "stato": "chiuso",
+     "m": 1200
+    },
+    {
+     "nome": "Toro",
+     "stato": "chiuso",
+     "m": 2200
+    },
+    {
+     "nome": "Ariete",
+     "stato": "chiuso",
+     "m": 1000
+    },
+    {
+     "nome": "Giovanni Paolo II",
+     "stato": "chiuso",
+     "m": 1200
+    },
+    {
+     "nome": "Campo Scuola",
+     "stato": "aperto",
+     "m": 700
+    },
+    {
+     "nome": "Campo Scuola Cerchiare",
+     "stato": "aperto",
+     "m": 450
+    },
+    {
+     "nome": "Pista Dick",
+     "stato": "aperto",
+     "m": 600
+    },
+    {
+     "nome": "Innamorati",
+     "stato": "chiuso",
+     "m": 1500
+    },
+    {
+     "nome": "Quota Destra",
+     "stato": "aperto",
+     "m": 680
+    }
+   ],
+   "data": "2026-12-25T14:35",
+   "fonte": "campofelice.it",
+   "url": "https://www.campofelice.it/ita/impianti.php"
+  },
+  {
+   "id": "ovindoli",
+   "nome": "Ovindoli Monte Magnola",
+   "luogo": "Ovindoli (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://ovindolimagnola.it/live/",
+   "webcam": "https://ovindolimagnola.it/live/#webcam",
+   "tel": "0863 705058",
+   "stato": "sciabile",
+   "testo": "Aperto",
+   "impianti": [
+    4,
+    11
+   ],
+   "piste": [
+    3,
+    24
+   ],
+   "km": [
+    2.8,
+    22.2
+   ],
+   "neve": [
+    0,
+    30
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "elencoImpianti": [
+    {
+     "nome": "A - Le Fosse - Monte Arso",
+     "tipo": "Telecabina",
+     "stato": "aperto",
+     "m": 1350
+    },
+    {
+     "nome": "B - Topolino 1",
+     "tipo": "Tapis roulant",
+     "stato": "aperto",
+     "m": 266
+    },
+    {
+     "nome": "C - Topolino 2",
+     "tipo": "Tapis roulant",
+     "stato": "chiuso",
+     "m": 260
+    },
+    {
+     "nome": "E - Dolce Vita - Magnola",
+     "tipo": "Seggiovia",
+     "stato": "chiuso",
+     "m": 560
+    },
+    {
+     "nome": "F - Capanna Brin - Daino",
+     "tipo": "Seggiovia",
+     "stato": "aperto",
+     "m": 750
+    },
+    {
+     "nome": "G - Anfiteatro - Coccinella",
+     "tipo": "Seggiovia",
+     "stato": "chiuso",
+     "m": 1240
+    },
+    {
+     "nome": "H - Campetto degli Alpini - Monte Freddo",
+     "tipo": "Seggiovia",
+     "stato": "aperto",
+     "m": 650
+    },
+    {
+     "nome": "I - Kids",
+     "tipo": "Tapis roulant",
+     "stato": "chiuso",
+     "m": 60
+    },
+    {
+     "nome": "L - Belvedere",
+     "tipo": "Tapis roulant",
+     "stato": "chiuso",
+     "m": 80
+    },
+    {
+     "nome": "M - Fonte Fredda - Monte Freddo",
+     "tipo": "Seggiovia",
+     "stato": "chiuso",
+     "m": 1720
+    },
+    {
+     "nome": "N - Max Bartolotti",
+     "tipo": "Seggiovia",
+     "stato": "chiuso",
+     "m": 583
+    }
+   ],
+   "elencoPiste": [
+    {
+     "nome": "01 Topolino",
+     "tipo": "Facile",
+     "stato": "aperto",
+     "m": 350
+    },
+    {
+     "nome": "02 Minnie",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 350
+    },
+    {
+     "nome": "03 Dolcevita",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 600
+    },
+    {
+     "nome": "04 Pistone",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 800
+    },
+    {
+     "nome": "05 Fonte Fredda",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 900
+    },
+    {
+     "nome": "06 Daino",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 1000
+    },
+    {
+     "nome": "07 Anfiteatro",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 2000
+    },
+    {
+     "nome": "08 Genziane",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 1000
+    },
+    {
+     "nome": "09 Belvedere",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 1100
+    },
+    {
+     "nome": "10 Capanna Brin",
+     "tipo": "Facile",
+     "stato": "aperto",
+     "m": 1100
+    },
+    {
+     "nome": "12 Tomba",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 910
+    },
+    {
+     "nome": "13 Canalone",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 1800
+    },
+    {
+     "nome": "14 Vetrina",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 1600
+    },
+    {
+     "nome": "15 Pistone",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 3000
+    },
+    {
+     "nome": "16 Aquila",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 942
+    },
+    {
+     "nome": "17 Settebello",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 900
+    },
+    {
+     "nome": "18 Panoramica",
+     "tipo": "Media",
+     "stato": "aperto",
+     "m": 1300
+    },
+    {
+     "nome": "19 Scoiattolo",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 492
+    },
+    {
+     "nome": "20 Grifone",
+     "tipo": "Difficile",
+     "stato": "chiuso",
+     "m": 253
+    },
+    {
+     "nome": "21 Skiweg",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 186
+    },
+    {
+     "nome": "22 Max 1",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 381
+    },
+    {
+     "nome": "23 Max 2",
+     "tipo": "Media",
+     "stato": "chiuso",
+     "m": 583
+    },
+    {
+     "nome": "24 Skiweg",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 316
+    },
+    {
+     "nome": "25 Amarena",
+     "tipo": "Facile",
+     "stato": "chiuso",
+     "m": 307
+    }
+   ],
+   "data": "2026-12-25T14:35",
+   "fonte": "ovindolimagnola.it",
+   "url": "https://ovindolimagnola.it/live/"
+  },
+  {
+   "id": "campo-imperatore",
+   "nome": "Campo Imperatore",
+   "luogo": "L'Aquila",
+   "regione": "Abruzzo",
+   "sito": "https://www.ilgransasso.it/piste-e-impianti/",
+   "tel": "0862 606143",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    2
+   ],
+   "piste": [
+    0,
+    11
+   ],
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-12-25T09:30",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "pescasseroli",
+   "nome": "Pescasseroli",
+   "luogo": "Pescasseroli (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://www.sciareapescasseroli.it/impianti-piste.html",
+   "webcam": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/laquila/pescasseroli.html",
+   "tel": "0863 910725",
+   "stato": "impianti",
+   "testo": "Aperto con restrizioni",
+   "impianti": [
+    1,
+    6
+   ],
+   "piste": [
+    0,
+    15
+   ],
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-12-25T09:30",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "majelletta",
+   "nome": "Majelletta – Mammarosa",
+   "luogo": "Pretoro, Rapino (CH)",
+   "regione": "Abruzzo",
+   "sito": "https://www.majellettawe.it/",
+   "tel": "0871 896160",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    5
+   ],
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-12-25T09:30",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "passo-lanciano",
+   "nome": "Passo Lanciano",
+   "luogo": "Pretoro (CH)",
+   "regione": "Abruzzo",
+   "sito": "https://www.passolanciano.ski",
+   "webcam": "https://www.skylinewebcams.com/it/webcam/italia/abruzzo/pescara/passalanciano.html",
+   "tel": "0871 896200",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    3
+   ],
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-11-26T11:39",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "campo-di-giove",
+   "nome": "Campo di Giove",
+   "luogo": "Campo di Giove (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://www.maiellaparkexperience.com",
+   "tel": "348 018 7350",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    3
+   ],
+   "piste": null,
+   "km": [
+    0,
+    15
+   ],
+   "neve": [
+    0,
+    0
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2027-02-13",
+   "data": "2026-12-23",
+   "fonte": "Dove Sciare",
+   "url": "https://www.dovesciare.it/bollettinoneve/campo_di_giove"
+  },
+  {
+   "id": "pescocostanzo",
+   "nome": "Pescocostanzo – Vallefura",
+   "luogo": "Pescocostanzo (AQ)",
+   "regione": "Abruzzo",
+   "sito": "https://vallefura.it",
+   "tel": "351 810 0985",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    4
+   ],
+   "piste": null,
+   "km": [
+    0,
+    10
+   ],
+   "neve": [
+    0,
+    0
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2027-02-13",
+   "data": "2026-12-23",
+   "fonte": "Dove Sciare",
+   "url": "https://www.dovesciare.it/bollettinoneve/pescocostanzo"
+  },
+  {
+   "id": "passo-godi",
+   "nome": "Scanno – Passo Godi",
+   "luogo": "Scanno (AQ)",
+   "regione": "Abruzzo",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    5
+   ],
+   "piste": null,
+   "km": [
+    0,
+    7
+   ],
+   "neve": [
+    0,
+    0
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-23",
+   "fonte": "Dove Sciare",
+   "url": "https://www.dovesciare.it/bollettinoneve/scanno"
+  },
+  {
+   "id": "monte-rotondo",
+   "nome": "Scanno – Monte Rotondo",
+   "luogo": "Scanno (AQ)",
+   "regione": "Abruzzo",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2027-02-20",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/abruzzo/scanno-monte-rotondo/bollettino-neve"
+  },
+  {
+   "id": "camporotondo",
+   "nome": "Camporotondo",
+   "luogo": "Cappadocia (AQ)",
+   "regione": "Abruzzo",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    2
+   ],
+   "piste": null,
+   "km": [
+    0,
+    4
+   ],
+   "neve": [
+    0,
+    0
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-23",
+   "fonte": "Dove Sciare",
+   "url": "https://www.dovesciare.it/bollettinoneve/campo_rotondo"
+  },
+  {
+   "id": "marsia",
+   "nome": "Marsia",
+   "luogo": "Tagliacozzo (AQ)",
+   "regione": "Abruzzo",
+   "stato": "stagione",
+   "testo": "Chiuso per la stagione",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-11-30T22:09",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "prati-di-tivo",
+   "nome": "Prati di Tivo",
+   "luogo": "Pietracamela (TE)",
+   "regione": "Abruzzo",
+   "sito": "https://www.pratiditivo.it",
+   "tel": "0861 959605",
+   "stato": "stagione",
+   "testo": "Chiuso per la stagione",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-12-16T14:44",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "prato-selva",
+   "nome": "Prato Selva",
+   "luogo": "Fano Adriano (TE)",
+   "regione": "Abruzzo",
+   "stato": "stagione",
+   "testo": "Chiuso per la stagione",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-11-30T22:09",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "monte-piselli",
+   "nome": "Monte Piselli – San Giacomo",
+   "luogo": "Valle Castellana (TE)",
+   "regione": "Abruzzo",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": [
+    0,
+    2
+   ],
+   "piste": null,
+   "km": [
+    0,
+    5
+   ],
+   "neve": [
+    0,
+    0
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-12-23",
+   "fonte": "Dove Sciare",
+   "url": "https://www.dovesciare.it/bollettinoneve/monte_piselli"
+  },
+  {
+   "id": "pizzoferrato",
+   "nome": "Pizzoferrato – Gamberale",
+   "luogo": "Pizzoferrato (CH)",
+   "regione": "Abruzzo",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": "2026-11-26T11:44",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
+  },
+  {
+   "id": "terminillo",
+   "nome": "Terminillo",
+   "luogo": "Pian de' Valli (RI)",
+   "regione": "Lazio",
+   "sito": "https://www.funiviaterminillo.it/",
+   "tel": "0746 261129",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/lazio/terminillo/bollettino-neve"
+  },
+  {
+   "id": "campo-stella",
+   "nome": "Campo Stella",
+   "luogo": "Leonessa (RI)",
+   "regione": "Lazio",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/lazio/campo-stella-leonessa/bollettino-neve"
+  },
+  {
+   "id": "campocatino",
+   "nome": "Campocatino",
+   "luogo": "Guarcino (FR)",
+   "regione": "Lazio",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/lazio/campocatino/bollettino-neve"
+  },
+  {
+   "id": "campo-staffi",
+   "nome": "Campo Staffi",
+   "luogo": "Filettino (FR)",
+   "regione": "Lazio",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2026-12-26",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/lazio/campo-staffi/bollettino-neve"
+  },
+  {
+   "id": "livata",
+   "nome": "Monte Livata",
+   "luogo": "Subiaco (RM)",
+   "regione": "Lazio",
+   "stato": "chiusa",
+   "testo": "Chiuso",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": "2027-02-20",
+   "data": "2026-12-25T14:35",
+   "fonte": "Skiinfo",
+   "url": "https://www.skiinfo.it/lazio/monte-livata/bollettino-neve"
+  },
+  {
+   "id": "selvarotonda",
+   "nome": "Selvarotonda",
+   "luogo": "Cittareale (RI)",
+   "regione": "Lazio",
+   "stato": "nd",
+   "testo": "",
+   "impianti": null,
+   "piste": null,
+   "km": null,
+   "neve": [
+    null,
+    null
+   ],
+   "neveFonte": "",
+   "avviso": "",
+   "apertura": null,
+   "data": null,
+   "fonte": "",
+   "url": ""
+  }
+ ]
+}
