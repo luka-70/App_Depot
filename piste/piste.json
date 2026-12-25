@@ -1,29 +1,31 @@
 {
- "aggiornato": "2026-12-25T14:35",
+ "aggiornato": "2026-12-25T16:53",
  "fonti": {
   "Abruzzo Parchi": {
    "ok": true,
-   "data": "2026-12-25T14:35"
+   "data": "2026-12-25T16:53"
   },
   "Dove Sciare": {
-   "ok": true,
-   "data": "2026-12-25T14:35"
+   "ok": false,
+   "data": "2026-12-25T14:35",
+   "errore": "HTTP 403"
   },
   "Skiinfo": {
    "ok": true,
-   "data": "2026-12-25T14:35"
+   "data": "2026-12-25T16:53"
   },
   "campofelice.it": {
    "ok": true,
-   "data": "2026-12-25T14:35"
+   "data": "2026-12-25T16:53"
   },
   "roccaraso.net": {
-   "ok": true,
-   "data": "2026-12-25T14:35"
+   "ok": false,
+   "data": "2026-12-25T14:35",
+   "errore": "net::ERR_HTTP2_PROTOCOL_ERROR at https://roccaraso.net/impianti-e-piste/index.html"
   },
   "ovindolimagnola.it": {
    "ok": true,
-   "data": "2026-12-25T14:35"
+   "data": "2026-12-25T16:53"
   }
  },
  "stazioni": [
@@ -864,7 +866,7 @@
      "m": 680
     }
    ],
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "campofelice.it",
    "url": "https://www.campofelice.it/ita/impianti.php"
   },
@@ -901,217 +903,182 @@
     {
      "nome": "A - Le Fosse - Monte Arso",
      "tipo": "Telecabina",
-     "stato": "aperto",
-     "m": 1350
+     "stato": "aperto"
     },
     {
      "nome": "B - Topolino 1",
      "tipo": "Tapis roulant",
-     "stato": "aperto",
-     "m": 266
+     "stato": "aperto"
     },
     {
      "nome": "C - Topolino 2",
      "tipo": "Tapis roulant",
-     "stato": "chiuso",
-     "m": 260
+     "stato": "chiuso"
     },
     {
      "nome": "E - Dolce Vita - Magnola",
      "tipo": "Seggiovia",
-     "stato": "chiuso",
-     "m": 560
+     "stato": "chiuso"
     },
     {
      "nome": "F - Capanna Brin - Daino",
      "tipo": "Seggiovia",
-     "stato": "aperto",
-     "m": 750
+     "stato": "aperto"
     },
     {
      "nome": "G - Anfiteatro - Coccinella",
      "tipo": "Seggiovia",
-     "stato": "chiuso",
-     "m": 1240
+     "stato": "chiuso"
     },
     {
      "nome": "H - Campetto degli Alpini - Monte Freddo",
      "tipo": "Seggiovia",
-     "stato": "aperto",
-     "m": 650
+     "stato": "aperto"
     },
     {
      "nome": "I - Kids",
      "tipo": "Tapis roulant",
-     "stato": "chiuso",
-     "m": 60
+     "stato": "chiuso"
     },
     {
      "nome": "L - Belvedere",
      "tipo": "Tapis roulant",
-     "stato": "chiuso",
-     "m": 80
+     "stato": "chiuso"
     },
     {
      "nome": "M - Fonte Fredda - Monte Freddo",
      "tipo": "Seggiovia",
-     "stato": "chiuso",
-     "m": 1720
+     "stato": "chiuso"
     },
     {
      "nome": "N - Max Bartolotti",
      "tipo": "Seggiovia",
-     "stato": "chiuso",
-     "m": 583
+     "stato": "chiuso"
     }
    ],
    "elencoPiste": [
     {
      "nome": "01 Topolino",
      "tipo": "Facile",
-     "stato": "aperto",
-     "m": 350
+     "stato": "aperto"
     },
     {
      "nome": "02 Minnie",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 350
+     "stato": "chiuso"
     },
     {
      "nome": "03 Dolcevita",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 600
+     "stato": "chiuso"
     },
     {
      "nome": "04 Pistone",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 800
+     "stato": "chiuso"
     },
     {
      "nome": "05 Fonte Fredda",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 900
+     "stato": "chiuso"
     },
     {
      "nome": "06 Daino",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 1000
+     "stato": "chiuso"
     },
     {
      "nome": "07 Anfiteatro",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 2000
+     "stato": "chiuso"
     },
     {
      "nome": "08 Genziane",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 1000
+     "stato": "chiuso"
     },
     {
      "nome": "09 Belvedere",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 1100
+     "stato": "chiuso"
     },
     {
      "nome": "10 Capanna Brin",
      "tipo": "Facile",
-     "stato": "aperto",
-     "m": 1100
+     "stato": "aperto"
     },
     {
      "nome": "12 Tomba",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 910
+     "stato": "chiuso"
     },
     {
      "nome": "13 Canalone",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 1800
+     "stato": "chiuso"
     },
     {
      "nome": "14 Vetrina",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 1600
+     "stato": "chiuso"
     },
     {
      "nome": "15 Pistone",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 3000
+     "stato": "chiuso"
     },
     {
      "nome": "16 Aquila",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 942
+     "stato": "chiuso"
     },
     {
      "nome": "17 Settebello",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 900
+     "stato": "chiuso"
     },
     {
      "nome": "18 Panoramica",
      "tipo": "Media",
-     "stato": "aperto",
-     "m": 1300
+     "stato": "aperto"
     },
     {
      "nome": "19 Scoiattolo",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 492
+     "stato": "chiuso"
     },
     {
      "nome": "20 Grifone",
      "tipo": "Difficile",
-     "stato": "chiuso",
-     "m": 253
+     "stato": "chiuso"
     },
     {
      "nome": "21 Skiweg",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 186
+     "stato": "chiuso"
     },
     {
      "nome": "22 Max 1",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 381
+     "stato": "chiuso"
     },
     {
      "nome": "23 Max 2",
      "tipo": "Media",
-     "stato": "chiuso",
-     "m": 583
+     "stato": "chiuso"
     },
     {
      "nome": "24 Skiweg",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 316
+     "stato": "chiuso"
     },
     {
      "nome": "25 Amarena",
      "tipo": "Facile",
-     "stato": "chiuso",
-     "m": 307
+     "stato": "chiuso"
     }
    ],
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "ovindolimagnola.it",
    "url": "https://ovindolimagnola.it/live/"
   },
@@ -1238,23 +1205,20 @@
    "testo": "Chiuso",
    "impianti": [
     0,
-    3
+    4
    ],
    "piste": null,
-   "km": [
-    0,
-    15
-   ],
+   "km": null,
    "neve": [
-    0,
-    0
+    null,
+    null
    ],
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-23",
-   "fonte": "Dove Sciare",
-   "url": "https://www.dovesciare.it/bollettinoneve/campo_di_giove"
+   "data": "2026-11-26T11:39",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "pescocostanzo",
@@ -1270,20 +1234,17 @@
     4
    ],
    "piste": null,
-   "km": [
-    0,
-    10
-   ],
+   "km": null,
    "neve": [
-    0,
-    0
+    null,
+    5
    ],
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-23",
-   "fonte": "Dove Sciare",
-   "url": "https://www.dovesciare.it/bollettinoneve/pescocostanzo"
+   "data": "2026-12-08T09:34",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "passo-godi",
@@ -1292,25 +1253,19 @@
    "regione": "Abruzzo",
    "stato": "chiusa",
    "testo": "Chiuso",
-   "impianti": [
-    0,
-    5
-   ],
+   "impianti": null,
    "piste": null,
-   "km": [
-    0,
-    7
-   ],
+   "km": null,
    "neve": [
-    0,
-    0
+    null,
+    null
    ],
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-23",
-   "fonte": "Dove Sciare",
-   "url": "https://www.dovesciare.it/bollettinoneve/scanno"
+   "data": "2026-11-26T11:44",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "monte-rotondo",
@@ -1329,7 +1284,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-monte-rotondo/bollettino-neve"
   },
@@ -1340,25 +1295,19 @@
    "regione": "Abruzzo",
    "stato": "chiusa",
    "testo": "Chiuso",
-   "impianti": [
-    0,
-    2
-   ],
+   "impianti": null,
    "piste": null,
-   "km": [
-    0,
-    4
-   ],
+   "km": null,
    "neve": [
-    0,
-    0
+    null,
+    null
    ],
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-23",
-   "fonte": "Dove Sciare",
-   "url": "https://www.dovesciare.it/bollettinoneve/campo_rotondo"
+   "data": "2026-11-30T21:59",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "marsia",
@@ -1432,25 +1381,19 @@
    "regione": "Abruzzo",
    "stato": "chiusa",
    "testo": "Chiuso",
-   "impianti": [
-    0,
-    2
-   ],
+   "impianti": null,
    "piste": null,
-   "km": [
-    0,
-    5
-   ],
+   "km": null,
    "neve": [
-    0,
-    0
+    null,
+    null
    ],
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-23",
-   "fonte": "Dove Sciare",
-   "url": "https://www.dovesciare.it/bollettinoneve/monte_piselli"
+   "data": "2026-11-26T11:44",
+   "fonte": "Abruzzo Parchi",
+   "url": "https://www.abruzzoparchi.it/BollettinoNeveAbruzzo.aspx"
   },
   {
    "id": "pizzoferrato",
@@ -1492,7 +1435,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/terminillo/bollettino-neve"
   },
@@ -1513,7 +1456,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-stella-leonessa/bollettino-neve"
   },
@@ -1534,7 +1477,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campocatino/bollettino-neve"
   },
@@ -1555,7 +1498,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2026-12-26",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-staffi/bollettino-neve"
   },
@@ -1576,7 +1519,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-25T14:35",
+   "data": "2026-12-25T16:53",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/monte-livata/bollettino-neve"
   },
