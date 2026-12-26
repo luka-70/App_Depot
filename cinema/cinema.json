@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-26T11:07:49.026Z",
+ "aggiornato": "2026-12-26T20:13:01.126Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -121,62 +121,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-26",
-       "ora": "12:50",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "13:50",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "15:20",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "16:30",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "17:20",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "20:10",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "21:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-26",
        "ora": "22:20",
@@ -528,48 +472,6 @@
        "data": "2026-12-26",
        "ora": "00:20",
        "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "13:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "16:20",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "17:10",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:00",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "19:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "19:50",
-       "sala": "B8",
        "tags": [],
        "prezzo": 8.2
       },
@@ -935,27 +837,6 @@
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-26",
-       "ora": "14:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "17:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "20:50",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-27",
        "ora": "14:00",
        "sala": "B8",
@@ -1080,20 +961,6 @@
        "data": "2026-12-26",
        "ora": "00:30",
        "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "14:30",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "20:00",
-       "sala": "B4",
        "tags": [],
        "prezzo": 8.2
       },
@@ -1268,27 +1135,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-26",
-       "ora": "15:10",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:40",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "20:40",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-26",
        "ora": "22:00",
@@ -1477,41 +1323,6 @@
        "data": "2026-12-26",
        "ora": "00:05",
        "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "12:20",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "14:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "15:30",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "17:00",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:30",
-       "sala": "A5",
        "tags": [],
        "prezzo": 8.2
       },
@@ -1790,13 +1601,6 @@
      "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-26",
-       "ora": "15:00",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-27",
        "ora": "15:00",
        "sala": "B2",
@@ -1866,24 +1670,6 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-26",
-       "ora": "13:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "17:20",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "21:20"
-      },
-      {
        "data": "2026-12-27",
        "ora": "09:40"
       },
@@ -1986,10 +1772,6 @@
       {
        "data": "2026-12-30",
        "ora": "10:30"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "15:50"
       },
       {
        "data": "2026-12-27",
@@ -2016,10 +1798,6 @@
        "ora": "15:50"
       },
       {
-       "data": "2026-12-26",
-       "ora": "12:30"
-      },
-      {
        "data": "2026-12-27",
        "ora": "12:30"
       },
@@ -2034,18 +1812,6 @@
       {
        "data": "2026-12-30",
        "ora": "12:30"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "14:40"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "19:30"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "20:20"
       },
       {
        "data": "2026-12-26",
@@ -2153,18 +1919,6 @@
        "ora": "00:30"
       },
       {
-       "data": "2026-12-26",
-       "ora": "14:30"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:00"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "21:10"
-      },
-      {
        "data": "2026-12-27",
        "ora": "11:50"
       },
@@ -2241,22 +1995,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-26",
-       "ora": "15:10"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "16:00"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "18:40"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "19:40"
-      },
       {
        "data": "2026-12-26",
        "ora": "21:50"
@@ -2390,18 +2128,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-26",
-       "ora": "14:50"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "16:10"
-      },
-      {
-       "data": "2026-12-26",
-       "ora": "19:00"
-      },
       {
        "data": "2026-12-27",
        "ora": "11:20"
@@ -2538,10 +2264,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-26",
-       "ora": "13:40"
-      },
       {
        "data": "2026-12-27",
        "ora": "10:10"
