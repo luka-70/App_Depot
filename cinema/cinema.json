@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-27T20:48:27.746Z",
+ "aggiornato": "2026-12-28T13:26:25.908Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -13,40 +13,6 @@
    "url": "https://www.comingsoon.it/cinema/roma/giuseppetti-tivoli/567/",
    "film": [
     {
-     "id": "23139",
-     "titolo": "Salute!",
-     "originale": "",
-     "genere": "",
-     "durata": 97,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-27",
-       "ora": "17:15",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 8
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "19:10",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 8
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "21:00",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 8
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/film/salute/69187/scheda/",
-     "soloOggi": true
-    },
-    {
      "id": "22534",
      "titolo": "Nella Gioia e nel Dolore",
      "originale": "",
@@ -56,18 +22,18 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
+       "data": "2026-12-28",
        "ora": "16:00",
        "sala": "Vesta",
        "tags": [],
-       "prezzo": 8
+       "prezzo": 6
       },
       {
-       "data": "2026-12-27",
+       "data": "2026-12-28",
        "ora": "21:00",
        "sala": "Vesta",
        "tags": [],
-       "prezzo": 8
+       "prezzo": 6
       }
      ],
      "ticket": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
@@ -83,18 +49,11 @@
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "15:00",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 8
-      },
-      {
-       "data": "2026-12-27",
+       "data": "2026-12-28",
        "ora": "18:30",
        "sala": "Vesta",
        "tags": [],
-       "prezzo": 8
+       "prezzo": 6
       }
      ],
      "ticket": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
@@ -121,41 +80,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-27",
-       "ora": "22:20",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:00",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "12:50",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "13:50",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-28",
        "ora": "15:20",
@@ -393,26 +317,11 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "22:40",
-       "sala": "B8",
+       "data": "2026-12-28",
+       "ora": "15:00",
+       "sala": "B2",
        "tags": [],
        "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:00"
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "13:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "15:00"
       },
       {
        "data": "2026-12-28",
@@ -465,7 +374,10 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "11:00"
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
@@ -476,7 +388,10 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "15:00"
+       "ora": "15:00",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
@@ -529,7 +444,10 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "11:00"
+       "ora": "11:00",
+       "sala": "A3",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
@@ -677,27 +595,6 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "22:30",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "12:00",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "14:30",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-28",
        "ora": "20:00",
        "sala": "B4",
@@ -821,13 +718,6 @@
      "spettacoli": [
       {
        "data": "2026-12-28",
-       "ora": "14:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
        "ora": "17:40",
        "sala": "B6",
        "tags": [],
@@ -919,13 +809,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-28",
-       "ora": "12:20",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-28",
        "ora": "14:40",
@@ -1107,20 +990,6 @@
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "22:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:40",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-28",
        "ora": "15:10",
        "sala": "A7",
@@ -1256,13 +1125,6 @@
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-28",
-       "ora": "11:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-29",
        "ora": "11:10"
       },
@@ -1287,12 +1149,11 @@
      "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-28",
-       "ora": "12:20"
-      },
-      {
        "data": "2026-12-30",
-       "ora": "12:20"
+       "ora": "12:20",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22389",
@@ -1308,13 +1169,6 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-28",
-       "ora": "11:15",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2026-12-29",
        "ora": "11:05"
       },
@@ -1328,26 +1182,6 @@
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22875",
      "soloOggi": false
-    },
-    {
-     "id": "22150",
-     "titolo": "Oceania",
-     "originale": "Moana",
-     "genere": "",
-     "durata": 115,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/oceania/63272/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-27",
-       "ora": "10:30",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22150",
-     "soloOggi": true
     }
    ]
   },
@@ -1372,20 +1206,6 @@
      "spettacoli": [
       {
        "data": "2026-12-28",
-       "ora": "09:40",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "13:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-28",
        "ora": "17:20",
        "sala": "2",
        "tags": [],
@@ -1400,10 +1220,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "09:40",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
+       "ora": "09:40"
       },
       {
        "data": "2026-12-29",
@@ -1428,10 +1245,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "09:40",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
+       "ora": "09:40"
       },
       {
        "data": "2026-12-30",
@@ -1455,38 +1269,12 @@
        "prezzo": 10.7
       },
       {
-       "data": "2026-12-28",
-       "ora": "10:30",
-       "sala": "8",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 10.2
-      },
-      {
        "data": "2026-12-29",
-       "ora": "10:30",
-       "sala": "8",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 10.2
+       "ora": "10:30"
       },
       {
        "data": "2026-12-30",
-       "ora": "10:30",
-       "sala": "8",
-       "tags": [
-        "3D"
-       ],
-       "prezzo": 10.2
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:30",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "10:30"
       },
       {
        "data": "2026-12-28",
@@ -1497,10 +1285,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "11:30",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "11:30"
       },
       {
        "data": "2026-12-30",
@@ -1510,45 +1295,12 @@
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-28",
-       "ora": "12:30",
-       "sala": "9",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
-      },
-      {
        "data": "2026-12-29",
-       "ora": "12:30",
-       "sala": "9",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
+       "ora": "12:30"
       },
       {
        "data": "2026-12-30",
-       "ora": "12:30",
-       "sala": "9",
-       "tags": [
-        "V.O."
-       ],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "22:20",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "23:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "12:30"
       },
       {
        "data": "2026-12-28",
@@ -1666,13 +1418,6 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "22:40",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
        "data": "2026-12-28",
        "ora": "20:00",
        "sala": "12",
@@ -1722,20 +1467,6 @@
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-27",
-       "ora": "23:40",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "10:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
        "data": "2026-12-28",
        "ora": "15:20",
        "sala": "7",
@@ -1779,10 +1510,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "10:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "10:40"
       },
       {
        "data": "2026-12-29",
@@ -1828,10 +1556,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "10:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "10:40"
       },
       {
        "data": "2026-12-30",
@@ -1896,13 +1621,6 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "22:00",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
        "data": "2026-12-28",
        "ora": "19:20",
        "sala": "11",
@@ -1943,20 +1661,6 @@
        "sala": "11",
        "tags": [],
        "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "14:10",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
       },
       {
        "data": "2026-12-28",
@@ -1967,41 +1671,6 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "11:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "14:10",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "16:50",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "11:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "14:10",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
        "ora": "16:50",
        "sala": "6",
        "tags": [],
@@ -2022,20 +1691,6 @@
      "spettacoli": [
       {
        "data": "2026-12-28",
-       "ora": "11:50",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "14:30",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
        "ora": "18:00",
        "sala": "8",
        "tags": [],
@@ -2050,10 +1705,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "11:50",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2026-12-29",
@@ -2078,10 +1730,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "11:50",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2026-12-30",
@@ -2119,20 +1768,6 @@
      "spettacoli": [
       {
        "data": "2026-12-28",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "14:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-28",
        "ora": "17:00",
        "sala": "12",
        "tags": [],
@@ -2140,10 +1775,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "10:50"
       },
       {
        "data": "2026-12-29",
@@ -2161,10 +1793,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "10:50"
       },
       {
        "data": "2026-12-30",
@@ -2182,10 +1811,7 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "10:50"
       },
       {
        "data": "2026-12-31",
@@ -2200,20 +1826,6 @@
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "22:10",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-27",
-       "ora": "23:50",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
       },
       {
        "data": "2026-12-28",
@@ -2317,20 +1929,6 @@
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-27",
-       "ora": "23:10",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "11:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2026-12-28",
        "ora": "15:10",
        "sala": "5",
@@ -2366,15 +1964,8 @@
        "prezzo": 7.7
       },
       {
-       "data": "2026-12-28",
-       "ora": "23:00"
-      },
-      {
        "data": "2026-12-29",
-       "ora": "11:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:10"
       },
       {
        "data": "2026-12-29",
@@ -2399,28 +1990,15 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "19:40",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "19:30"
       },
       {
        "data": "2026-12-29",
-       "ora": "21:50",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "23:20"
+       "ora": "22:45"
       },
       {
        "data": "2026-12-30",
-       "ora": "11:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:10"
       },
       {
        "data": "2026-12-30",
@@ -2445,21 +2023,10 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "19:40",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
        "ora": "21:50",
        "sala": "9",
        "tags": [],
        "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "23:20"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440",
@@ -2476,13 +2043,6 @@
      "spettacoli": [
       {
        "data": "2026-12-28",
-       "ora": "11:20",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-28",
        "ora": "14:50",
        "sala": "10",
        "tags": [],
@@ -2504,10 +2064,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "11:20",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "11:20"
       },
       {
        "data": "2026-12-29",
@@ -2517,25 +2074,8 @@
        "prezzo": 9.7
       },
       {
-       "data": "2026-12-29",
-       "ora": "16:10",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "19:00",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2026-12-30",
-       "ora": "11:20",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "11:20"
       },
       {
        "data": "2026-12-30",
@@ -2543,20 +2083,6 @@
        "sala": "10",
        "tags": [],
        "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "16:10",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "19:00",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22983",
@@ -2606,25 +2132,8 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-28",
-       "ora": "10:10",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-28",
-       "ora": "13:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
        "data": "2026-12-29",
-       "ora": "10:10",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "10:10"
       },
       {
        "data": "2026-12-29",
@@ -2635,10 +2144,7 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "10:10",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "10:10"
       },
       {
        "data": "2026-12-30",
