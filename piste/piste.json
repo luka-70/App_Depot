@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T16:05",
+ "aggiornato": "2026-12-29T22:51",
  "fonti": {
   "Abruzzo Parchi": {
    "ok": false,
@@ -8,19 +8,19 @@
   },
   "Skiinfo": {
    "ok": true,
-   "data": "2026-12-29T16:05"
+   "data": "2026-12-29T22:51"
   },
   "campofelice.it": {
    "ok": true,
-   "data": "2026-12-29T16:05"
+   "data": "2026-12-29T22:51"
   },
   "roccaraso.net": {
    "ok": true,
-   "data": "2026-12-29T16:05"
+   "data": "2026-12-29T22:51"
   },
   "ovindolimagnola.it": {
    "ok": true,
-   "data": "2026-12-29T16:05"
+   "data": "2026-12-29T22:51"
   }
  },
  "stazioni": [
@@ -862,7 +862,7 @@
      "m": 680
     }
    ],
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "campofelice.it",
    "url": "https://www.campofelice.it/ita/impianti.php"
   },
@@ -1109,7 +1109,7 @@
      "m": 307
     }
    ],
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "ovindolimagnola.it",
    "url": "https://ovindolimagnola.it/live/"
   },
@@ -1132,7 +1132,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/campo-imperatore/bollettino-neve"
   },
@@ -1156,7 +1156,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/pescasseroli/bollettino-neve"
   },
@@ -1179,7 +1179,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/passo-lanciano-majelletta/bollettino-neve"
   },
@@ -1229,7 +1229,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/campo-di-giove-maiella/bollettino-neve"
   },
@@ -1252,7 +1252,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/pescocostanzo/bollettino-neve"
   },
@@ -1273,7 +1273,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-passo-godi/bollettino-neve"
   },
@@ -1294,7 +1294,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-monte-rotondo/bollettino-neve"
   },
@@ -1315,7 +1315,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/cappadocia-campo-rotondo/bollettino-neve"
   },
@@ -1359,7 +1359,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-01-02",
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/prati-di-tivo/bollettino-neve"
   },
@@ -1445,7 +1445,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/terminillo/bollettino-neve"
   },
@@ -1466,7 +1466,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-stella-leonessa/bollettino-neve"
   },
@@ -1487,7 +1487,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campocatino/bollettino-neve"
   },
@@ -1508,7 +1508,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-staffi/bollettino-neve"
   },
@@ -1529,7 +1529,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-29T16:05",
+   "data": "2026-12-29T22:51",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/monte-livata/bollettino-neve"
   },
