@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-29T00:41:20.849Z",
+ "aggiornato": "2026-12-29T12:50:19.685Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -82,31 +82,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "11:00",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "11:30"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "12:50",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "13:50",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
        "ora": "16:30",
        "sala": "B4",
        "tags": [],
@@ -115,13 +90,16 @@
       {
        "data": "2026-12-29",
        "ora": "17:20",
-       "sala": "A9",
+       "sala": "B10",
        "tags": [],
        "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
-       "ora": "18:20"
+       "ora": "18:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
@@ -133,13 +111,16 @@
       {
        "data": "2026-12-29",
        "ora": "21:00",
-       "sala": "A9",
+       "sala": "B10",
        "tags": [],
        "prezzo": 8.2
       },
       {
        "data": "2026-12-29",
-       "ora": "22:00"
+       "ora": "22:00",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
@@ -162,7 +143,7 @@
       {
        "data": "2026-12-30",
        "ora": "13:50",
-       "sala": "A9",
+       "sala": "B10",
        "tags": [],
        "prezzo": 8.2
       },
@@ -180,13 +161,16 @@
       {
        "data": "2026-12-30",
        "ora": "17:20",
-       "sala": "A9",
+       "sala": "B10",
        "tags": [],
        "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
-       "ora": "18:20"
+       "ora": "18:20",
+       "sala": "A9",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
@@ -198,7 +182,7 @@
       {
        "data": "2026-12-30",
        "ora": "21:00",
-       "sala": "A9",
+       "sala": "B10",
        "tags": [],
        "prezzo": 8.2
       },
@@ -267,20 +251,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-29",
-       "ora": "11:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "13:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-29",
        "ora": "15:00",
@@ -491,13 +461,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "12:00",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
        "ora": "14:30",
        "sala": "A1",
        "tags": [],
@@ -589,85 +552,6 @@
      "soloOggi": false
     },
     {
-     "id": "22534",
-     "titolo": "Nella Gioia e nel Dolore",
-     "originale": "",
-     "genere": "",
-     "durata": 134,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-29",
-       "ora": "14:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "17:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "20:50",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "14:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "17:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "20:50",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "19:00"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "19:00"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "19:00"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "19:00"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "18:50"
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "19:00"
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534",
-     "soloOggi": false
-    },
-    {
      "id": "23140",
      "titolo": "Jumanji: Open World",
      "originale": "",
@@ -676,13 +560,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-29",
-       "ora": "12:20",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-29",
        "ora": "14:40",
@@ -813,6 +690,78 @@
      "soloOggi": false
     },
     {
+     "id": "22534",
+     "titolo": "Nella Gioia e nel Dolore",
+     "originale": "",
+     "genere": "",
+     "durata": 134,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "spettacoli": [
+      {
+       "data": "2026-12-29",
+       "ora": "17:40",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "20:50",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "14:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "17:40",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "20:50",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2026-12-31",
+       "ora": "19:00"
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "19:00"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "19:00"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "19:00"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "18:50"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "19:00"
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534",
+     "soloOggi": false
+    },
+    {
      "id": "22440",
      "titolo": "Dune - Parte Tre",
      "originale": "Dune: Part Three",
@@ -821,13 +770,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-29",
-       "ora": "11:40",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-29",
        "ora": "15:10",
@@ -921,38 +863,11 @@
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-29",
-       "ora": "11:10"
-      },
-      {
        "data": "2026-12-30",
-       "ora": "11:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "11:00"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22983",
-     "soloOggi": false
-    },
-    {
-     "id": "22389",
-     "titolo": "Succederà Questa Notte",
-     "originale": "",
-     "genere": "",
-     "durata": 103,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-30",
-       "ora": "12:20",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22389",
      "soloOggi": false
     },
     {
@@ -965,15 +880,8 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-29",
-       "ora": "11:05"
-      },
-      {
        "data": "2026-12-30",
-       "ora": "11:15",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "11:15"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22875",
@@ -1002,17 +910,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "09:40"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "13:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-29",
        "ora": "17:20",
        "sala": "2",
        "tags": [],
@@ -1027,7 +924,10 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "09:40"
+       "ora": "09:40",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 10.7
       },
       {
        "data": "2026-12-30",
@@ -1051,12 +951,13 @@
        "prezzo": 10.7
       },
       {
-       "data": "2026-12-29",
-       "ora": "10:30"
-      },
-      {
        "data": "2026-12-30",
-       "ora": "10:30"
+       "ora": "10:30",
+       "sala": "8",
+       "tags": [
+        "3D"
+       ],
+       "prezzo": 8.2
       },
       {
        "data": "2026-12-30",
@@ -1064,18 +965,16 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "15:50",
-       "sala": "11",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "12:30"
+       "ora": "15:50"
       },
       {
        "data": "2026-12-30",
-       "ora": "12:30"
+       "ora": "12:30",
+       "sala": "9",
+       "tags": [
+        "V.O."
+       ],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-29",
@@ -1197,10 +1096,6 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "10:40"
-      },
-      {
-       "data": "2026-12-29",
        "ora": "15:20",
        "sala": "7",
        "tags": [],
@@ -1243,7 +1138,10 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "10:40"
+       "ora": "10:40",
+       "sala": "3",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2026-12-30",
@@ -1347,69 +1245,6 @@
      "soloOggi": false
     },
     {
-     "id": "22534",
-     "titolo": "Nella Gioia e nel Dolore",
-     "originale": "",
-     "genere": "",
-     "durata": 134,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-29",
-       "ora": "11:50"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "14:30",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "18:00",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "21:10",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "11:50"
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "14:30",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "18:00",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "21:10",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534",
-     "soloOggi": false
-    },
-    {
      "id": "23140",
      "titolo": "Jumanji: Open World",
      "originale": "",
@@ -1420,17 +1255,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "10:50"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "14:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-29",
        "ora": "17:00",
        "sala": "12",
        "tags": [],
@@ -1438,12 +1262,15 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "10:50"
+       "ora": "10:50",
+       "sala": "11",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2026-12-30",
        "ora": "14:00",
-       "sala": "12",
+       "sala": "11",
        "tags": [],
        "prezzo": 11.7
       },
@@ -1456,12 +1283,15 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "10:50"
+       "ora": "10:50",
+       "sala": "11",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2026-12-31",
        "ora": "14:00",
-       "sala": "12",
+       "sala": "11",
        "tags": [],
        "prezzo": 11.7
       },
@@ -1495,10 +1325,7 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "23:50",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "23:30"
       },
       {
        "data": "2026-12-30",
@@ -1540,6 +1367,68 @@
      "soloOggi": false
     },
     {
+     "id": "22534",
+     "titolo": "Nella Gioia e nel Dolore",
+     "originale": "",
+     "genere": "",
+     "durata": 134,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "spettacoli": [
+      {
+       "data": "2026-12-29",
+       "ora": "14:30",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "18:00",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "21:10",
+       "sala": "7",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:50",
+       "sala": "7",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "14:30",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "18:00",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "21:10",
+       "sala": "7",
+       "tags": [],
+       "prezzo": 7.7
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534",
+     "soloOggi": false
+    },
+    {
      "id": "22440",
      "titolo": "Dune - Parte Tre",
      "originale": "Dune: Part Three",
@@ -1550,10 +1439,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "11:10"
-      },
-      {
-       "data": "2026-12-29",
        "ora": "15:10",
        "sala": "5",
        "tags": [],
@@ -1575,43 +1460,49 @@
       },
       {
        "data": "2026-12-29",
-       "ora": "19:30"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "22:45"
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "11:10"
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "15:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "16:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "18:40",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-30",
-       "ora": "21:50",
+       "ora": "19:30",
        "sala": "9",
        "tags": [],
        "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-29",
+       "ora": "22:45",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "11:10",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "15:10",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "16:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "18:40",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2026-12-30",
+       "ora": "21:50"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440",
@@ -1628,10 +1519,6 @@
      "spettacoli": [
       {
        "data": "2026-12-29",
-       "ora": "11:20"
-      },
-      {
-       "data": "2026-12-29",
        "ora": "14:50",
        "sala": "10",
        "tags": [],
@@ -1639,7 +1526,10 @@
       },
       {
        "data": "2026-12-30",
-       "ora": "11:20"
+       "ora": "11:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2026-12-30",
@@ -1689,19 +1579,11 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-29",
-       "ora": "10:10"
-      },
-      {
-       "data": "2026-12-29",
-       "ora": "13:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
        "data": "2026-12-30",
-       "ora": "10:10"
+       "ora": "10:10",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2026-12-30",
