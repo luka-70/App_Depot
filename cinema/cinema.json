@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-30T17:48:26.591Z",
+ "aggiornato": "2026-12-30T23:47:04.593Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -22,21 +22,21 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "17:15",
        "sala": "Adriana",
        "tags": [],
        "prezzo": 5
       },
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "19:10",
        "sala": "Adriana",
        "tags": [],
        "prezzo": 5
       },
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "21:00",
        "sala": "Adriana",
        "tags": [],
@@ -56,14 +56,14 @@
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "15:00",
        "sala": "Adriana",
        "tags": [],
        "prezzo": 5
       },
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "18:30",
        "sala": "Vesta",
        "tags": []
@@ -82,13 +82,13 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "16:00",
        "sala": "Vesta",
        "tags": []
       },
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "21:00",
        "sala": "Vesta",
        "tags": []
@@ -292,13 +292,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-30",
-       "ora": "19:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 6
-      },
       {
        "data": "2026-12-30",
        "ora": "19:50",
@@ -998,7 +991,7 @@
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "11:00",
        "sala": "A9",
        "tags": [],
@@ -1018,7 +1011,7 @@
      "scheda": "https://www.comingsoon.it/film/succedera-questa-notte/67475/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "12:20",
        "sala": "B2",
        "tags": [],
@@ -1038,7 +1031,7 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "11:15",
        "sala": "B8",
        "tags": [],
@@ -2089,14 +2082,11 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "21:50",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "21:40"
       },
       {
        "data": "2026-12-31",
-       "ora": "22:10"
+       "ora": "22:00"
       },
       {
        "data": "2027-01-01",
@@ -2307,14 +2297,14 @@
      "scheda": "https://www.comingsoon.it/film/il-re-dei-re-la-piu-grande-storia-mai-raccontata/67984/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "13:40",
        "sala": "3",
        "tags": [],
        "prezzo": 9.7
       },
       {
-       "data": "2026-12-30",
+       "data": "2026-12-31",
        "ora": "10:10",
        "sala": "4",
        "tags": [],
