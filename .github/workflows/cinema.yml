@@ -2,7 +2,7 @@ name: Aggiorna programmazione cinema
 
 on:
   schedule:
-    - cron: "23 4,10,16 * * *"   # 3 volte al giorno (circa 5:23, 11:23 e 17:23 ora italiana)
+    - cron: "23 */2 * * *"       # ogni 2 ore (GitHub a volte ritarda o salta un turno)
   workflow_dispatch:              # pulsante "Run workflow" nella scheda Actions
   push:                           # parte subito anche quando cambi lo script
     branches: [main]

@@ -130,9 +130,13 @@ function parseCinema(html) {
       if (!sala) continue;
       // "3D", "V.O." ecc. possono stare su una riga a parte subito dopo la sala
       if (l.length < 25 && !/\d[.:]\d{2}/.test(l)) { sala.tags.push(...tagDa(l)); sala.tags = [...new Set(sala.tags)]; continue; }
-      const rx = /(\d{1,2})[.:](\d{2})\s*\/\s*(\d+(?:,\d{1,2})?)\s*€/g;
+      // il prezzo può mancare (es. "16.00 - 21.00" oppure solo "18.30")
+      const rx = /\b(\d{1,2})[.:](\d{2})\b(?:\s*\/\s*(\d+(?:,\d{1,2})?)\s*€)?/g;
       let o;
-      while ((o = rx.exec(l))) oggiSp.push({ ora: hm(o[1], o[2]), sala: sala.sala, tags: sala.tags, prezzo: o[3].replace(",", ".") * 1 });
+      while ((o = rx.exec(l))) {
+        if (+o[1] > 23) continue;
+        oggiSp.push({ ora: hm(o[1], o[2]), sala: sala.sala, tags: sala.tags, ...(o[3] ? { prezzo: o[3].replace(",", ".") * 1 } : {}) });
+      }
     }
 
     film.push({
