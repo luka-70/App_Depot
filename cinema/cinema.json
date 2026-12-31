@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T16:32:08.572Z",
+ "aggiornato": "2026-12-31T23:44:00.758Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -11,93 +11,7 @@
    "sito": "https://www.teatrogiuseppetti.it/",
    "path": "/cinema/roma/giuseppetti-tivoli/567/",
    "url": "https://www.comingsoon.it/cinema/roma/giuseppetti-tivoli/567/",
-   "film": [
-    {
-     "id": "23139",
-     "titolo": "Salute!",
-     "originale": "",
-     "genere": "",
-     "durata": 97,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "17:15",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 5
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "19:10",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 5
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "21:00",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 5
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/film/salute/69187/scheda/",
-     "soloOggi": true
-    },
-    {
-     "id": "23140",
-     "titolo": "Jumanji: Open World",
-     "originale": "",
-     "genere": "",
-     "durata": 121,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "15:00",
-       "sala": "Adriana",
-       "tags": [],
-       "prezzo": 5
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "18:30",
-       "sala": "Vesta",
-       "tags": []
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
-     "soloOggi": true
-    },
-    {
-     "id": "22534",
-     "titolo": "Nella Gioia e nel Dolore",
-     "originale": "",
-     "genere": "",
-     "durata": 134,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "16:00",
-       "sala": "Vesta",
-       "tags": []
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "21:00",
-       "sala": "Vesta",
-       "tags": []
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "soloOggi": true
-    }
-   ]
+   "film": []
   },
   {
    "id": "space-guidonia",
@@ -119,42 +33,28 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "18:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "19:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "20:00",
        "sala": "B4",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:20",
        "sala": "A3",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:15",
        "sala": "B8",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:40",
        "sala": "B4",
        "tags": [],
@@ -413,14 +313,7 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "19:30",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:45",
        "sala": "A1",
        "tags": [],
@@ -507,28 +400,21 @@
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "17:45",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "20:40",
        "sala": "B6",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:50",
        "sala": "A5",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:35",
        "sala": "B2",
        "tags": [],
@@ -671,21 +557,7 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "18:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "19:10",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:30",
        "sala": "A9",
        "tags": [],
@@ -850,13 +722,6 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "19:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-01",
        "ora": "14:35",
        "sala": "B6",
@@ -943,21 +808,14 @@
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "17:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "19:45",
        "sala": "A1",
        "tags": [],
        "prezzo": 8.2
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:00",
        "sala": "B10",
        "tags": [],
@@ -1078,7 +936,7 @@
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:00",
        "sala": "A7",
        "tags": [],
@@ -1217,14 +1075,14 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "20:00",
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:40",
        "sala": "12",
        "tags": [],
@@ -1338,21 +1196,14 @@
        "ora": "22:20"
       },
       {
-       "data": "2026-12-31",
-       "ora": "18:40",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "20:50",
        "sala": "5",
        "tags": [],
        "prezzo": 7.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:20",
        "sala": "10",
        "tags": [],
@@ -1483,7 +1334,7 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "19:00",
        "sala": "9",
        "tags": [],
@@ -1669,21 +1520,14 @@
        "prezzo": 11.7
       },
       {
-       "data": "2026-12-31",
-       "ora": "18:00",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "19:10",
        "sala": "3",
        "tags": [],
        "prezzo": 9.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:10",
        "sala": "3",
        "tags": [],
@@ -1874,7 +1718,7 @@
        "prezzo": 9.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
@@ -1983,7 +1827,7 @@
        "ora": "20:50"
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:00",
        "sala": "11",
        "tags": [],
@@ -1994,7 +1838,7 @@
        "ora": "22:20"
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:30",
        "sala": "9",
        "tags": [],
@@ -2074,7 +1918,7 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "20:20",
        "sala": "7",
        "tags": [],
@@ -2170,14 +2014,14 @@
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "19:20",
        "sala": "4",
        "tags": [],
        "prezzo": 7.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:20",
        "sala": "4",
        "tags": [],
@@ -2339,25 +2183,18 @@
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
       {
-       "data": "2026-12-31",
-       "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:10",
        "sala": "8",
        "tags": [],
        "prezzo": 7.7
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "21:40"
       },
       {
-       "data": "2026-12-31",
+       "data": "2027-12-31",
        "ora": "22:00",
        "sala": "6",
        "tags": [],
@@ -2495,20 +2332,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/angry-birds-3-terremoto-in-famiglia/67058/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "18:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "18:40",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2027-01-01",
        "ora": "18:10",
