@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-30T22:27",
+ "aggiornato": "2026-12-31T15:37",
  "fonti": {
   "Abruzzo Parchi": {
    "ok": false,
@@ -8,19 +8,19 @@
   },
   "Skiinfo": {
    "ok": true,
-   "data": "2026-12-30T22:27"
+   "data": "2026-12-31T15:37"
   },
   "campofelice.it": {
    "ok": true,
-   "data": "2026-12-30T22:27"
+   "data": "2026-12-31T15:37"
   },
   "roccaraso.net": {
    "ok": true,
-   "data": "2026-12-30T22:27"
+   "data": "2026-12-31T15:37"
   },
   "ovindolimagnola.it": {
    "ok": true,
-   "data": "2026-12-30T22:27"
+   "data": "2026-12-31T15:37"
   }
  },
  "stazioni": [
@@ -35,15 +35,15 @@
    "stato": "sciabile",
    "testo": "Aperto",
    "impianti": [
-    16,
+    6,
     23
    ],
    "piste": [
-    14,
+    8,
     80
    ],
    "km": [
-    17,
+    10,
     86
    ],
    "neve": [
@@ -51,7 +51,7 @@
     null
    ],
    "neveFonte": "",
-   "avviso": "Attivo il servizio navetta TUA di collegamento con gli impianti. CABINOVIE TOPPE DEL TESORO E TAMES GRAVARE-TOPPE DEL TESORO APERTE ESCLUSIVAMENTE PER PEDONI",
+   "avviso": "⚠️ VENTO IN QUOTA ⚠️ PRESTARE ATTENZIONE ⚠️. Attivo il servizio navetta TUA di collegamento con gli impianti",
    "apertura": null,
    "elencoImpianti": [
     {
@@ -62,59 +62,10 @@
      "zona": "Aremogna, Montepratello"
     },
     {
-     "nome": "Macchione",
-     "stato": "aperto",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Aremogna-T.del Tesoro",
-     "stato": "aperto",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:00",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Pallottieri",
-     "stato": "aperto",
-     "tipo": "Cabinovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
      "nome": "Tappeto Aremogna",
      "stato": "aperto",
      "tipo": "Tapis roulant",
      "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Valle Verde 1",
-     "stato": "aperto",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:20",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Aremogna-C.Rosse",
-     "stato": "aperto",
-     "tipo": "Seggiovia",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Vallone-Crete rosse",
-     "stato": "aperto",
-     "tipo": "Seggiovia",
-     "orario": "08:10-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Vallone-M.Pratello",
-     "stato": "aperto",
-     "tipo": "Cabinovia",
-     "orario": "08:15-16:45",
      "zona": "Aremogna, Montepratello"
     },
     {
@@ -132,28 +83,31 @@
      "zona": "Aremogna, Montepratello"
     },
     {
-     "nome": "Pratello-Crete rosse",
-     "stato": "aperto",
-     "tipo": "Seggiovia",
-     "orario": "08:15-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Gravare-T.del Tesoro",
-     "stato": "aperto",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:00",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "Pizzalto-Gravare",
-     "stato": "aperto",
-     "tipo": "Cabinovia",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
      "nome": "Valle Delle Gravare",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Macchione",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Aremogna-T.del Tesoro",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pallottieri",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Valle Verde 1",
      "stato": "chiuso",
      "tipo": "Seggiovia",
      "zona": "Aremogna, Montepratello"
@@ -165,15 +119,33 @@
      "zona": "Aremogna, Montepratello"
     },
     {
+     "nome": "Aremogna-C.Rosse",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
      "nome": "Crete Rosse 1",
      "stato": "chiuso",
      "tipo": "Skilift",
      "zona": "Aremogna, Montepratello"
     },
     {
+     "nome": "Vallone-Crete rosse",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
      "nome": "Pratelletto",
      "stato": "chiuso",
      "tipo": "Skilift",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Vallone-M.Pratello",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
      "zona": "Aremogna, Montepratello"
     },
     {
@@ -186,6 +158,24 @@
      "nome": "Prato-Il Feudo",
      "stato": "chiuso",
      "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pratello-Crete rosse",
+     "stato": "chiuso",
+     "tipo": "Seggiovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Gravare-T.del Tesoro",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "Pizzalto-Gravare",
+     "stato": "chiuso",
+     "tipo": "Cabinovia",
      "zona": "Aremogna, Montepratello"
     },
     {
@@ -217,45 +207,9 @@
      "zona": "Aremogna, Montepratello"
     },
     {
-     "nome": "A11 Macchione",
-     "stato": "aperto",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A19 Pallottieri Dx",
-     "stato": "aperto",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A20 Pallottieri Sx",
-     "stato": "aperto",
-     "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
      "nome": "A21 Campo Scuola",
      "stato": "aperto",
      "orario": "07:30-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "A22 V.Verde 1 Sx",
-     "stato": "aperto",
-     "orario": "07:30-16:20",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B35 Racc. Crete Rosse",
-     "stato": "aperto",
-     "orario": "08:00-16:30",
-     "zona": "Aremogna, Montepratello"
-    },
-    {
-     "nome": "B40 Rossa",
-     "stato": "aperto",
-     "orario": "08:00-16:30",
      "zona": "Aremogna, Montepratello"
     },
     {
@@ -316,6 +270,11 @@
      "zona": "Aremogna, Montepratello"
     },
     {
+     "nome": "A11 Macchione",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
      "nome": "A12 Variante Azzurra",
      "stato": "chiuso",
      "zona": "Aremogna, Montepratello"
@@ -337,6 +296,21 @@
     },
     {
      "nome": "A18 Rossa",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A19 Pallottieri Dx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A20 Pallottieri Sx",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "A22 V.Verde 1 Sx",
      "stato": "chiuso",
      "zona": "Aremogna, Montepratello"
     },
@@ -391,6 +365,11 @@
      "zona": "Aremogna, Montepratello"
     },
     {
+     "nome": "B35 Racc. Crete Rosse",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
      "nome": "B36 Crete Rosse Dx",
      "stato": "chiuso",
      "zona": "Aremogna, Montepratello"
@@ -407,6 +386,11 @@
     },
     {
      "nome": "B39 Del Bosco",
+     "stato": "chiuso",
+     "zona": "Aremogna, Montepratello"
+    },
+    {
+     "nome": "B40 Rossa",
      "stato": "chiuso",
      "zona": "Aremogna, Montepratello"
     },
@@ -625,7 +609,7 @@
      "zona": "Pizzalto"
     }
    ],
-   "data": "2026-12-30T15:25",
+   "data": "2026-12-31T15:37",
    "fonte": "roccaraso.net",
    "url": "https://roccaraso.net/impianti-e-piste/index.html"
   },
@@ -640,7 +624,7 @@
    "stato": "sciabile",
    "testo": "Aperto",
    "impianti": [
-    6,
+    5,
     14
    ],
    "piste": [
@@ -670,7 +654,7 @@
     },
     {
      "nome": "Campo Felice",
-     "stato": "aperto",
+     "stato": "chiuso",
      "m": 1266,
      "tipo": "Seggiovia"
     },
@@ -863,7 +847,7 @@
      "m": 680
     }
    ],
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "campofelice.it",
    "url": "https://www.campofelice.it/ita/impianti.php"
   },
@@ -1110,7 +1094,7 @@
      "m": 307
     }
    ],
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "ovindolimagnola.it",
    "url": "https://ovindolimagnola.it/live/"
   },
@@ -1133,7 +1117,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/campo-imperatore/bollettino-neve"
   },
@@ -1157,7 +1141,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/pescasseroli/bollettino-neve"
   },
@@ -1180,7 +1164,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/passo-lanciano-majelletta/bollettino-neve"
   },
@@ -1230,7 +1214,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/campo-di-giove-maiella/bollettino-neve"
   },
@@ -1253,7 +1237,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-13",
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/pescocostanzo/bollettino-neve"
   },
@@ -1274,7 +1258,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-passo-godi/bollettino-neve"
   },
@@ -1295,7 +1279,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/scanno-monte-rotondo/bollettino-neve"
   },
@@ -1316,7 +1300,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/cappadocia-campo-rotondo/bollettino-neve"
   },
@@ -1360,7 +1344,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-01-02",
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/abruzzo/prati-di-tivo/bollettino-neve"
   },
@@ -1446,7 +1430,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/terminillo/bollettino-neve"
   },
@@ -1467,7 +1451,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-stella-leonessa/bollettino-neve"
   },
@@ -1488,7 +1472,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campocatino/bollettino-neve"
   },
@@ -1509,7 +1493,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": null,
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/campo-staffi/bollettino-neve"
   },
@@ -1530,7 +1514,7 @@
    "neveFonte": "",
    "avviso": "",
    "apertura": "2027-02-20",
-   "data": "2026-12-30T22:27",
+   "data": "2026-12-31T15:37",
    "fonte": "Skiinfo",
    "url": "https://www.skiinfo.it/lazio/monte-livata/bollettino-neve"
   },
