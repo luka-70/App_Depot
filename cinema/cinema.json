@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T06:51:34.286Z",
+ "aggiornato": "2026-12-31T16:32:08.572Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -118,41 +118,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:30",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "13:20",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:30",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "17:10",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-31",
        "ora": "18:40",
@@ -449,27 +414,6 @@
      "spettacoli": [
       {
        "data": "2026-12-31",
-       "ora": "11:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "13:40",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "17:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
        "ora": "19:30",
        "sala": "A7",
        "tags": [],
@@ -562,27 +506,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-31",
        "ora": "17:45",
@@ -747,34 +670,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "12:45",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:30",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:20",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-31",
        "ora": "18:00",
@@ -956,20 +851,6 @@
      "spettacoli": [
       {
        "data": "2026-12-31",
-       "ora": "11:20",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:35",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
        "ora": "19:00",
        "sala": "B8",
        "tags": [],
@@ -1061,20 +942,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:40",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2026-12-31",
        "ora": "17:50",
@@ -1212,20 +1079,6 @@
      "spettacoli": [
       {
        "data": "2026-12-31",
-       "ora": "12:00",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "15:30",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
        "ora": "22:00",
        "sala": "A7",
        "tags": [],
@@ -1286,27 +1139,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/angry-birds-3-terremoto-in-famiglia/67058/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:10",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:30",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "14:25"
@@ -1507,27 +1339,6 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "10:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "13:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:30",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
        "ora": "18:40",
        "sala": "10",
        "tags": [],
@@ -1574,6 +1385,13 @@
        "prezzo": 9.7
       },
       {
+       "data": "2027-01-02",
+       "ora": "20:50",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
        "data": "2027-01-03",
        "ora": "10:50"
       },
@@ -1589,6 +1407,13 @@
        "prezzo": 9.7
       },
       {
+       "data": "2027-01-03",
+       "ora": "20:50",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
        "data": "2027-01-04",
        "ora": "10:50"
       },
@@ -1602,6 +1427,13 @@
        "sala": "3",
        "tags": [],
        "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "20:50",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
@@ -1650,34 +1482,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "13:50",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:40",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-31",
        "ora": "19:00",
@@ -1860,27 +1664,6 @@
       {
        "data": "2027-01-06",
        "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "17:00",
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
@@ -2092,24 +1875,6 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "10:20"
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "13:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "17:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
-      },
-      {
-       "data": "2026-12-31",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
@@ -2230,20 +1995,6 @@
       },
       {
        "data": "2026-12-31",
-       "ora": "11:00",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "15:10",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2026-12-31",
        "ora": "21:30",
        "sala": "9",
        "tags": [],
@@ -2322,20 +2073,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-31",
        "ora": "20:20",
@@ -2432,27 +2169,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "10:30",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:40",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "17:20",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2026-12-31",
        "ora": "19:20",
@@ -2624,20 +2340,6 @@
      "spettacoli": [
       {
        "data": "2026-12-31",
-       "ora": "11:10",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
        "ora": "18:30",
        "sala": "1",
        "tags": [],
@@ -2671,13 +2373,6 @@
       {
        "data": "2027-01-01",
        "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "21:50",
        "sala": "1",
        "tags": [],
        "prezzo": 7.7
@@ -2927,27 +2622,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
-      {
-       "data": "2026-12-31",
-       "ora": "11:20",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "14:30",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2026-12-31",
-       "ora": "16:10",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2027-01-01",
        "ora": "16:10",
