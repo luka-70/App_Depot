@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-31T23:44:00.758Z",
+ "aggiornato": "2027-01-01T07:16:15.487Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -11,7 +11,89 @@
    "sito": "https://www.teatrogiuseppetti.it/",
    "path": "/cinema/roma/giuseppetti-tivoli/567/",
    "url": "https://www.comingsoon.it/cinema/roma/giuseppetti-tivoli/567/",
-   "film": []
+   "film": [
+    {
+     "id": "23075",
+     "titolo": "Bentornati al Sud",
+     "originale": "",
+     "genere": "",
+     "durata": 90,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "16:30",
+       "sala": "Adriana",
+       "tags": [],
+       "prezzo": 8
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "18:45",
+       "sala": "Adriana",
+       "tags": [],
+       "prezzo": 8
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:00",
+       "sala": "Adriana",
+       "tags": [],
+       "prezzo": 8
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
+     "soloOggi": true
+    },
+    {
+     "id": "23139",
+     "titolo": "Salute!",
+     "originale": "",
+     "genere": "",
+     "durata": 97,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "18:30",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:00",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/film/salute/69187/scheda/",
+     "soloOggi": true
+    },
+    {
+     "id": "23140",
+     "titolo": "Jumanji: Open World",
+     "originale": "",
+     "genere": "",
+     "durata": 121,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "16:00",
+       "sala": "Vesta",
+       "tags": [],
+       "prezzo": 8
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
+     "soloOggi": true
+    }
+   ]
   },
   {
    "id": "space-guidonia",
@@ -33,36 +115,11 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "20:00",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:20",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:15",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:40",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-01",
-       "ora": "00:30"
+       "ora": "00:30",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
@@ -101,15 +158,24 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "21:50"
+       "ora": "21:50",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
-       "ora": "00:30"
+       "ora": "00:30",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
@@ -146,10 +212,7 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "19:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "19:10"
       },
       {
        "data": "2027-01-02",
@@ -167,11 +230,17 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "21:50"
+       "ora": "21:50",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
@@ -223,7 +292,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-04",
@@ -276,7 +348,10 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-05",
@@ -313,26 +388,22 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "22:45",
+       "data": "2027-01-01",
+       "ora": "15:40",
        "sala": "A1",
        "tags": [],
        "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
-       "ora": "15:40"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
-       "ora": "11:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "11:10"
       },
       {
        "data": "2027-01-02",
@@ -344,7 +415,10 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
@@ -360,7 +434,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-04",
@@ -380,11 +457,17 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-05",
-       "ora": "20:00"
+       "ora": "20:00",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23139",
@@ -400,29 +483,11 @@
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "20:40",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:50",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:35",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-01",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
@@ -451,7 +516,10 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
@@ -480,7 +548,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
@@ -548,6 +619,89 @@
      "soloOggi": false
     },
     {
+     "id": "22534",
+     "titolo": "Nella Gioia e nel Dolore",
+     "originale": "",
+     "genere": "",
+     "durata": 134,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "14:35",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "19:00",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "11:20"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "12:55"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "14:35",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "19:00",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "12:55"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "14:20"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "19:00",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "12:50"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "14:15"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "18:50"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "19:00",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534",
+     "soloOggi": false
+    },
+    {
      "id": "22699",
      "titolo": "Avengers: Doomsday",
      "originale": "",
@@ -557,13 +711,6 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "21:30",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-01",
        "ora": "14:30",
        "sala": "A9",
@@ -572,7 +719,10 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "16:15"
+       "ora": "16:15",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
@@ -590,14 +740,14 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "22:55"
+       "ora": "22:55",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
-       "ora": "11:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "11:00"
       },
       {
        "data": "2027-01-02",
@@ -608,7 +758,10 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "16:15"
+       "ora": "16:15",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
@@ -626,7 +779,10 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "22:55"
+       "ora": "22:55",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
@@ -663,10 +819,7 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "11:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "11:00"
       },
       {
        "data": "2027-01-04",
@@ -713,92 +866,6 @@
      "soloOggi": false
     },
     {
-     "id": "22534",
-     "titolo": "Nella Gioia e nel Dolore",
-     "originale": "",
-     "genere": "",
-     "durata": 134,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "14:35",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "19:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "11:20",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "12:55"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "14:35",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "19:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "12:55"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "14:20"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "19:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "12:50"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "14:15"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "18:50"
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "19:00",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22534",
-     "soloOggi": false
-    },
-    {
      "id": "23197",
      "titolo": "Rocky Sono Io",
      "originale": "I Play Rocky",
@@ -807,20 +874,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-12-31",
-       "ora": "19:45",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:00",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "14:50",
@@ -844,7 +897,10 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "23:35"
+       "ora": "23:35",
+       "sala": "B6",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
@@ -927,68 +983,6 @@
      "soloOggi": false
     },
     {
-     "id": "22440",
-     "titolo": "Dune - Parte Tre",
-     "originale": "Dune: Part Three",
-     "genere": "",
-     "durata": 151,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
-     "spettacoli": [
-      {
-       "data": "2027-12-31",
-       "ora": "22:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "19:35"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "19:35"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "20:20"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "22:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "20:20"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "22:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "22:10"
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22440",
-     "soloOggi": false
-    },
-    {
      "id": "23243",
      "titolo": "Angry Birds 3 - Terremoto in Famiglia",
      "originale": "The Angry Birds 3",
@@ -999,11 +993,17 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
@@ -1011,11 +1011,17 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-02",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
@@ -1023,11 +1029,17 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "14:25"
+       "ora": "14:25",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-03",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-04",
@@ -1039,18 +1051,262 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-05",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       },
       {
        "data": "2027-01-06",
-       "ora": "17:30"
+       "ora": "17:30",
+       "sala": "B8",
+       "tags": [],
+       "prezzo": 8.2
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23243",
+     "soloOggi": false
+    },
+    {
+     "id": "23005",
+     "titolo": "Werwulf",
+     "originale": "",
+     "genere": "",
+     "durata": 120,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/werwulf/69057/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "15:50",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "19:10",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "22:40",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "12:45"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "15:50",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "19:10",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:40",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "11:05"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "15:50",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "19:10",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "22:40",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "15:45"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "19:10",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "22:40",
+       "sala": "B4",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "19:10",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "22:00",
+       "sala": "A5",
+       "tags": [],
+       "prezzo": 8.2
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23005",
+     "soloOggi": false
+    },
+    {
+     "id": "22440",
+     "titolo": "Dune - Parte Tre",
+     "originale": "Dune: Part Three",
+     "genere": "",
+     "durata": 151,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "19:35",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "22:10",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "19:35",
+       "sala": "B2",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:10",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "20:20"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "22:00"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "20:20"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "22:00"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "22:10",
+       "sala": "A7",
+       "tags": [],
+       "prezzo": 8.2
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=22440",
+     "soloOggi": false
+    },
+    {
+     "id": "23077",
+     "titolo": "Cambiare l'Acqua ai Fiori",
+     "originale": "Changer l'eau des fleurs",
+     "genere": "",
+     "durata": 132,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/cambiare-l-acqua-ai-fiori/69164/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "18:30",
+       "sala": "A1",
+       "tags": [],
+       "prezzo": 8.2
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23077",
      "soloOggi": false
     }
    ]
@@ -1075,44 +1331,39 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "20:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:40",
+       "data": "2027-01-01",
+       "ora": "00:20",
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
       },
       {
        "data": "2027-01-01",
-       "ora": "00:20"
+       "ora": "18:40",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-01",
-       "ora": "18:40",
-       "sala": "10",
+       "ora": "21:40",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "21:40"
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-02",
-       "ora": "00:20"
+       "ora": "00:20",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-02",
        "ora": "18:40",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-02",
@@ -1120,7 +1371,10 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "21:40"
+       "ora": "21:40",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-02",
@@ -1129,9 +1383,9 @@
       {
        "data": "2027-01-03",
        "ora": "18:40",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-03",
@@ -1139,7 +1393,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "21:40"
+       "ora": "21:40",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-03",
@@ -1148,9 +1405,9 @@
       {
        "data": "2027-01-04",
        "ora": "18:40",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-04",
@@ -1158,7 +1415,10 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "21:40"
+       "ora": "21:40",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-04",
@@ -1166,14 +1426,17 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "00:20"
+       "ora": "00:20",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-05",
        "ora": "18:40",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-05",
@@ -1181,7 +1444,10 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "21:40"
+       "ora": "21:40",
+       "sala": "12",
+       "tags": [],
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-05",
@@ -1196,22 +1462,11 @@
        "ora": "22:20"
       },
       {
-       "data": "2027-12-31",
-       "ora": "20:50",
-       "sala": "5",
+       "data": "2027-01-01",
+       "ora": "14:05",
+       "sala": "9",
        "tags": [],
        "prezzo": 7.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:20",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "14:05"
       },
       {
        "data": "2027-01-01",
@@ -1237,10 +1492,7 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "20:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "20:50"
       },
       {
        "data": "2027-01-03",
@@ -1259,10 +1511,7 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "20:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "20:50"
       },
       {
        "data": "2027-01-04",
@@ -1281,10 +1530,7 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "20:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "20:50"
       },
       {
        "data": "2027-01-05",
@@ -1303,10 +1549,7 @@
       },
       {
        "data": "2027-01-06",
-       "ora": "10:40",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
+       "ora": "10:40"
       },
       {
        "data": "2027-01-06",
@@ -1334,13 +1577,6 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "19:00",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2027-01-01",
        "ora": "16:00",
        "sala": "6",
@@ -1350,16 +1586,13 @@
       {
        "data": "2027-01-01",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2027-01-02",
@@ -1375,16 +1608,13 @@
       {
        "data": "2027-01-02",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2027-01-03",
@@ -1400,16 +1630,13 @@
       {
        "data": "2027-01-03",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2027-01-04",
@@ -1425,16 +1652,13 @@
       {
        "data": "2027-01-04",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2027-01-05",
@@ -1450,16 +1674,13 @@
       {
        "data": "2027-01-05",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-06",
-       "ora": "11:50",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "11:50"
       },
       {
        "data": "2027-01-06",
@@ -1471,7 +1692,7 @@
       {
        "data": "2027-01-06",
        "ora": "19:00",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       }
@@ -1514,32 +1735,21 @@
       },
       {
        "data": "2027-01-06",
-       "ora": "10:50",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "10:50"
       },
       {
-       "data": "2027-12-31",
-       "ora": "19:10",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:10",
-       "sala": "3",
+       "data": "2027-01-01",
+       "ora": "14:30",
+       "sala": "10",
        "tags": [],
        "prezzo": 9.7
       },
       {
        "data": "2027-01-01",
-       "ora": "14:30"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:20"
+       "ora": "17:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-01",
@@ -1550,22 +1760,28 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "22:00"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "14:30"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "17:20"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "18:00",
-       "sala": "8",
+       "ora": "22:00",
+       "sala": "3",
        "tags": [],
-       "prezzo": 7.7
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "14:30",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "17:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "18:00"
       },
       {
        "data": "2027-01-02",
@@ -1576,22 +1792,28 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "22:00"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "14:30"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "17:20"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "18:00",
-       "sala": "8",
+       "ora": "22:00",
+       "sala": "3",
        "tags": [],
-       "prezzo": 7.7
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "14:30",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "17:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "18:00"
       },
       {
        "data": "2027-01-03",
@@ -1602,15 +1824,24 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "22:00"
+       "ora": "22:00",
+       "sala": "3",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-04",
-       "ora": "14:30"
+       "ora": "14:30",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-04",
-       "ora": "17:20"
+       "ora": "17:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-04",
@@ -1621,15 +1852,24 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "22:00"
+       "ora": "22:00",
+       "sala": "3",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-05",
-       "ora": "14:30"
+       "ora": "14:30",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-05",
-       "ora": "17:20"
+       "ora": "17:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-05",
@@ -1640,7 +1880,10 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "22:00"
+       "ora": "22:00",
+       "sala": "3",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-06",
@@ -1648,13 +1891,84 @@
       },
       {
        "data": "2027-01-06",
-       "ora": "17:00",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
+       "ora": "17:00"
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=23140",
+     "soloOggi": false
+    },
+    {
+     "id": "22534",
+     "titolo": "Nella Gioia e nel Dolore",
+     "originale": "",
+     "genere": "",
+     "durata": 134,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "18:00",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "11:40"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "14:50"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "21:30"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "11:40"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "14:50"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "21:30"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "11:40"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "14:50"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "11:40"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "18:00",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "11:40"
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "18:00",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534",
      "soloOggi": false
     },
     {
@@ -1669,9 +1983,9 @@
       {
        "data": "2027-01-01",
        "ora": "15:10",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-02",
@@ -1680,9 +1994,9 @@
       {
        "data": "2027-01-02",
        "ora": "15:10",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-03",
@@ -1691,9 +2005,9 @@
       {
        "data": "2027-01-03",
        "ora": "15:10",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-04",
@@ -1702,9 +2016,9 @@
       {
        "data": "2027-01-04",
        "ora": "15:10",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-05",
@@ -1713,106 +2027,114 @@
       {
        "data": "2027-01-05",
        "ora": "15:10",
-       "sala": "10",
+       "sala": "12",
        "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:00",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 10.7
+       "prezzo": 11.7
       },
       {
        "data": "2027-01-01",
-       "ora": "14:00"
+       "ora": "14:00",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
        "ora": "17:30",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
-       "ora": "14:00"
+       "ora": "14:00",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
        "ora": "17:30",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
-       "ora": "14:00"
+       "ora": "14:00",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
        "ora": "17:30",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
-       "ora": "14:00"
+       "ora": "14:00",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
        "ora": "17:30",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
-       "ora": "14:00"
+       "ora": "14:00",
+       "sala": "2",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
        "ora": "17:30",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
        "ora": "21:00",
        "sala": "2",
        "tags": [],
-       "prezzo": 10.7
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-06",
@@ -1827,34 +2149,32 @@
        "ora": "20:50"
       },
       {
-       "data": "2027-12-31",
-       "ora": "22:00",
+       "data": "2027-01-01",
+       "ora": "22:20",
        "sala": "11",
        "tags": [],
        "prezzo": 11.7
       },
       {
        "data": "2027-01-01",
-       "ora": "22:20"
+       "ora": "20:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
-       "data": "2027-12-31",
-       "ora": "21:30",
-       "sala": "9",
+       "data": "2027-01-01",
+       "ora": "23:30",
+       "sala": "5",
        "tags": [],
        "prezzo": 7.7
       },
       {
-       "data": "2027-01-01",
-       "ora": "20:20"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "23:30"
-      },
-      {
        "data": "2027-01-02",
-       "ora": "20:20"
+       "ora": "20:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-02",
@@ -1862,11 +2182,17 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "23:30"
+       "ora": "23:30",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
-       "ora": "20:20"
+       "ora": "20:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-03",
@@ -1874,11 +2200,17 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "23:30"
+       "ora": "23:30",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
-       "ora": "20:20"
+       "ora": "20:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-04",
@@ -1886,7 +2218,10 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "23:30"
+       "ora": "23:30",
+       "sala": "5",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
@@ -1894,7 +2229,10 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "20:20"
+       "ora": "20:20",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
       },
       {
        "data": "2027-01-05",
@@ -1909,102 +2247,6 @@
      "soloOggi": false
     },
     {
-     "id": "22534",
-     "titolo": "Nella Gioia e nel Dolore",
-     "originale": "",
-     "genere": "",
-     "durata": 134,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
-     "spettacoli": [
-      {
-       "data": "2027-12-31",
-       "ora": "20:20",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "18:00"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "14:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "21:30"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "14:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "21:30"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "14:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "18:00"
-      },
-      {
-       "data": "2027-01-06",
-       "ora": "11:40",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-06",
-       "ora": "18:00"
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22534",
-     "soloOggi": false
-    },
-    {
      "id": "23197",
      "titolo": "Rocky Sono Io",
      "originale": "I Play Rocky",
@@ -2014,22 +2256,11 @@
      "scheda": "https://www.comingsoon.it/film/rocky-sono-io/67060/scheda/",
      "spettacoli": [
       {
-       "data": "2027-12-31",
-       "ora": "19:20",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:20",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2027-01-01",
-       "ora": "00:10"
+       "ora": "00:10",
+       "sala": "7",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
@@ -2040,7 +2271,10 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
@@ -2051,7 +2285,10 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
@@ -2066,18 +2303,24 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "16:20"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "19:20",
+       "ora": "16:20",
        "sala": "4",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-02",
-       "ora": "22:30"
+       "ora": "19:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
@@ -2092,7 +2335,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-03",
@@ -2103,7 +2349,10 @@
       },
       {
        "data": "2027-01-03",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
@@ -2118,7 +2367,10 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-04",
@@ -2129,7 +2381,10 @@
       },
       {
        "data": "2027-01-04",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
@@ -2144,7 +2399,10 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-05",
@@ -2155,11 +2413,17 @@
       },
       {
        "data": "2027-01-05",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-06",
-       "ora": "16:20"
+       "ora": "16:20",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       },
       {
        "data": "2027-01-06",
@@ -2167,160 +2431,13 @@
       },
       {
        "data": "2027-01-06",
-       "ora": "22:30"
+       "ora": "22:30",
+       "sala": "4",
+       "tags": [],
+       "prezzo": 7.7
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=23197",
-     "soloOggi": false
-    },
-    {
-     "id": "22440",
-     "titolo": "Dune - Parte Tre",
-     "originale": "Dune: Part Three",
-     "genere": "",
-     "durata": 151,
-     "uscita": "",
-     "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
-     "spettacoli": [
-      {
-       "data": "2027-12-31",
-       "ora": "21:10",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "21:40"
-      },
-      {
-       "data": "2027-12-31",
-       "ora": "22:00",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "23:50"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "10:40"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "23:50"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "10:40"
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-03",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "10:40"
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-04",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "10:40"
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "22:10"
-      },
-      {
-       "data": "2027-01-05",
-       "ora": "23:50"
-      },
-      {
-       "data": "2027-01-06",
-       "ora": "10:40"
-      },
-      {
-       "data": "2027-01-06",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-06",
-       "ora": "22:10"
-      }
-     ],
-     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440",
      "soloOggi": false
     },
     {
@@ -2437,6 +2554,419 @@
      "soloOggi": false
     },
     {
+     "id": "23005",
+     "titolo": "Werwulf",
+     "originale": "",
+     "genere": "",
+     "durata": 120,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/werwulf/69057/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "00:40",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "17:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:50"
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "00:40",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "13:20"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "17:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "21:10"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "13:20"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "17:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "21:10"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "23:50"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "13:20"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "17:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "21:10"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "23:50"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "00:40",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "13:20"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "17:00",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "21:10"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "13:20"
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "19:50",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "21:10"
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "22:40",
+       "sala": "9",
+       "tags": [],
+       "prezzo": 7.7
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=23005",
+     "soloOggi": false
+    },
+    {
+     "id": "22440",
+     "titolo": "Dune - Parte Tre",
+     "originale": "Dune: Part Three",
+     "genere": "",
+     "durata": 151,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "18:30",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "23:50",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "10:40"
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "18:30",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-02",
+       "ora": "23:50",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "10:40"
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "18:30",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-03",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "10:40"
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-04",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "10:40"
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "23:50",
+       "sala": "10",
+       "tags": [],
+       "prezzo": 9.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "10:40"
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "15:00",
+       "sala": "1",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "22:10",
+       "sala": "6",
+       "tags": [],
+       "prezzo": 7.7
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=22440",
+     "soloOggi": false
+    },
+    {
+     "id": "23077",
+     "titolo": "Cambiare l'Acqua ai Fiori",
+     "originale": "Changer l'eau des fleurs",
+     "genere": "",
+     "durata": 132,
+     "uscita": "",
+     "scheda": "https://www.comingsoon.it/film/cambiare-l-acqua-ai-fiori/69164/scheda/",
+     "spettacoli": [
+      {
+       "data": "2027-01-01",
+       "ora": "14:50",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:10",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "14:50",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-05",
+       "ora": "20:50"
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "14:50",
+       "sala": "8",
+       "tags": [],
+       "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-06",
+       "ora": "20:50"
+      }
+     ],
+     "ticket": "https://www.comingsoon.it/cinema/roma/uci-cinemas-roma-est/4916/ticket/?idf=23077",
+     "soloOggi": false
+    },
+    {
      "id": "22983",
      "titolo": "Hexe: Il Regno delle Streghe",
      "originale": "Hexed",
@@ -2448,7 +2978,7 @@
       {
        "data": "2027-01-01",
        "ora": "16:10",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2459,7 +2989,7 @@
       {
        "data": "2027-01-02",
        "ora": "16:10",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2470,7 +3000,7 @@
       {
        "data": "2027-01-03",
        "ora": "16:10",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2481,7 +3011,7 @@
       {
        "data": "2027-01-04",
        "ora": "16:10",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2492,7 +3022,7 @@
       {
        "data": "2027-01-05",
        "ora": "16:10",
-       "sala": "9",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
