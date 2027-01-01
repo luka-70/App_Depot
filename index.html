@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le app di Luca</title>
-<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini, ristoranti aperti, film e serie in streaming.">
+<meta name="description" content="Raccolta di app web: sagre nei dintorni, percorsi con meteo, orari delle gare di F1, MotoGP e Superbike, programmazione dei cinema vicini, ristoranti aperti, film e serie in streaming, gioco da tavolo Mistero a Roma.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --piste:#1746d1; --snow:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --piste:#1746d1; --gioco:#c8501a; --snow:#ffffff;
   --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --piste:#86a5ff; --snow:#dfe8f0;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --piste:#86a5ff; --gioco:#ff9a5c; --snow:#dfe8f0;
   --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,7 +58,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <div class="kicker">Raccolta di app</div>
     <h1>Le app di Luca</h1>
     <p>Strumenti fatti su misura per scegliere dove andare, quando partire e quali gare guardare.</p>
-    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span><span style="background:var(--film)"></span></div>
+    <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span><span style="background:var(--film)"></span><span style="background:var(--gioco)"></span></div>
   </header>
 
   <nav class="rapide" aria-label="Apertura rapida delle app">
@@ -70,6 +70,7 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <a href="cinema/" style="--c:var(--cinema)">Cinema</a>
     <a href="ristoranti/" style="--c:var(--risto)">Ristoranti</a>
     <a href="film/" style="--c:var(--film)">Film e serie</a>
+    <a href="mistero-a-roma/" style="--c:var(--gioco)">Mistero a Roma</a>
   </nav>
 
   <main class="grid">
@@ -286,6 +287,24 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
         <h2>Film e serie</h2>
         <p>Film e serie su RaiPlay, Prime Video e Disney+, a partire dai voti più alti: filtri per piattaforma, genere e periodo.</p>
         <span class="go">Apri l'app →</span>
+      </div>
+    </a>
+    <!-- MISTERO A ROMA -->
+    <a class="card" href="mistero-a-roma/" style="--c:var(--gioco)">
+      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Una spia con il cappello davanti a Castel Sant'Angelo al tramonto">
+        <rect width="320" height="180" fill="#f08a3c"/><circle cx="232" cy="58" r="34" fill="#ffe08a"/>
+        <g fill="#741c2c"><path d="M132 126v-30h148v30z"/><path d="M152 96v-30h108v30z" fill="#8d2032"/><path d="M152 66v-7h10v4h9v-4h10v4h9v-4h10v4h9v-4h10v4h9v-4h10v4h9v-4h13v7z" fill="#8d2032"/><path d="M188 59v-17h36v17z"/></g>
+        <g fill="#f7b63f"><path d="M168 76h5v9h-5zM192 76h5v9h-5zM216 76h5v9h-5zM240 76h5v9h-5z"/></g>
+        <rect y="134" width="320" height="46" fill="#137f88"/><path d="M0 134v-12h320v12h-14q-16-10-32 0h-20q-16-10-32 0h-20q-16-10-32 0h-20q-16-10-32 0H98q-16-10-32 0H0z" fill="#54101f"/>
+        <path d="M22 180q2-62 32-72l20-6 20 6q32 10 34 72z" fill="#24151d"/><path d="M58 104l16 28 16-28z" fill="#fffaf0"/><path d="M72 110h5l3 20-6 6-5-6z" fill="#e2412a"/>
+        <path d="M59 68h30v20q-3 16-15 17-12-1-15-17z" fill="#e9b187"/><path d="M61 76h11v6H61zM76 76h11v6H76z" fill="#24151d"/>
+        <path d="M44 70q30-12 60 0-30 9-60 0z" fill="#24151d"/><path d="M56 66q1-26 11-25 7 3 14 0 10-1 11 25-18 6-36 0z" fill="#3a2230"/><path d="M56 61q18 6 36 0v5q-18 6-36 0z" fill="#e2412a"/>
+      </svg>
+      <div class="body">
+        <div class="tag">Gioco da tavolo · TV</div>
+        <h2>Mistero a Roma</h2>
+        <p>Spie, enigmi e un tesoro da trovare prima dell'alba. Da 1 a 6 giocatori, tutti insieme, con il telefono trasmesso alla TV.</p>
+        <span class="go">Apri il gioco →</span>
       </div>
     </a>
   </main>
