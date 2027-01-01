@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T07:16:15.487Z",
+ "aggiornato": "2027-01-01T16:49:12.540Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -116,24 +116,7 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "00:30",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "16:00",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:10",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "00:00"
       },
       {
        "data": "2027-01-01",
@@ -172,10 +155,7 @@
       },
       {
        "data": "2027-01-02",
-       "ora": "00:30",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
+       "ora": "00:00"
       },
       {
        "data": "2027-01-02",
@@ -389,13 +369,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "15:40",
-       "sala": "A1",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
        "ora": "20:00",
        "sala": "B8",
        "tags": [],
@@ -482,27 +455,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "14:25",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "16:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:45",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "20:40",
@@ -629,13 +581,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "14:35",
-       "sala": "B6",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
        "ora": "19:00",
        "sala": "A7",
        "tags": [],
@@ -710,20 +655,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "14:30",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "16:15",
-       "sala": "B2",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "18:00",
@@ -876,20 +807,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "14:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:50",
-       "sala": "B10",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
        "ora": "21:00",
        "sala": "B10",
        "tags": [],
@@ -992,20 +909,6 @@
      "scheda": "https://www.comingsoon.it/film/angry-birds-3-terremoto-in-famiglia/67058/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
-       "ora": "14:25",
-       "sala": "B4",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:30",
-       "sala": "B8",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-02",
        "ora": "11:30"
       },
@@ -1083,13 +986,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/werwulf/69057/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "15:50",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "19:10",
@@ -1462,20 +1358,6 @@
        "ora": "22:20"
       },
       {
-       "data": "2027-01-01",
-       "ora": "14:05",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "16:30",
-       "sala": "3",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
        "data": "2027-01-02",
        "ora": "10:50"
       },
@@ -1578,17 +1460,14 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "16:00",
-       "sala": "6",
+       "ora": "19:00",
+       "sala": "7",
        "tags": [],
        "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
-       "ora": "19:00",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
+       "ora": "20:30"
       },
       {
        "data": "2027-01-02",
@@ -1736,20 +1615,6 @@
       {
        "data": "2027-01-06",
        "ora": "10:50"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "14:30",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:20",
-       "sala": "10",
-       "tags": [],
-       "prezzo": 9.7
       },
       {
        "data": "2027-01-01",
@@ -1981,13 +1846,6 @@
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
-       "ora": "15:10",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
        "data": "2027-01-02",
        "ora": "11:20"
       },
@@ -2030,20 +1888,6 @@
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "14:00",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "17:30",
-       "sala": "2",
-       "tags": [],
-       "prezzo": 7.7
       },
       {
        "data": "2027-01-01",
@@ -2264,24 +2108,14 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "14:40",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "16:20",
-       "sala": "4",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
        "ora": "19:20",
        "sala": "4",
        "tags": [],
        "prezzo": 7.7
+      },
+      {
+       "data": "2027-01-01",
+       "ora": "21:20"
       },
       {
        "data": "2027-01-01",
@@ -2571,13 +2405,6 @@
       },
       {
        "data": "2027-01-01",
-       "ora": "17:00",
-       "sala": "9",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
        "ora": "19:50",
        "sala": "9",
        "tags": [],
@@ -2769,13 +2596,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "15:00",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
        "ora": "18:30",
        "sala": "1",
        "tags": [],
@@ -2928,13 +2748,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "14:50",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
        "ora": "21:10",
        "sala": "8",
        "tags": [],
@@ -2975,13 +2788,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/hexe-il-regno-delle-streghe/67718/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "16:10",
-       "sala": "7",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2027-01-02",
        "ora": "10:30"
