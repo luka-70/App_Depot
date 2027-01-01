@@ -1,5 +1,5 @@
 {
- "aggiornato": "2027-01-01T16:49:12.540Z",
+ "aggiornato": "2027-01-01T23:52:24.513Z",
  "fonte": "https://www.comingsoon.it",
  "cinema": [
   {
@@ -22,21 +22,21 @@
      "scheda": "https://www.comingsoon.it/film/bentornati-al-sud/65917/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "16:30",
        "sala": "Adriana",
        "tags": [],
        "prezzo": 8
       },
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "18:45",
        "sala": "Adriana",
        "tags": [],
        "prezzo": 8
       },
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "21:00",
        "sala": "Adriana",
        "tags": [],
@@ -56,14 +56,14 @@
      "scheda": "https://www.comingsoon.it/film/salute/69187/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "18:30",
        "sala": "Vesta",
        "tags": [],
        "prezzo": 8
       },
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "21:00",
        "sala": "Vesta",
        "tags": [],
@@ -83,7 +83,7 @@
      "scheda": "https://www.comingsoon.it/film/jumanji-open-world/67040/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "16:00",
        "sala": "Vesta",
        "tags": [],
@@ -117,13 +117,6 @@
       {
        "data": "2027-01-01",
        "ora": "00:00"
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "18:40",
-       "sala": "A3",
-       "tags": [],
-       "prezzo": 8.2
       },
       {
        "data": "2027-01-01",
@@ -580,13 +573,6 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
-       "ora": "19:00",
-       "sala": "A7",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
        "data": "2027-01-02",
        "ora": "11:20"
       },
@@ -655,13 +641,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/avengers-doomsday/62160/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "18:00",
-       "sala": "A9",
-       "tags": [],
-       "prezzo": 8.2
-      },
       {
        "data": "2027-01-01",
        "ora": "21:30",
@@ -988,13 +967,6 @@
      "spettacoli": [
       {
        "data": "2027-01-01",
-       "ora": "19:10",
-       "sala": "A5",
-       "tags": [],
-       "prezzo": 8.2
-      },
-      {
-       "data": "2027-01-01",
        "ora": "22:00",
        "sala": "A5",
        "tags": [],
@@ -1195,7 +1167,7 @@
      "scheda": "https://www.comingsoon.it/film/cambiare-l-acqua-ai-fiori/69164/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
+       "data": "2027-01-02",
        "ora": "18:30",
        "sala": "A1",
        "tags": [],
@@ -1203,7 +1175,7 @@
       }
      ],
      "ticket": "https://www.comingsoon.it/cinema/roma/the-space-cinema-guidonia-guidonia-montecelio/441/ticket/?idf=23077",
-     "soloOggi": false
+     "soloOggi": true
     }
    ]
   },
@@ -1229,13 +1201,6 @@
       {
        "data": "2027-01-01",
        "ora": "00:20",
-       "sala": "12",
-       "tags": [],
-       "prezzo": 11.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "18:40",
        "sala": "12",
        "tags": [],
        "prezzo": 11.7
@@ -1772,13 +1737,6 @@
      "scheda": "https://www.comingsoon.it/film/nella-gioia-e-nel-dolore/68817/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
-       "ora": "18:00",
-       "sala": "8",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2027-01-02",
        "ora": "11:40"
       },
@@ -2284,20 +2242,6 @@
      "scheda": "https://www.comingsoon.it/film/angry-birds-3-terremoto-in-famiglia/67058/scheda/",
      "spettacoli": [
       {
-       "data": "2027-01-01",
-       "ora": "18:10",
-       "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-01",
-       "ora": "18:40",
-       "sala": "6",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
        "data": "2027-01-02",
        "ora": "13:20"
       },
@@ -2305,13 +2249,6 @@
        "data": "2027-01-02",
        "ora": "18:10",
        "sala": "5",
-       "tags": [],
-       "prezzo": 7.7
-      },
-      {
-       "data": "2027-01-02",
-       "ora": "18:40",
-       "sala": "6",
        "tags": [],
        "prezzo": 7.7
       },
@@ -2594,13 +2531,6 @@
      "uscita": "",
      "scheda": "https://www.comingsoon.it/film/dune-parte-tre/67467/scheda/",
      "spettacoli": [
-      {
-       "data": "2027-01-01",
-       "ora": "18:30",
-       "sala": "1",
-       "tags": [],
-       "prezzo": 7.7
-      },
       {
        "data": "2027-01-01",
        "ora": "22:10",
