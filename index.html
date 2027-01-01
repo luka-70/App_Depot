@@ -10,15 +10,13 @@
 <style>
 :root{
   --bg:#f1f4f6; --surface:#ffffff; --fg:#16212c; --muted:#5b6876; --line:#d9e0e6;
-  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --piste:#1746d1; --gioco:#c8501a; --snow:#ffffff;
-  --sky:#dbe7f3; --land:#eef2e6; --road:#c9d2da; --cloud:#ffffff;
+  --sagre:#e7a01a; --meteo:#1f4fd1; --gare:#d4141c; --sci:#0e8aa3; --cinema:#7a3fd1; --risto:#2a7a3e; --film:#b8326b; --piste:#1746d1; --gioco:#c8501a;
   --display:"Barlow Condensed","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e151c; --surface:#131c25; --fg:#e7edf2; --muted:#93a2b0; --line:#26323e;
-  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --piste:#86a5ff; --gioco:#ff9a5c; --snow:#dfe8f0;
-  --sky:#1a2836; --land:#18222c; --road:#34424f; --cloud:#c7d3de;
+  --sagre:#f2b33a; --meteo:#7d9cff; --gare:#ff4b52; --sci:#4cc3db; --cinema:#b28cff; --risto:#6fcf87; --film:#ff86b3; --piste:#86a5ff; --gioco:#ff9a5c;
 }}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
@@ -31,23 +29,12 @@ header p{color:var(--muted);max-width:560px}
 .stripe{display:flex;gap:6px;margin-top:8px}
 .stripe span{height:6px;width:40px;border-radius:2px}
 
-.rapide{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.rapide a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 15px;background:var(--surface);border:2px solid var(--c);border-radius:999px;color:var(--fg);font-weight:600;text-decoration:none}
-.rapide a::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
-.rapide a:hover{background:color-mix(in srgb,var(--c) 15%,var(--surface))}
+.rapide{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.rapide a{display:flex;align-items:center;gap:14px;min-height:84px;padding:12px 16px;background:var(--surface);border:2px solid var(--c);border-radius:14px;color:var(--fg);font-weight:600;font-size:1.1rem;line-height:1.2;text-decoration:none}
+.rapide svg{flex:none;width:46px;height:46px;color:var(--c);fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rapide a:hover{background:color-mix(in srgb,var(--c) 12%,var(--surface))}
 .rapide a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .16s ease,box-shadow .16s ease}
-.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.10);outline:none}
-.card:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.art{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--sky)}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.tag{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.82rem;color:var(--c)}
-.card h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:1.7rem;line-height:1.05;margin:2px 0 6px}
-.card p{color:var(--muted);font-size:.93rem;flex:1}
-.go{margin-top:16px;align-self:flex-start;font:600 .88rem var(--body);background:var(--c);color:#fff;padding:7px 14px;border-radius:999px}
-.soon .go{background:transparent;color:var(--muted);border:1px solid var(--line)}
+@media(max-width:480px){.rapide{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rapide a{flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:116px;padding:12px 8px;font-size:1.05rem}}
 
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 28px}
 </style>
@@ -61,253 +48,18 @@ footer{color:var(--muted);font-size:.85rem;text-align:center;padding:20px 16px 2
     <div class="stripe" aria-hidden="true"><span style="background:var(--sagre)"></span><span style="background:var(--meteo)"></span><span style="background:var(--gare)"></span><span style="background:var(--sci)"></span><span style="background:var(--cinema)"></span><span style="background:var(--risto)"></span><span style="background:var(--film)"></span><span style="background:var(--gioco)"></span></div>
   </header>
 
-  <nav class="rapide" aria-label="Apertura rapida delle app">
-    <a href="sagre/" style="--c:var(--sagre)">Sagre</a>
-    <a href="percorso-meteo/" style="--c:var(--meteo)">Meteo moto</a>
-    <a href="orari-gare/" style="--c:var(--gare)">Gare motori</a>
-    <a href="sci/" style="--c:var(--sci)">Gare sci</a>
-    <a href="piste/" style="--c:var(--piste)">Piste</a>
-    <a href="cinema/" style="--c:var(--cinema)">Cinema</a>
-    <a href="ristoranti/" style="--c:var(--risto)">Ristoranti</a>
-    <a href="film/" style="--c:var(--film)">Film e serie</a>
-    <a href="mistero-a-roma/" style="--c:var(--gioco)">Mistero a Roma</a>
-  </nav>
+  <main><nav class="rapide" aria-label="App">
+    <a href="sagre/" style="--c:var(--sagre)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36l-4-10H10z" fill="currentColor"/><path d="M6 20c0 7 9 7 9 0 0 7 9 7 9 0 0 7 9 7 9 0 0 7 9 7 9 0"/><path d="M10 27v14M38 27v14M10 33h28M6 41h36"/></svg><span>Sagre</span></a>
+    <a href="percorso-meteo/" style="--c:var(--meteo)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="35" r="7"/><circle cx="37" cy="35" r="7"/><path d="M11 35l7-10h12l7 10M18 25l6 10h6M27 19h5l5 16M14 24h9"/><path d="M12 15h13a4.500 4.500 0 0 0 0-9 7 7 0 0 0-13 1 4 4 0 0 0 0 8z" fill="currentColor" stroke="none"/></svg><span>Meteo moto</span></a>
+    <a href="orari-gare/" style="--c:var(--gare)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 5v38"/><path d="M10 8h30v22H10z"/><path d="M10 8h7.500v7.300H10zM25 8h7.500v7.300H25zM17.500 15.300H25v7.400h-7.500zM32.500 15.300H40v7.400h-7.500zM10 22.700h7.500V30H10zM25 22.700h7.500V30H25z" fill="currentColor" stroke="none"/></svg><span>Gare motori</span></a>
+    <a href="sci/" style="--c:var(--sci)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="32" cy="9" r="4.500" fill="currentColor" stroke="none"/><path d="M27 15l-10 6 9 6-5 9M27 15l5 7 7 1" stroke-width="4"/><path d="M5 30l32 13c3 1 5 0 6-2"/><path d="M17 21L8 27M39 23l-4 15" stroke-width="2"/></svg><span>Gare sci</span></a>
+    <a href="piste/" style="--c:var(--piste)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 15L44 5M24 10v8"/><rect x="15" y="18" width="18" height="13" rx="3" fill="currentColor" stroke="none"/><path d="M19 22h10v4H19z" fill="var(--surface)" stroke="none"/><path d="M4 43l10-11 7 7M19 43l12-9 13 9"/></svg><span>Piste</span></a>
+    <a href="cinema/" style="--c:var(--cinema)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 20h36v22H6z"/><path d="M6 20L4 12l35-7 2 7z" fill="currentColor"/><path d="M13 11l5 6M23 9l5 6M33 7l5 6" stroke="var(--surface)"/><path d="M20 26v10l9-5z" fill="currentColor" stroke="none"/></svg><span>Cinema</span></a>
+    <a href="ristoranti/" style="--c:var(--risto)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 5v10c0 7 12 7 12 0V5M15 5v38"/><path d="M34 43V5c-8 4-9 16-6 23h6" fill="currentColor"/></svg><span>Ristoranti</span></a>
+    <a href="film/" style="--c:var(--film)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="9" width="40" height="27" rx="4"/><path d="M15 43h18"/><path d="M20 16v13l11-6.500z" fill="currentColor" stroke="none"/></svg><span>Film e serie</span></a>
+    <a href="mistero-a-roma/" style="--c:var(--gioco)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 20c0-10 3-14 6-14 2 0 3 1.500 5 1.500S27 6 29 6c3 0 6 4 6 14z" fill="currentColor"/><path d="M4 23c12-4 28-4 40 0"/><circle cx="15" cy="34" r="6.500"/><circle cx="33" cy="34" r="6.500"/><path d="M21.500 33c2-2 3-2 5 0"/></svg><span>Mistero a Roma</span></a>
+  </nav></main>
 
-  <main class="grid">
-    <!-- SAGRE -->
-    <a class="card" href="sagre/" style="--c:var(--sagre)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Mappa con segnaposti e festoni">
-        <rect width="320" height="180" fill="var(--land)"/>
-        <path d="M0 120 C60 100 110 140 170 118 S270 90 320 110 V180 H0Z" fill="var(--sky)"/>
-        <path d="M-10 60 C70 80 120 30 200 55 S300 90 340 70" stroke="var(--road)" stroke-width="7" fill="none" stroke-linecap="round"/>
-        <path d="M20 150 C90 130 160 170 300 140" stroke="var(--road)" stroke-width="5" fill="none" stroke-linecap="round"/>
-        <circle cx="160" cy="95" r="58" fill="none" stroke="var(--meteo)" stroke-width="2" stroke-dasharray="5 5" opacity=".55"/>
-        <g fill="var(--sagre)">
-          <path d="M160 70c-10 0-17 7-17 16 0 13 17 30 17 30s17-17 17-30c0-9-7-16-17-16z"/>
-          <path d="M112 100c-7 0-12 5-12 11 0 9 12 21 12 21s12-12 12-21c0-6-5-11-12-11z" opacity=".85"/>
-          <path d="M205 60c-7 0-12 5-12 11 0 9 12 21 12 21s12-12 12-21c0-6-5-11-12-11z" opacity=".85"/>
-        </g>
-        <circle cx="160" cy="86" r="6" fill="var(--surface)"/>
-        <circle cx="112" cy="111" r="4" fill="var(--surface)"/>
-        <circle cx="205" cy="71" r="4" fill="var(--surface)"/>
-        <path d="M0 8 Q80 34 160 10 T320 8" stroke="var(--muted)" stroke-width="1.5" fill="none"/>
-        <g>
-          <path d="M22 14l8 16 8-14z" fill="var(--gare)"/><path d="M62 22l8 15 8-12z" fill="var(--sagre)"/>
-          <path d="M102 26l8 15 8-14z" fill="var(--meteo)"/><path d="M182 24l8 15 8-14z" fill="var(--gare)"/>
-          <path d="M222 18l8 15 8-14z" fill="var(--sagre)"/><path d="M262 10l8 16 8-14z" fill="var(--meteo)"/>
-        </g>
-      </svg>
-      <div class="body">
-        <div class="tag">Eventi · Mappa</div>
-        <h2>Sagre nel raggio</h2>
-        <p>Le sagre e le feste di paese entro la distanza che scegli, su mappa ed elenco, con date e luoghi.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-
-    <!-- PERCORSO METEO -->
-    <a class="card" href="percorso-meteo/" style="--c:var(--meteo)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Strada tra le colline con sole e nuvole">
-        <rect width="320" height="180" fill="var(--sky)"/>
-        <circle cx="250" cy="48" r="22" fill="var(--sagre)"/>
-        <g stroke="var(--sagre)" stroke-width="3" stroke-linecap="round">
-          <path d="M250 14v-8M250 90v-8M216 48h-8M292 48h-8M226 24l-5-5M279 77l-5-5M226 72l-5 5M279 19l-5 5"/>
-        </g>
-        <g fill="var(--cloud)">
-          <ellipse cx="90" cy="46" rx="34" ry="14"/><circle cx="76" cy="38" r="14"/><circle cx="100" cy="34" r="18"/>
-          <ellipse cx="200" cy="72" rx="26" ry="10"/><circle cx="210" cy="64" r="12"/>
-        </g>
-        <g stroke="var(--meteo)" stroke-width="2.5" stroke-linecap="round" opacity=".8">
-          <path d="M74 66l-4 9M90 66l-4 9M106 66l-4 9"/>
-        </g>
-        <path d="M0 130 C70 95 120 120 180 105 S280 95 320 110 V180 H0Z" fill="var(--land)"/>
-        <path d="M0 150 C80 125 160 160 320 135 V180 H0Z" fill="var(--road)" opacity=".45"/>
-        <path d="M40 180 C90 150 150 150 180 128 S240 112 290 116" stroke="var(--fg)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
-        <path d="M40 180 C90 150 150 150 180 128 S240 112 290 116" stroke="var(--surface)" stroke-width="1.5" stroke-dasharray="8 8" fill="none"/>
-        <circle cx="290" cy="116" r="6" fill="var(--meteo)"/><circle cx="290" cy="116" r="2.5" fill="var(--surface)"/>
-      </svg>
-      <div class="body">
-        <div class="tag">Viaggio · Meteo</div>
-        <h2>Meteo sul percorso</h2>
-        <p>Traccia un itinerario e controlla le previsioni nei punti che attraverserai, all'ora in cui ci passerai.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-
-    <!-- GARE -->
-    <a class="card" href="orari-gare/" style="--c:var(--gare)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Circuito con bandiera a scacchi e cronometro">
-        <defs>
-          <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse">
-            <rect width="16" height="16" fill="var(--surface)"/><rect width="8" height="8" fill="var(--fg)"/><rect x="8" y="8" width="8" height="8" fill="var(--fg)"/>
-          </pattern>
-        </defs>
-        <rect width="320" height="180" fill="var(--land)"/>
-        <path d="M40 120 C40 60 120 40 170 70 S260 40 280 90 S220 150 160 135 S40 170 40 120Z" fill="none" stroke="var(--road)" stroke-width="18" stroke-linejoin="round"/>
-        <path d="M40 120 C40 60 120 40 170 70 S260 40 280 90 S220 150 160 135 S40 170 40 120Z" fill="none" stroke="var(--gare)" stroke-width="3" stroke-dasharray="10 8" opacity=".8"/>
-        <rect x="32" y="100" width="17" height="10" fill="url(#chk)"/>
-        <line x1="220" y1="18" x2="220" y2="110" stroke="var(--fg)" stroke-width="3"/>
-        <path d="M222 20 C245 12 260 30 290 22 V62 C260 70 245 52 222 60Z" fill="url(#chk)" stroke="var(--fg)" stroke-width="1.5"/>
-        <g transform="translate(110 98)">
-          <circle r="26" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/>
-          <rect x="-5" y="-36" width="10" height="7" rx="2" fill="var(--fg)"/>
-          <path d="M0 0V-17M0 0l11 7" stroke="var(--gare)" stroke-width="3" stroke-linecap="round"/>
-          <circle r="3" fill="var(--fg)"/>
-        </g>
-      </svg>
-      <div class="body">
-        <div class="tag">F1 · MotoGP · SBK</div>
-        <h2>Weekend in pista</h2>
-        <p>Orari di F1 e MotoGP in ora italiana, aggiornati in automatico, con dirette e differite su TV8. Sfoglia i weekend con le frecce.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-    <!-- SCI -->
-    <a class="card" href="sci/" style="--c:var(--sci)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Montagne innevate con pista e porte da slalom">
-        <rect width="320" height="180" fill="var(--sky)"/>
-        <g fill="var(--snow)" opacity=".9">
-          <circle cx="40" cy="30" r="2"/><circle cx="92" cy="18" r="1.6"/><circle cx="140" cy="36" r="2"/>
-          <circle cx="250" cy="22" r="1.8"/><circle cx="292" cy="44" r="2"/><circle cx="196" cy="14" r="1.5"/>
-        </g>
-        <path d="M-10 150 L70 60 L120 110 L190 30 L270 105 L330 70 V180 H-10Z" fill="var(--road)" opacity=".7"/>
-        <path d="M70 60 L52 80 L64 78 L74 86 L86 76Z M190 30 L168 56 L182 52 L194 62 L210 50Z" fill="var(--snow)"/>
-        <path d="M-10 180 L-10 140 C60 110 130 120 190 70 C230 100 280 110 330 100 V180Z" fill="var(--snow)"/>
-        <path d="M190 72 C175 100 215 115 180 140 S140 170 150 185" stroke="var(--sci)" stroke-width="2" stroke-dasharray="6 6" fill="none" opacity=".7"/>
-        <g stroke-width="2.5" stroke-linecap="round">
-          <line x1="178" y1="98" x2="178" y2="80" stroke="var(--gare)"/><path d="M178 80h12v7h-12z" fill="var(--gare)"/>
-          <line x1="198" y1="122" x2="198" y2="104" stroke="var(--meteo)"/><path d="M198 104h12v7h-12z" fill="var(--meteo)"/>
-          <line x1="160" y1="146" x2="160" y2="128" stroke="var(--gare)"/><path d="M160 128h12v7h-12z" fill="var(--gare)"/>
-        </g>
-        <g transform="translate(232 128) rotate(-18)">
-          <circle cx="0" cy="-22" r="5" fill="var(--fg)"/>
-          <path d="M-2 -16 L4 -4 L-4 6 M4 -4 L12 2" stroke="var(--fg)" stroke-width="4" stroke-linecap="round" fill="none"/>
-          <path d="M-2 -14 L-12 -4" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-14 10 L22 10" stroke="var(--sci)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-12 -4 L-16 12 M10 -10 L16 6" stroke="var(--muted)" stroke-width="1.5"/>
-        </g>
-      </svg>
-      <div class="body">
-        <div class="tag">Sci alpino · TV</div>
-        <h2>Coppa del Mondo di sci</h2>
-        <p>Tutte le gare della stagione 2026/27, uomini e donne, in ora italiana con il canale Rai. Si possono esportare nel calendario.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-    <!-- PISTE APERTE -->
-    <a class="card" href="piste/" style="--c:var(--piste)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Montagne innevate con una seggiovia">
-        <rect width="320" height="180" fill="var(--piste)"/>
-        <path d="M0 130 60 80l40 30L170 40l60 60 40-24 50 40v64H0Z" fill="#fff" opacity=".3"/>
-        <path d="M0 160 90 118l60 28 80-48 90 44v38H0Z" fill="#fff"/>
-        <path d="M0 96 320 30" stroke="#fff" stroke-width="3"/>
-        <g fill="#ff7a3d" stroke="#fff" stroke-width="2"><path d="M50 86v14M130 69v14M210 53v14M286 37v14"/><rect x="40" y="100" width="20" height="16" rx="3"/><rect x="120" y="83" width="20" height="16" rx="3"/><rect x="200" y="67" width="20" height="16" rx="3"/><rect x="276" y="51" width="20" height="16" rx="3"/></g>
-      </svg>
-      <div class="body">
-        <div class="tag">Neve · Impianti</div>
-        <h2>Piste aperte</h2>
-        <p>Impianti e piste aperte nelle stazioni sciistiche di Lazio e Abruzzo, con orari, neve e prossime aperture.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-    <!-- CINEMA -->
-    <a class="card" href="cinema/" style="--c:var(--cinema)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Sala cinematografica con schermo, fascio del proiettore e poltrone">
-        <rect width="320" height="180" fill="var(--fg)" opacity=".92"/>
-        <path d="M300 18 L70 30 L70 104 L300 118Z" fill="var(--cinema)" opacity=".16"/>
-        <rect x="70" y="26" width="180" height="82" rx="3" fill="var(--surface)"/>
-        <rect x="70" y="26" width="180" height="82" rx="3" fill="var(--cinema)" opacity=".18"/>
-        <path d="M120 92 L150 58 L170 78 L186 64 L214 92Z" fill="var(--cinema)" opacity=".55"/>
-        <circle cx="206" cy="48" r="8" fill="var(--sagre)" opacity=".8"/>
-        <circle cx="300" cy="18" r="5" fill="var(--sagre)"/>
-        <g fill="var(--cinema)">
-          <rect x="34" y="128" width="30" height="16" rx="5"/><rect x="72" y="128" width="30" height="16" rx="5"/><rect x="110" y="128" width="30" height="16" rx="5"/>
-          <rect x="180" y="128" width="30" height="16" rx="5"/><rect x="218" y="128" width="30" height="16" rx="5"/><rect x="256" y="128" width="30" height="16" rx="5"/>
-        </g>
-        <g fill="var(--cinema)" opacity=".7">
-          <rect x="20" y="152" width="34" height="20" rx="6"/><rect x="62" y="152" width="34" height="20" rx="6"/><rect x="104" y="152" width="34" height="20" rx="6"/>
-          <rect x="182" y="152" width="34" height="20" rx="6"/><rect x="224" y="152" width="34" height="20" rx="6"/><rect x="266" y="152" width="34" height="20" rx="6"/>
-        </g>
-        <g transform="translate(14 14)">
-          <rect width="40" height="24" rx="3" fill="var(--surface)" opacity=".9"/>
-          <g fill="var(--fg)"><rect x="4" y="3" width="5" height="4"/><rect x="17" y="3" width="5" height="4"/><rect x="30" y="3" width="5" height="4"/>
-          <rect x="4" y="17" width="5" height="4"/><rect x="17" y="17" width="5" height="4"/><rect x="30" y="17" width="5" height="4"/></g>
-        </g>
-      </svg>
-      <div class="body">
-        <div class="tag">Cinema · Orari</div>
-        <h2>Cinema vicino</h2>
-        <p>Cosa danno a Tivoli, Guidonia e Roma Est: titoli, ora di inizio e di fine, durata e sala, filtrando per giorno e fascia oraria.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-    <!-- RISTORANTI -->
-    <a class="card" href="ristoranti/" style="--c:var(--risto)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Tavola apparecchiata con un piatto di pasta e basilico">
-        <rect width="320" height="180" fill="var(--risto)" opacity=".22"/>
-        <circle cx="160" cy="90" r="66" fill="var(--surface)"/>
-        <circle cx="160" cy="90" r="46" fill="none" stroke="var(--line)" stroke-width="3"/>
-        <g fill="none" stroke="var(--sagre)" stroke-width="6" stroke-linecap="round">
-          <path d="M130 92c4-26 54-30 60-4 4 24-46 32-48 8-1-16 32-18 34-2 1 9-16 11-18 3"/>
-          <path d="M134 106c14 18 42 16 52-2"/>
-        </g>
-        <circle cx="146" cy="76" r="8" fill="var(--gare)"/><circle cx="178" cy="104" r="7" fill="var(--gare)"/>
-        <path d="M160 88c-4-14 6-24 20-24 0 14-8 24-20 24zM158 88c-12 2-20-4-22-14 12-2 20 4 22 14z" fill="var(--risto)"/>
-        <g fill="none" stroke="var(--fg)" stroke-width="5" stroke-linecap="round">
-          <path d="M60 40v24c0 14 24 14 24 0V40M72 40v100"/>
-          <path d="M250 140V40c-16 8-18 40-12 56h12"/>
-        </g>
-      </svg>
-      <div class="body">
-        <div class="tag">Ristoranti · Orari</div>
-        <h2>Ristoranti aperti</h2>
-        <p>Chi è aperto oggi, domani o in un altro giorno, nel raggio che scegli: cucina, distanza, orari e sito web.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-
-    <!-- FILM -->
-    <a class="card" href="film/" style="--c:var(--film)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Televisore in salotto con un film e una fila di stelle">
-        <rect width="320" height="180" fill="var(--film)" opacity=".2"/>
-        <rect y="156" width="320" height="24" fill="var(--road)"/>
-        <rect x="82" y="16" width="156" height="94" rx="7" fill="var(--fg)"/>
-        <rect x="89" y="23" width="142" height="80" rx="3" fill="var(--film)"/>
-        <circle cx="160" cy="63" r="22" fill="var(--surface)"/>
-        <path d="M153 51v24l20-12z" fill="var(--film)"/>
-        <g fill="var(--sagre)"><path transform="translate(116 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(138 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(160 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(182 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z"/><path transform="translate(204 128)" d="M0-9l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L0 3.700l-5.400 3 1.200-6.100-4.500-4.200 6.100-.8z" opacity=".3"/></g>
-        <rect x="70" y="144" width="180" height="14" rx="3" fill="var(--fg)" opacity=".8"/>
-        <path d="M280 72v86M266 158h28" stroke="var(--fg)" stroke-width="4" stroke-linecap="round"/>
-        <path d="M266 44h28l10 30h-48z" fill="var(--sagre)"/>
-        <path d="M28 158v-26h24v26z" fill="var(--film)"/>
-        <path d="M40 132c-2-22-12-32-22-36 0 18 8 32 22 36zM40 132c2-28 12-42 24-48 2 22-8 40-24 48z" fill="var(--risto)"/>
-      </svg>
-      <div class="body">
-        <div class="tag">Film · Serie TV</div>
-        <h2>Film e serie</h2>
-        <p>Film e serie su RaiPlay, Prime Video e Disney+, a partire dai voti più alti: filtri per piattaforma, genere e periodo.</p>
-        <span class="go">Apri l'app →</span>
-      </div>
-    </a>
-    <!-- MISTERO A ROMA -->
-    <a class="card" href="mistero-a-roma/" style="--c:var(--gioco)">
-      <svg class="art" viewBox="0 0 320 180" role="img" aria-label="Una spia con il cappello davanti a Castel Sant'Angelo al tramonto">
-        <rect width="320" height="180" fill="#f08a3c"/><circle cx="232" cy="58" r="34" fill="#ffe08a"/>
-        <g fill="#741c2c"><path d="M132 126v-30h148v30z"/><path d="M152 96v-30h108v30z" fill="#8d2032"/><path d="M152 66v-7h10v4h9v-4h10v4h9v-4h10v4h9v-4h10v4h9v-4h10v4h9v-4h13v7z" fill="#8d2032"/><path d="M188 59v-17h36v17z"/></g>
-        <g fill="#f7b63f"><path d="M168 76h5v9h-5zM192 76h5v9h-5zM216 76h5v9h-5zM240 76h5v9h-5z"/></g>
-        <rect y="134" width="320" height="46" fill="#137f88"/><path d="M0 134v-12h320v12h-14q-16-10-32 0h-20q-16-10-32 0h-20q-16-10-32 0h-20q-16-10-32 0H98q-16-10-32 0H0z" fill="#54101f"/>
-        <path d="M22 180q2-62 32-72l20-6 20 6q32 10 34 72z" fill="#24151d"/><path d="M58 104l16 28 16-28z" fill="#fffaf0"/><path d="M72 110h5l3 20-6 6-5-6z" fill="#e2412a"/>
-        <path d="M59 68h30v20q-3 16-15 17-12-1-15-17z" fill="#e9b187"/><path d="M61 76h11v6H61zM76 76h11v6H76z" fill="#24151d"/>
-        <path d="M44 70q30-12 60 0-30 9-60 0z" fill="#24151d"/><path d="M56 66q1-26 11-25 7 3 14 0 10-1 11 25-18 6-36 0z" fill="#3a2230"/><path d="M56 61q18 6 36 0v5q-18 6-36 0z" fill="#e2412a"/>
-      </svg>
-      <div class="body">
-        <div class="tag">Gioco da tavolo · TV</div>
-        <h2>Mistero a Roma</h2>
-        <p>Spie, enigmi e un tesoro da trovare prima dell'alba. Da 1 a 6 giocatori, tutti insieme, con il telefono trasmesso alla TV.</p>
-        <span class="go">Apri il gioco →</span>
-      </div>
-    </a>
-  </main>
 </div>
 <footer>© 2026 Luca</footer>
 </body>
